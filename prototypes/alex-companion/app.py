@@ -1,26 +1,26 @@
 """Alex companion: plays Alex's weeks on the scenario clock and proposes one draft per moment.
 
-    python mock-api/server.py                                   # mock GREATER API on :8787
+    python mock-api/server.py                                   # mock GREATER API on :8902
     python prototypes/alex-companion/app.py                     # page on http://127.0.0.1:8803
     python prototypes/alex-companion/app.py --api http://127.0.0.1:8903 --port 8803
 
-Python 3.9+ standard library only. Nothing is sent: approved drafts go to the mock's POST /outbox.
+Python 3.9+ standard library only. Nothing is sent: approved drafts go to POST /outbox/approved.
 """
 from __future__ import annotations
 
 import argparse
 import html
 import os
-import re
 import sys
-from http.server import BaseHTTPRequestHandler, ThreadingHTTPServer
+from http.server import ThreadingHTTPServer
 from pathlib import Path
 from urllib.parse import parse_qs, quote, urlparse
 
 sys.path.insert(0, str(Path(__file__).resolve().parent))
 import companion as C  # noqa: E402
 
-OPT_OUT_RE = re.compile(r"unsubscribe|opt[ -]?out|\bstop\b|change what you get", re.I)
+from http_json import JsonHandler, OPT_OUT as OPT_OUT_RE, public_text
+from qwell_data import DataApiUnavailable
 e = html.escape
 
 CSS = """
@@ -59,11 +59,13 @@ def render(s: dict, flash: str = "", polished: dict = None, claude_reads: list =
     plan = s["plan"]
     out = [f"<!DOCTYPE html><html lang='en'><head><meta charset='utf-8'><title>Alex companion · QWELL</title>"
            f"<meta name='viewport' content='width=device-width,initial-scale=1'><style>{CSS}</style></head><body><main>"]
-    out.append("<h1>Alex companion</h1><p class='muted'>QWELL volunteer and donor follow-through for one person, "
+    out.append(f"<h1>Alex ({e(s['vol_ref'])})</h1><p class='muted'>QWELL volunteer and donor follow-through for one person, "
                "played on the mock GREATER API's scenario clock. Everything is synthetic. Nothing is sent: a person "
                "approves each draft, and it is recorded in the mock outbox as <b>recorded_not_sent</b>.</p>")
     if flash:
-        out.append(f"<div class='flash'>{e(flash)}</div>")
+        if flash == "a_person_must_approve":
+            flash = "A person must approve this draft (403). Enter the reviewer’s name and try again."
+        out.append(f"<div class='flash'>{e(public_text(flash))}</div>")
     # clock and jumps
     t_now = C.parse_t(now)
     names = {j["name"]: j["to"] for j in s["clock"]["suggested_jumps"]}
@@ -88,8 +90,7 @@ def render(s: dict, flash: str = "", polished: dict = None, claude_reads: list =
     for x, m in zip(s["extracted"], s["messages"]):
         if x["kept_out"]:
             rows.append(f"<tr><td>{e(C.short_date(x['at']))}<br><span class='small muted'>{e(x['id'])}</span></td>"
-                        f"<td><span class='chip'>Kept out</span><div class='small muted'>Research-related note, no action asked. "
-                        f"Not read into Alex's record and not shown here.</div></td></tr>")
+                        f"<td><span class='chip'>Kept out</span></td></tr>")
             continue
         facts = "".join(f"<span class='chip'>{e(f['key'])}: {e(str(f['value']))}</span>" for f in x["facts"])
         qs = list(dict.fromkeys(f["quote"] for f in x["facts"] if f.get("quote")))[:3]
@@ -123,7 +124,7 @@ def render(s: dict, flash: str = "", polished: dict = None, claude_reads: list =
     for p in C.PURPOSES:
         c = plan["contact"][p]
         said = f"{c['said'][0]} ({c['said'][1]})" if c["said"] else ""
-        use = ("blocked: no draft" if not c["allowed"] else
+        use = ("Held · " + e(c["reason"]) if not c["allowed"] else
                "not used: no consent on record (a person decides)" if c["status"] == "no_record" else "allowed")
         crow.append(f"<tr><td>{e(p)}</td><td><span class='chip {'ok' if c['allowed'] else 'no'}'>{e(c['status'])}</span></td>"
                     f"<td class='small'>{e(said)}</td><td class='small'>{use}</td></tr>")
@@ -160,7 +161,8 @@ def render(s: dict, flash: str = "", polished: dict = None, claude_reads: list =
         out.append(f"<div class='card'><h2>Proposed draft for this moment</h2>"
                    f"<p class='small'>One message for every role ({e(', '.join(d['roles']))}), never one per role:</p><ul class='small'>{parts}</ul>"
                    f"{offer}<form method='post' action='/approve'><input type='hidden' name='clock' value='{e(d['clock'])}'>"
-                   f"<p class='small'>To {e(d['to'])} · {e(d['channel'])} · purpose <b>{e(d['purpose'])}</b> · "
+                   f"<label>Approved by <input type='text' name='approved_by' value='Operations lead' required></label>"
+                   f"<p class='small'>To Alex ({e(d['to'])}) · {e(d['channel'])} · purpose <b>{e(d['purpose'])}</b> · "
                    f"related {e(d['related_id'])}</p>"
                    f"<input type='text' name='subject' value='{e(d['subject'])}'><textarea name='body'>{e(body)}</textarea>"
                    f"{pol}<button class='pink'>Approve and record (nothing is sent)</button></form>{claude_btn}</div>")
@@ -188,7 +190,7 @@ def render(s: dict, flash: str = "", polished: dict = None, claude_reads: list =
     return "".join(out)
 
 
-class Handler(BaseHTTPRequestHandler):
+class Handler(JsonHandler):
     mock: C.Mock = None
 
     def log_message(self, fmt, *args):
@@ -209,61 +211,99 @@ class Handler(BaseHTTPRequestHandler):
 
     def _form(self):
         n = int(self.headers.get("Content-Length") or 0)
+        if not 0 <= n <= 65536:
+            raise ValueError
         q = parse_qs(self.rfile.read(n).decode(), keep_blank_values=True)
         return {k: v[0] for k, v in q.items()}
 
     def do_GET(self):
         u = urlparse(self.path)
-        if u.path != "/":
-            return self._send(404, "not found", "text/plain")
+        if u.path not in ("/", "/api/state"):
+            return self.send_json(404, {"error": "not_found"})
         msg = parse_qs(u.query).get("msg", [""])[0]
         try:
             s = C.snapshot(self.mock)
-        except Exception as ex:  # mock not running, usually
-            return self._send(502, f"<p>Cannot read the mock API at {e(self.mock.base)}: {e(str(ex))}</p>"
-                                   f"<p>Start it with <code>python mock-api/server.py</code>.</p>")
+        except (DataApiUnavailable, OSError, RuntimeError, ValueError) as exc:
+            message = str(exc) if isinstance(exc, DataApiUnavailable) else "held, mock API down"
+            if u.path == "/api/state":
+                return self.send_json(503, {"error": message})
+            return self._send(503, f"<p>{e(message)}</p>")
+        if u.path == "/api/state":
+            return self.send_json(200, C.public_state(s))
         self._send(200, render(s, msg))
 
     def do_POST(self):
-        u = urlparse(self.path)
-        f = self._form()
-        if u.path == "/jump":
-            r = C.jump(self.mock, f.get("to", ""))
-            return self._redirect(f"Clock now {r['now']}" if r["ok"] else r["error"])
-        if u.path == "/reset":
-            C.reset(self.mock)
-            return self._redirect("Reset: clock back to Nov 2, 9:00 am; outbox cleared.")
-        if u.path == "/approve":
-            s = C.snapshot(self.mock)
-            d = s["draft"]
-            if not d:
-                return self._redirect("No draft to approve at this moment.")
-            if f.get("clock") != d["clock"]:
-                return self._redirect("The clock moved since this draft was shown. Nothing recorded.")
-            body = f.get("body", "").replace("\r\n", "\n")
-            if "QWELL" not in body or not OPT_OUT_RE.search(body):
-                return self._redirect("Not recorded: every message says it is from QWELL and how to opt out.")
-            r = C.approve(self.mock, d, f.get("subject", d["subject"]), body)
-            if not r["ok"]:
-                return self._redirect(r["error"])
-            ob = r["outbox"]
-            extra = f" Assignment {r['assignment'].get('assignment_id', 'already recorded')}." if r.get("assignment") else ""
-            return self._redirect(f"Approved. Recorded {ob['id']} as {ob['status']} (nothing sent).{extra}")
-        if u.path == "/claude":
-            s = C.snapshot(self.mock)
-            if not C.claude_available() or not s["draft"]:
-                return self._redirect("Claude is not available, or there is no draft.")
-            reads = []
-            for x, m in zip(s["extracted"], s["messages"]):
-                if x["id"] in C.parse_tokens(s["draft"]["related_id"]) and not x["kept_out"] and not x["handoff"]:
-                    got = C.claude_extract(m)
-                    rule = next((ff["value"] for ff in x["facts"] if ff["key"] == "minutes_per_week"), None)
-                    verdict = ("agrees on minutes" if got.get("minutes_per_week") == rule else
-                               f"differs on minutes (rule: {rule}); rule kept, a person should look")
-                    reads.append({"id": x["id"], "claude": got, "verdict": verdict})
-            pol = C.claude_polish(s["draft"])
-            return self._send(200, render(s, "Claude ran on redacted text. Review before approving.", pol, reads))
-        self._send(404, "not found", "text/plain")
+        path = urlparse(self.path).path
+        api = path.startswith("/api/")
+        action = path[4:] if api else path
+        if action not in ("/jump", "/reset", "/approve") and (api or action != "/claude"):
+            return self.send_json(404, {"error": "not_found"})
+        try:
+            f = self.read_json() if api else self._form()
+            if not all(isinstance(f[k], str) for k in ("to", "clock", "purpose", "subject", "body", "approved_by") if k in f):
+                raise ValueError
+            if action == "/claude":
+                return self._claude()
+            if action == "/jump":
+                result = C.jump(self.mock, f.get("to", ""))
+                message = f"Clock now {result['now']}" if result["ok"] else result["error"]
+            elif action == "/reset":
+                C.reset(self.mock)
+                result = {"ok": True, "now": self.mock.get("/clock")["now"]}
+                message = "Reset to Nov 2, 9:00 am. Outbox cleared."
+            else:
+                result = self._approve(f, api)
+                if result["ok"]:
+                    ob = result["outbox"]
+                    message = f"Approved. Recorded {ob['id']} as {ob['status']} (nothing sent)."
+                    if result.get("assignment"):
+                        message += " Assignment " + result["assignment"].get("assignment_id", "already recorded")
+                else:
+                    message = result["error"]
+        except ValueError:
+            result = {"ok": False, "status": 400, "error": "Invalid input or scenario time."}
+        except (OSError, RuntimeError) as exc:
+            message = str(exc) if isinstance(exc, DataApiUnavailable) else "held, mock API down"
+            result = {"ok": False, "status": 503, "error": message}
+        if api:
+            code = 201 if action == "/approve" else 200
+            return self.send_json(code if result["ok"] else result.get("status", 400), result)
+        return self._redirect(result["error"] if not result["ok"] else message)
+
+    def _approve(self, f, api):
+        s = C.snapshot(self.mock)
+        d = s["draft"]
+        if f.get("clock") != s["clock"]["now"]:
+            return {"ok": False, "status": 409, "error": "The clock moved. Nothing recorded."}
+        # A person can also write a separate program update or appeal. Never
+        # relabel the generated volunteer offer or mark its tokens handled.
+        if f.get("purpose") in ("program_updates", "fundraising_appeals"):
+            d = {"clock": f["clock"], "to": s["vol_ref"], "purpose": f["purpose"],
+                 "related_id": C.ALEX_SIGNUP, "channel": "email", "subject": "", "body": ""}
+        if not d:
+            return {"ok": False, "status": 409, "error": "No draft to approve at this moment."}
+        if f.get("purpose", d["purpose"]) != d["purpose"]:
+            return {"ok": False, "status": 400, "error": "Invalid purpose for this draft."}
+        subject = f.get("subject", d["subject"])
+        if not subject.strip():
+            return {"ok": False, "status": 400, "error": "A subject is required."}
+        return C.approve(self.mock, d, subject, f.get("body", "").replace("\r\n", "\n"),
+                         f.get("approved_by", "" if api else "Operations lead"))
+
+    def _claude(self):
+        s = C.snapshot(self.mock)
+        if not C.claude_available() or not s["draft"]:
+            return self._redirect("Claude is not available, or there is no draft.")
+        reads = []
+        for x, m in zip(s["extracted"], s["messages"]):
+            if x["id"] in C.parse_tokens(s["draft"]["related_id"]) and not x["kept_out"] and not x["handoff"]:
+                got = C.claude_extract(m)
+                rule = next((ff["value"] for ff in x["facts"] if ff["key"] == "minutes_per_week"), None)
+                verdict = ("agrees on minutes" if got.get("minutes_per_week") == rule else
+                           f"differs on minutes (rule: {rule}); rule kept, a person should look")
+                reads.append({"id": x["id"], "claude": got, "verdict": verdict})
+        pol = C.claude_polish(s["draft"])
+        return self._send(200, render(s, "Claude ran on redacted text. Review before approving.", pol, reads))
 
 
 def make_server(api: str, host: str = "127.0.0.1", port: int = 8803) -> ThreadingHTTPServer:
@@ -273,7 +313,7 @@ def make_server(api: str, host: str = "127.0.0.1", port: int = 8803) -> Threadin
 
 def main():
     ap = argparse.ArgumentParser(description="Alex companion page")
-    ap.add_argument("--api", default=os.environ.get("MOCK_API", "http://127.0.0.1:8787"), help="mock GREATER API base URL")
+    ap.add_argument("--api", default=os.environ.get("MOCK_API", "http://127.0.0.1:8902"), help="mock GREATER API base URL")
     ap.add_argument("--port", type=int, default=8803)
     a = ap.parse_args()
     srv = make_server(a.api, port=a.port)

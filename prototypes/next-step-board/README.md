@@ -2,16 +2,15 @@
 
 One row per person in QWELL's volunteer pipeline, as of the mock API's scenario clock. Each row shows the person's activation status, why they are stuck, the one next step that fits them, and, for a task offer, the open opportunity that fits with a one-line reason. The operations lead edits the drafts, selects rows and approves them together. A second table counts how often each stuck reason recurs, with the process fix that would stop it.
 
-All data is the pack's synthetic data. Nothing is sent: approving records an offer with `POST /org/assignments` and the message with `POST /outbox` (purpose `volunteer_asks`) on the mock, which delivers nothing.
+All data is the pack's synthetic data. Nothing is sent: approving records an offer with `POST /org/assignments` and the message through `POST :8788/outbox/approved` (purpose `volunteer_asks`).
 
 ## Run
 
 Python 3.9 or newer, standard library only. From the repo root:
 
 ```bash
-python mock-api/server.py --port 8902                                   # leave running
+./run_demo.sh  # leave running, open http://127.0.0.1:8802
 python prototypes/next-step-board/app.py --clock 2026-12-13T18:00:00-06:00 --cli   # move the clock, print the table
-python prototypes/next-step-board/app.py                                # page on http://127.0.0.1:8802
 python prototypes/next-step-board/test_board.py                         # starts its own mocks on free ports
 ```
 
@@ -19,13 +18,13 @@ Options and their defaults: `python prototypes/next-step-board/app.py --help` (`
 
 ## What each row decides
 
-- **Stuck reason**: the first missing onboarding step and days waiting (`GET /org/onboarding/status`; the agreement step is split into "never sent" and "unsigned"), plus six checks the column lacks: offered time over stated time, in-person offer to a remote-only person, reply language differs from signup language, access need with no fitting offer, a business in the volunteer queue, and the same person signed up twice (same lower-cased email or phone).
+- **Stuck reason**: the first missing onboarding step and days waiting (`GET /org/onboarding/status`; the agreement step is split into "never sent" and "unsigned"), plus six checks the column lacks: offered time over stated time, in-person offer to a remote-only person, reply language differs from signup language, access need with no fitting offer, a business in the volunteer queue, and the same person signed up twice (same intake vol_ref).
 - **Next step**, checked in this order:
   1. Withdrawn or paused: stay quiet.
   2. Words that suggest a crisis: hand to a person now, with the crisis resources from `GUARDRAILS.md`. No draft.
   3. A business ("Partner my business"): hand to the CRO. No draft.
   4. An access request: hand to the General Operations Lead with the fitting remote tasks listed. No draft.
-  5. No consent for volunteer asks: stay quiet. Consent comes from `GET /contact-preferences` when it knows the email (paused, opted out or do-not-contact blocks), otherwise from the signup's `ok_to_contact_for` and status. The mock outbox only warns (`no_consent_on_record`) for signup-only people, so the board never relies on it: no consent found here means no draft and no POST.
+  5. Ask the data API for the `volunteer_asks` decision. Only `allowed` can produce a draft. Check again when approving.
   6. An open offer: under 7 days old, stay quiet until the check-in date; older, check in. An offer that doesn't fit (too long, or in person for someone remote-only) is replaced with a task that fits.
   7. Fully onboarded and contributed in the last 14 days: stay quiet this week.
   8. Has contributed: thank and next task. Otherwise: offer a first task.
@@ -36,7 +35,7 @@ Options and their defaults: `python prototypes/next-step-board/app.py --help` (`
 
 ## Demo steps
 
-1. Start the mock on the port `--mock` points to (see `--help`) and run the CLI line above. Point at the counts line: rows per next step, and the activation counts from `GET /org/activation`.
+1. Start the launcher, then run the CLI line above in a second terminal. If the data port changed, set `QWELL_DATA_API` to the printed URL. Point at the counts line: rows per next step, and the activation counts from `GET /org/activation`.
 2. Open http://127.0.0.1:8802. Show `SU-0044` (to the CRO, no draft), `SU-0031` (to a person, fitting remote tasks listed), `SU-0023` (paused, quiet), `SU-0009 + SU-0038` (one row, one apology), `SU-0047` (Spanish draft, Spanish task), `SU-0042` (a 15-minute remote task replacing the in-person shift), `SU-ALEX` (15 minutes, from Alex's email).
 3. Edit `SU-0042`'s draft, tick it and a few others, press **Approve selected**. Each row shows its assignment id and outbox id, and the board reloads: those people now wait for a reply.
 4. Scroll to **Recurring stuck points**: the agreement step is split into "unsigned" and "never sent", and the two add up to the people stuck at the agreement; each line has its process fix.

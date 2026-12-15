@@ -14,11 +14,11 @@ The problem, the evidence and the solution are in [`README.md`](README.md). This
 
 ## 2. The demo judges see by 8:00
 
-- Starting point: a fresh mock API (`python mock-api/server.py --port 8902`), clock at 2026-11-02 09:00 for Alex, 2026-12-13 for the board and the digest. Files: `data/org-ops/volunteer-journey/`, `data/story/`, `data/org-ops/volunteers.csv`, `data/shared/contact_preferences.csv`. Endpoints: `/org/signups`, `/org/activation`, `/org/opportunities`, `/org/onboarding/status`, `/org/assignments`, `/clock`, `/story/alex`, `/test-inbox`, `/contact-preferences`, `/outbox`.
+- Starting point: run `./run_demo.sh`. Alex and the board share one scenario clock starting November 2. The digest defaults to December 13. Files: `data/org-ops/volunteer-journey/`, `data/story/`, `data/org-ops/volunteers.csv`, `data/shared/contact_preferences.csv`. Endpoints: `/org/signups`, `/org/activation`, `/org/opportunities`, `/org/onboarding/status`, `/org/assignments`, `/clock`, `/story/alex`, `/test-inbox`, `/contact-preferences`, `/outbox`.
 - Steps in the demo:
   1. **Gift notice** (`prototypes/gift-notice`): paste `Dec 10, 2026. Juniper Circle gave $250 for volunteer training. Gift reference DEMO-017.`, approve, export CSV; paste it again: flagged, total still \$250, one thank-you.
   2. **Alex's weeks** (`prototypes/alex-companion`): Nov 2 first offer (OPP-101, 30 of Alex's 40 minutes, editing) with a follow-up set; Nov 18 thanks citing the proofread that caught a wrong date; Nov 25 Alex's email cuts time to 15 minutes and the next offer is 15 minutes; Dec 8 fundraising paused, program updates continue, one message for Alex as donor and volunteer; Jan 8 Alex repeats 15 minutes and the plan holds.
-  3. **The board** (`prototypes/next-step-board`): 83 rows; show the hand-offs, the quiet rows, the merged duplicate, the Spanish draft; approve a batch, and see it recorded in `/org/assignments` and `/outbox`.
+  3. **The board** (`prototypes/next-step-board`). For the December 13 snapshot, start a fresh demo and run `curl -s http://127.0.0.1:8803/api/jump -H 'Content-Type: application/json' -d '{"to":"2026-12-13T18:00:00-06:00"}'`. Refresh the board for 83 rows, show the hand-offs, the quiet rows, the merged duplicate, the Spanish draft; approve a batch, and see the assignment and the recording from `/outbox/approved`.
   4. **Clayton's digest** (`prototypes/monday-digest`): counts with "Counts match API (16 checks passed)", 29 exceptions, recurring stuck points to approve or decline; then `--verify --tamper active` shows the check failing on a wrong number.
 - The four things QWELL asks to see:
   - A routine case without the Executive Director: the board's 47 task offers and 13 check-ins go to the operations lead, not Clayton.
@@ -31,28 +31,32 @@ The problem, the evidence and the solution are in [`README.md`](README.md). This
 
 ## 3. How another volunteer runs it
 
-- What they need: Python 3.9 or newer. No packages, accounts or API key. Optional: `pip install "anthropic>=2"` and `ANTHROPIC_API_KEY` for Claude-polished drafts.
-- Setup from a fresh clone:
-  ```bash
-  git clone https://github.com/devSebb/claude-impact-project && cd claude-impact-project
-  python mock-api/server.py --port 8902      # terminal 1, leave running
-  python prototypes/next-step-board/app.py   # terminal 2, open http://127.0.0.1:8802
-  ```
-  The other prototypes' commands are in [`README.md`](README.md#run-it).
-- Where settings live: each prototype's main file (`app.py`; `companion.py` for Alex; `digest.py` for the digest) holds its model name (`MODEL`) and draft templates; command-line options set the mock URL, port and clock. A volunteer may change templates, ports and the clock; the consent and hand-off rules should change only with the owner's approval.
-- Setup scope: one clone, no install, two commands.
-- Test cases: `python prototypes/gift-notice/test_gift_notice.py`, `python prototypes/next-step-board/test_board.py`, `python prototypes/alex-companion/test_alex.py`, and `cd prototypes/monday-digest && python -m unittest test_digest`. A passing run ends with `OK` (15, 19, 14 and 13 tests).
-- **How to pause it:** stop the app's process (Ctrl-C). Nothing runs on a schedule and nothing is sent without a person pressing approve, so stopping the app stops every agent action. Unapproved drafts are rebuilt from the data the next time it starts; approved ones are already in the outbox and assignments, and the board does not offer the same task to the same person twice (`/org/assignments` refuses repeats with 409).
+Use Python 3.9 or newer with its standard library. No install, account or key is needed. From the submitted branch, run
+
+```bash
+git clone --branch submission https://github.com/devSebb/claude-impact-project.git
+cd claude-impact-project
+./run_demo.sh
+```
+
+Before the merge, use `--branch integrate/data-api` in the clone command. Open [Gift notice](http://127.0.0.1:8801), [Next-step board](http://127.0.0.1:8802), [Alex companion](http://127.0.0.1:8803) or [Monday digest](http://127.0.0.1:8804). The script prints all six URLs after checking they respond. The data API uses 8788 when free and prints its alternate URL if that port is busy. The internal mock runs on 8902. [API.md](docs/API.md) covers the JSON routes, configuration and example responses.
+
+**Pause with Ctrl-C** in the launcher terminal. This stops all six child processes. Nothing runs on a schedule. Restarting rebuilds the synthetic vault and operations store, generates fresh references, and clears the in-memory clock history, assignments and outbox. Gift records persist until a reviewer uses Reset all. Alex's reset and backward jumps clear the shared clock and outbox only.
+
+Run the intake, API and privacy checks with `python3 -m unittest tests.test_intake tests.test_api tests.test_no_identity_in_json`. The four prototype suites start their own fixtures. Run them from the root with
+
+```bash
+python3 prototypes/gift-notice/test_gift_notice.py
+python3 prototypes/next-step-board/test_board.py
+python3 prototypes/alex-companion/test_alex.py
+(cd prototypes/monday-digest && python3 -m unittest test_digest)
+```
 
 ## 4. What it costs after the free credits
 
-- Example monthly volume: 40 signups, 4 weekly board runs, 4 digests, 160 personal moments (Alex-style follow-ups), 60 gift notices.
-- Model: `claude-haiku-5-5`, optional, only to polish drafts and the digest summary. The rules, matching, counts and templates need no model; Haiku is the cheapest model and the task is rewording a short draft.
-- Tokens per run, **estimates, not measured** (no API key was available at the event): board about 20,000 input and 12,000 output for 75 drafts; digest about 400 and 100; one personal moment about 600 and 400; one thank-you about 300 and 150.
-- AI cost per month, estimate: board 4 × \$0.008, moments 160 × \$0.0003, digests 4 × \$0.0001, gifts 60 × \$0.0001: about \$0.09 a month at \$0.10 per million input and \$0.50 per million output tokens.
-- Hosting and software per month: \$0. It runs on a laptop with Python's standard library.
-- Volunteer work per month to run and review it: reading and approving the board's drafts each week (47 offers and 13 check-ins on Dec 13; fewer once the backlog clears), reading one digest a week, and reviewing hand-offs.
-- What still works if the AI budget is zero: everything. The template path is the default.
+The deterministic demo costs **$0** in model calls and hosting on a volunteer's laptop. The launcher uses templates even when a key is present. Matching, consent, hand-offs, counts and verification run locally. A volunteer still reviews each proposed message and the weekly exceptions.
+
+Claude (`claude-haiku-5-5`) is optional in the individual prototypes. It was never run tonight. No key was available for the event, so token usage, cost and the quality of model-written drafts are unverified.
 
 ## 5. Decisions that stay with a person
 
@@ -74,7 +78,7 @@ The problem, the evidence and the solution are in [`README.md`](README.md). This
 
 ## 7. Portable export
 
-- Format: CSV (gifts), Markdown and HTML (digest), JSON (board at `/api/board`).
+- Format: CSV (gifts), Markdown and HTML (digest), [JSON for all four prototypes](docs/API.md).
 - Contents: gifts with date, donor label, amount, stated purpose, reference and thank-you; for each person, status, stuck reason, next step, matched task and draft; the digest's counts, exceptions and stuck points.
 - Command or button: "Export CSV" in the gift notice; `python prototypes/monday-digest/digest.py --as-of <date>`; `curl http://127.0.0.1:8802/api/board`.
 - Loading elsewhere: CSV and Markdown open in any spreadsheet or doc tool; the board JSON converts to CSV with one script. A CSV export for the board is not built yet.
@@ -89,12 +93,22 @@ The problem, the evidence and the solution are in [`README.md`](README.md). This
 
 ## 9. Data and privacy
 
+**Privacy layer.** Intake turns 70 synthetic forms into 69 people by matching email digests and flags shared phones for review. The API also links 14 new roster members without a web form. The board therefore shows 83 people for 84 source records on December 13. The relationship store uses a random `vol_ref` and chosen name. The separate local vault holds contact details, ZIP and identity fields. Resolving contact details requires a named actor and reason and creates a log entry at `/audit`. The identity guard checks responses. A UI never needs to open the vault, the raw mock, or a CSV. The original synthetic fixture files still contain identifying fields.
+
+The data API checks consent for the requested purpose, including pauses, free-text opt-outs, withdrawals and do-not-contact. It checks again at `POST /outbox/approved` with a person's `approved_by`. Contact fails closed if a dependency is unavailable. A successful response contains only a reference as the recipient and `recorded_not_sent`. A fundraising pause leaves program updates available. Gift approval saves a draft locally and never places a message in the outbox.
+
 - Pack files and endpoints: listed in section 2.
-- Sent to Claude, only on the optional path: the draft text with the first name replaced by a placeholder, after local redaction of names, emails, phones and ZIP codes; for the digest, computed numbers only. Signup free text, contact details, IDs and `member_ref` stay on the machine. A test checks redaction over all 70 signups.
-- Contact preferences: `GET /contact-preferences` per purpose when it knows the person; otherwise the purposes ticked on the signup form and the signup's status. The mock outbox only warns for signup-only people, so the agent decides consent itself and makes no draft without it. Pausing fundraising appeals does not stop program updates (Alex, Dec 8).
 - Research kept apart: no survey data is read; Alex's survey mention is excluded from their record.
 - Answer keys: none read, none in a prompt, none in this repo.
 - Before real data: a review of the redaction step on real signups, the consent source of truth, and whether one opening can take more than one volunteer.
+
+### Limits and open question
+
+- A batch can still offer the same opening to several people. Reserving an opening would require a decision on capacity.
+- Assignments and outbox records are separate mock writes. A failure between them can leave an assignment without a recorded draft.
+- Loopback APIs have no login or roles. The approver label cannot authenticate the reviewer. The vault has mode 600 and is unencrypted at rest. Authentication, roles and encryption need Juan's approval before January work.
+- Keyword triage is conservative and incomplete. A person reviews the flags. Only synthetic fixtures have been tested.
+- **Can a short remote task come before the volunteer agreement is signed?** QWELL decides.
 
 ## 10. Repo
 

@@ -27,14 +27,18 @@ import urllib.error
 import urllib.parse
 import urllib.request
 from collections import Counter, defaultdict
-from http.server import BaseHTTPRequestHandler, ThreadingHTTPServer
+from http.server import ThreadingHTTPServer
 from pathlib import Path
+
+sys.path.insert(0, str(Path(__file__).resolve().parent.parent / "_shared"))
+import qwell_data as data_api
+from http_json import JsonHandler
 
 HERE = Path(__file__).resolve().parent
 REPO = HERE.parents[1]
 ORG = REPO / "data" / "org-ops"
 VJ = ORG / "volunteer-journey"
-DEFAULT_API = "http://127.0.0.1:8904"
+DEFAULT_API = os.environ.get("MOCK_API", "http://127.0.0.1:8902")
 SNAPSHOT = dt.date(2026, 12, 13)  # onboarding_status.csv, lead_touches and baseline.json are as of this day
 ACTIVE_DAYS = 45  # README rule: a contribution in the 45 days up to and including the as-of date
 STATUSES = ("active", "inactive", "never_activated", "paused", "withdrawn")
@@ -78,7 +82,8 @@ def _csv(path: Path) -> list[dict]:
 # ---------------------------------------------------------------- data
 
 class Data:
-    def __init__(self):
+    def __init__(self, people=None):
+        self.people_by_signup = people
         self.signups = _csv(VJ / "signups.csv")
         self.su = {r["signup_id"]: r for r in self.signups}
         self.onb = _csv(VJ / "onboarding_status.csv")
@@ -203,10 +208,12 @@ def exceptions(data: Data, day: dt.date, onb: list[dict]) -> list[dict]:
             add("Hand-off", [r["signup_id"]], "Asked for an access accommodation; no first task offered",
                 o["days"], f"A person confirms the accommodation and offers a remote task (fits today: {fits}).", "ops_lead")
 
-    dups = defaultdict(list)  # same person twice: emails equal ignoring capital letters
+    dups = defaultdict(list)  # The independent CLI verifier also runs without a data service.
     for r in data.signups:
         if r["signup_id"] in by:
-            dups[r["email"].strip().lower()].append(r["signup_id"])
+            sid = r["signup_id"]
+            key = data.people_by_signup[sid]["vol_ref"] if data.people_by_signup is not None else r["email"].strip().lower()
+            dups[key].append(sid)
     for refs in dups.values():
         if len(refs) > 1 and all(by[x]["stuck_at"] == "welcome_reply" for x in refs):
             add("No reply over 7 days", refs, "Same person signed up twice; no reply to either",
@@ -513,21 +520,34 @@ def run(day: dt.date, api: str, tamper: str | None = None, data: Data | None = N
     return rep, checks
 
 
-def serve(port: int, api: str):
-    data = Data()
+def digest_json(rep, checks, people):
+    visible = {o["ref"] for o in rep["onb"]}
+    return dict(rep, vol_refs={sid: p["vol_ref"] for sid, p in people.items() if sid in visible},
+                checks=[{"name": c["name"], "expected": c["theirs"], "got": c["ours"], "pass": c["ok"]}
+                        for c in checks])
 
-    class H(BaseHTTPRequestHandler):
+
+def handler(api: str):
+    class H(JsonHandler):
         def do_GET(self):
             u = urllib.parse.urlparse(self.path)
-            q = urllib.parse.parse_qs(u.query)
+            q = urllib.parse.parse_qs(u.query, keep_blank_values=True)
             try:
-                day = dt.date.fromisoformat(q.get("as_of", [SNAPSHOT.isoformat()])[0])
+                raw = q.get("as_of", [SNAPSHOT.isoformat()])[0]
+                day = dt.date.fromisoformat(raw)
+                if day.isoformat() != raw or day < dt.date(1, 1, 8):
+                    raise ValueError
             except ValueError:
-                day = SNAPSHOT
-            if u.path not in ("/", "/digest.md"):
-                self.send_error(404)
-                return
-            rep, checks = run(day, api, data=data)
+                return self.send_json(400, {"error": "as_of must be YYYY-MM-DD"})
+            if u.path not in ("/", "/digest.md", "/api/digest"):
+                return self.send_json(404, {"error": "not_found"})
+            try:
+                people = data_api.people()
+            except data_api.DataApiUnavailable:
+                return self.send_json(503, {"error": "held, data API down"})
+            rep, checks = run(day, api, data=Data(people))
+            if u.path == "/api/digest":
+                return self.send_json(200, digest_json(rep, checks, people))
             summary, note = template_summary(rep), "Template summary."
             body = (render_md(rep, checks, summary, note) if u.path == "/digest.md"
                     else render_html(rep, checks, summary, note, picker=True)).encode()
@@ -539,8 +559,12 @@ def serve(port: int, api: str):
         def log_message(self, *a):
             pass
 
+    return H
+
+
+def serve(port: int, api: str):
     print(f"Monday digest on http://127.0.0.1:{port}/ (mock API {api}). Ctrl-C to stop.")
-    ThreadingHTTPServer(("127.0.0.1", port), H).serve_forever()
+    ThreadingHTTPServer(("127.0.0.1", port), handler(api)).serve_forever()
 
 
 def main(argv=None) -> int:

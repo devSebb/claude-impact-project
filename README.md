@@ -62,21 +62,14 @@ The duplicate signup is merged into one row. For the counts per next step on Dec
 
 ## Run it
 
-Python 3.9 or newer, standard library only. No API key needed. Start one mock API and point each prototype at it:
+With Python 3.9 or newer, run `./run_demo.sh` from this branch. No packages or API key required. Open [gift notice](http://127.0.0.1:8801), [next-step board](http://127.0.0.1:8802), [Alex companion](http://127.0.0.1:8803) or [Monday digest](http://127.0.0.1:8804). Ctrl-C stops all six services. Restarting rebuilds the synthetic stores and resets the mock.
 
-```bash
-python mock-api/server.py --port 8902                # leave running
-python prototypes/gift-notice/app.py                 # http://127.0.0.1:8801
-python prototypes/next-step-board/app.py             # http://127.0.0.1:8802
-python prototypes/alex-companion/app.py --api http://127.0.0.1:8902   # http://127.0.0.1:8803
-python prototypes/monday-digest/digest.py --api http://127.0.0.1:8902 --as-of 2026-12-13 --verify
-```
-
-The board and the Alex companion both move the mock's clock, which never goes back; restart the mock (or give each its own `--port`) between them. Each prototype's test file starts its own mock on a free port. Demo steps are in each prototype's README and in [`SUBMISSION.md`](SUBMISSION.md).
+The board and Alex share a clock. The [submission](SUBMISSION.md) includes a December 13 walkthrough. Use the [JSON API guide](docs/API.md) to build another UI with pseudonymous references. The launcher prints the data API URL (normally port 8788). Set `QWELL_DATA_API` to that URL for any separate CLI process.
 
 ## What's in this repo
 
-- `prototypes/`: the four prototypes.
+- `app/` and `tests/` contain intake, the vault, the data API and its checks.
+- `prototypes/` contains the four prototypes and their shared HTTP client.
 - `data/` and `mock-api/`: copied from the [starter pack](https://github.com/greaterqwell/claudeimpactlabATX) so a fresh clone runs. The pack's answer-key folders are left out.
 - `LICENSE`: MIT.
 
@@ -85,5 +78,4 @@ The board and the Alex companion both move the mock's clock, which never goes ba
 - The Claude path (`claude-haiku-5-5`, redacted input) is optional and has never run: no API key was available. Costs are estimates.
 - The board offers the same task to many people. The data doesn't say whether one opening takes one volunteer or many.
 - The gift notice's thank-you doesn't check contact preferences.
-- `SU-0023`'s pause ending in January isn't handled.
 - Open question for QWELL: can a short remote task come before the volunteer agreement is signed? If yes, the unsigned agreements stop blocking first tasks.

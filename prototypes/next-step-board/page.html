@@ -24,8 +24,9 @@
   button { font:700 16px/20px inherit; font-family:inherit; background:var(--pink); color:#fff; border:0; border-radius:999px; padding:12px 24px; cursor:pointer; }
   button.secondary { background:var(--ink); }
   .bar { display:flex; gap:12px; align-items:center; flex-wrap:wrap; }
+  #actor { width:10rem; padding:9px 12px; font-size:15px; }
   #results li { margin:2px 0; }
-  details summary { cursor:pointer; font-weight:600; }
+  details summary { white-space:nowrap; cursor:pointer; font-weight:600; }
 </style>
 </head>
 <body>
@@ -34,9 +35,10 @@
   <div class="muted" id="asof">Loading from the mock API...</div>
   <div class="card">
     <div class="bar">
+      <label>Approved by <input type="text" id="actor" value="Operations lead" required></label>
       <button id="approve">Approve selected</button>
       <button class="secondary" id="selectall">Select every draft</button>
-      <span class="muted">Nothing is sent. Approving records the offer (POST /org/assignments) and the message (POST /outbox, purpose volunteer_asks) on the mock.</span>
+      <span class="muted">Nothing is sent. Approving records the offer (POST /org/assignments) and the message through the data API after a consent check.</span>
     </div>
     <ul id="results"></ul>
     <div id="summary" class="muted"></div>
@@ -58,7 +60,7 @@ const esc = s => String(s ?? "").replace(/[&<>"]/g, c => ({"&":"&amp;","<":"&lt;
 
 async function load() {
   const r = await fetch("/api/board"); const b = await r.json();
-  if (b.error) { document.getElementById("asof").textContent = "Could not read the mock API: " + b.error; return; }
+  if (b.error) { document.getElementById("asof").textContent = "Board unavailable. " + b.error; return; }
   const counts = {}; b.rows.forEach(x => counts[x.next_step] = (counts[x.next_step] || 0) + 1);
   document.getElementById("asof").textContent = `As of ${b.as_of} (scenario clock). ${b.rows.length} rows. ` +
     Object.entries(counts).map(([k, v]) => `${k}: ${v}`).join(", ") + ". Activation counts from GET /org/activation: " +
@@ -77,7 +79,7 @@ async function load() {
         <textarea data-body="${esc(x.ref)}">${esc(x.draft)}</textarea></details>` : `<span class="muted">no draft</span>`;
     tb.insertAdjacentHTML("beforeend", `<tr>
       <td>${x.draft ? `<input type="checkbox" data-ref="${esc(x.ref)}">` : ""}</td>
-      <td><b>${esc(x.refs.join(" + "))}</b></td><td>${esc(x.status)}</td>
+      <td><b>${esc(x.chosen_name)}</b><br>${esc(x.vol_ref)}<br><span class="muted">${esc(x.refs.join(" + "))}</span></td><td>${esc(x.status)}</td>
       <td>${stuck.map(s => `<span class="chip">${esc(s)}</span>`).join(" ") || "-"}</td>
       <td><span class="chip step ${cls}">${esc(x.next_step)}</span></td><td>${task}</td><td>${draft}</td></tr>`);
   }
@@ -90,11 +92,15 @@ document.getElementById("selectall").onclick = () => document.querySelectorAll("
 document.getElementById("approve").onclick = async () => {
   const items = [...document.querySelectorAll("input[data-ref]:checked")].map(c => {
     const ref = c.dataset.ref, subj = document.querySelector(`input[data-subject="${ref}"]`);
-    return {ref, subject: subj ? subj.value : "", body: document.querySelector(`textarea[data-body="${ref}"]`).value};
+    return {ref, approved_by: document.getElementById("actor").value, subject: subj ? subj.value : "", body: document.querySelector(`textarea[data-body="${ref}"]`).value};
   });
   if (!items.length) return;
   const r = await fetch("/api/approve", {method: "POST", body: JSON.stringify(items)});
   const out = await r.json();
+  if (!out.results) { document.getElementById("results").textContent = out.error; return; }
+  for (const item of out.results) {
+    if (item.status === 403) item.result = "A person must approve this draft (403). Enter the reviewer’s name.";
+  }
   document.getElementById("results").innerHTML = out.results.map(x =>
     `<li><b>${esc(x.ref)}</b>: ${esc(x.result)}${x.assignment ? " · assignment " + esc(x.assignment) : ""}${x.outbox ? " · outbox " + esc(x.outbox) : ""}${x.warnings && x.warnings.length ? " · mock warnings: " + esc(x.warnings.join("; ")) : ""}</li>`).join("");
   load();

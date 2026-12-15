@@ -4,7 +4,7 @@ Track 1's minimum demo: turn a gift notice into a gift record a volunteer can ch
 
 ## What it does
 
-- **Paste a notice.** A regex parser (no model, no API key) pulls date, donor, amount, stated purpose and reference into an editable row, with the original notice shown beside it. Fields it could not find are named so the volunteer fills them in from the notice.
+- **Paste a notice.** A regex parser (no model, no API key) pulls date, donor, amount, stated purpose and reference into an editable row, with a cleaned summary shown beside it. Fields it could not find are named so the volunteer fills them in from the notice.
 - **Approve.** The row and its editable thank-you draft are saved to `data/gifts.json`. The draft is in QWELL's voice, keeps the donor's stated purpose word for word, says it is from QWELL and says how to opt out. Drafts stay editable after approval. **Export CSV** downloads every approved gift with its draft. **Reset all** empties the file.
 - **Duplicates.** A notice with the same reference, or the same date, donor and amount, as an approved gift is flagged on paste and again on approve. It is not added; it goes to "Flagged for review" for a person to decide. The total and the drafts do not change.
 - **Mock API inbox.** "Load gift notices" reads `GET /test-inbox` from a local mock API (only `127.0.0.1` or `localhost` is allowed) and lists the platform's gift notices, such as Alex's `DEMO-AX-1103` and `DEMO-AX-1201`. Click one to paste it.
@@ -18,7 +18,7 @@ Who decides what: the parser proposes fields; a person checks them, approves the
 Python 3.9 or newer, standard library only. From the repo root:
 
 ```
-python prototypes/gift-notice/app.py          # http://127.0.0.1:8801
+./run_demo.sh  # open http://127.0.0.1:8801
 python prototypes/gift-notice/test_gift_notice.py
 ```
 
@@ -30,7 +30,7 @@ python prototypes/gift-notice/test_gift_notice.py
 2. Edit the thank-you if you like, then **Approve and save**. The total reads \$250.00 and one draft appears.
 3. Paste the same notice again and click **Read the notice**: it is flagged as a possible duplicate of G-0001. **Approve and save** refuses to add it and lists it under "Flagged for review". The total stays \$250.00 with one draft.
 4. **Export CSV**: one row, amount 250.00, with the thank-you.
-5. Optional, pack data: start a mock with `python mock-api/server.py --port 8901`, move its clock with `curl -s -X POST http://127.0.0.1:8901/clock/advance -d '{"to":"2026-12-02T09:00:00-06:00"}'`, set the mock address to `http://127.0.0.1:8901` and click **Load gift notices**. Approve `AX-09`, then click **Check the pack's ActBlue export**: both export lines for `DEMO-AX-1201` show as already approved.
+5. In the Alex companion jump to December 8. In the gift page click **Load gift notices**. Approve `AX-09`, then click **Check the pack's ActBlue export**: both export lines for `DEMO-AX-1201` show as already approved.
 
 ## Cost per run
 

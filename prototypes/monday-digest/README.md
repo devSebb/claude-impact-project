@@ -15,11 +15,10 @@ One short Monday read for QWELL's Executive Director: who is active, inactive or
 Python 3.9+, standard library only. From the repo root:
 
 ```
-python mock-api/server.py --port 8904                       # terminal 1
+./run_demo.sh  # terminal 1, open http://127.0.0.1:8804/
 cd prototypes/monday-digest
 python digest.py --as-of 2026-12-13                         # writes digest-2026-12-13.md and .html
 python digest.py --as-of 2026-12-13 --verify                # PASS/FAIL per check; exit 1 on any mismatch
-python digest.py --serve                                    # http://127.0.0.1:8804/ with a date picker
 python -m unittest test_digest -v                           # starts its own mock on a free port
 ```
 
@@ -27,7 +26,7 @@ python -m unittest test_digest -v                           # starts its own moc
 
 ## Demo steps
 
-1. Start the mock on the port `--api` points to (see `--help`), then run `python digest.py --serve` and open the page on the `--port` it uses. The December 13 digest shows "Counts match API" with the number of checks passed.
+1. Run `./run_demo.sh` from the root and open the page on the `--port` it uses. The December 13 digest shows "Counts match API" with the number of checks passed.
 2. Read the "Needs a person" tables (see `digest-2026-12-13.md`): signups with no reply, merged duplicates, placed people with no follow-up, missed invites, agreements unsigned 12+ days, and hand-offs to the CRO or to a person.
 3. Pick November 15 in the date picker: the counts equal the pack's sample digest (`data/org-ops/volunteer-journey/examples/weekly-digest-sample.counts.json`).
 4. Show the check catching a wrong number: `python digest.py --as-of 2026-12-13 --verify --tamper active` adds 1 to the active count and prints FAIL, exit code 1.

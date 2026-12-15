@@ -26,7 +26,7 @@ const usd = (a) => "$" + Number(a).toLocaleString("en-US", { minimumFractionDigi
 function showParsed(p) {
   current = p;
   $("review").classList.remove("hidden");
-  $("source").textContent = p.source;
+  $("source").textContent = p.source + (p.vol_ref ? "\nVolunteer ID: " + p.vol_ref : "");
   FIELDS.forEach((k) => ($("f-" + k).value = p.row[k]));
   $("f-thanks").value = p.thank_you;
   $("polishInfo").textContent = "";
@@ -36,10 +36,11 @@ function showParsed(p) {
 }
 
 function render(state) {
+  if (state.error) return $("inboxList").replaceChildren(el("div", state.error, "note warn"));
   $("total").textContent = usd(state.total);
   $("gifts").replaceChildren(...state.gifts.map((g) => {
     const tr = el("tr");
-    [g.id, g.date, g.donor, usd(g.amount), g.purpose || "(none stated)", g.reference].forEach((v) => tr.append(el("td", v)));
+    [g.id, g.date, g.vol_ref ? `${g.donor} (${g.vol_ref})` : g.donor, usd(g.amount), g.purpose || "(none stated)", g.reference].forEach((v) => tr.append(el("td", v)));
     return tr;
   }));
   $("drafts").replaceChildren(...(state.gifts.length ? state.gifts.map((g) => {
@@ -65,12 +66,14 @@ $("sample").onclick = () => { $("notice").value = SAMPLE; };
 
 $("parse").onclick = async () => {
   const r = await api("/api/parse", { text: $("notice").value });
+  if (r.status !== 200) return $("inboxList").replaceChildren(el("div", r.data.error, "note warn"));
   showParsed(r.data);
 };
 
 $("approve").onclick = async () => {
   const row = Object.fromEntries(FIELDS.map((k) => [k, $("f-" + k).value]));
   const r = await api("/api/approve", { row, source: current ? current.source : "", thank_you: $("f-thanks").value });
+  if (!r.data.state) return note("approveNote", r.data.error, "warn");
   if (r.status === 201) note("approveNote", `Saved as ${r.data.result.id}.`, "ok");
   else if (r.status === 409) note("approveNote", `Duplicate: matches ${r.data.result.matches} (${r.data.result.reason}). Not added; flagged for review below.`, "warn");
   else note("approveNote", "Missing: " + r.data.result.missing.join(", "), "warn");
@@ -80,6 +83,7 @@ $("approve").onclick = async () => {
 $("polish").onclick = async () => {
   const row = Object.fromEntries(FIELDS.map((k) => [k, $("f-" + k).value]));
   const r = await api("/api/polish", { row, thank_you: $("f-thanks").value });
+  if (r.data.error) return note("approveNote", r.data.error, "warn");
   $("f-thanks").value = r.data.thank_you;
   const i = r.data.info;
   $("polishInfo").textContent = i.used === "template" ? "Kept the template: " + i.reason
@@ -104,6 +108,7 @@ $("inbox").onclick = async () => {
 
 $("checkPack").onclick = async () => {
   const r = (await api("/api/check-csv", {})).data;
+  if (r.error) return $("csvResult").replaceChildren(el("div", r.error, "note warn"));
   const out = [el("p", `${r.rows} rows. Total of all rows ${usd(r.total_all_rows)}; without repeats ${usd(r.total_without_duplicates)}.`)];
   r.duplicates.forEach((d) => out.push(el("div", `Line ${d.line}: ${d.donor}, ${usd(d.amount)}, ${d.date}, ${d.reference}: ${d.reason}`, "note warn")));
   $("csvResult").replaceChildren(...out);

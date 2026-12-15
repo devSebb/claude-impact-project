@@ -1,15 +1,13 @@
 # Alex companion (track 1, PROTOTYPE-ALEX-COMPANION)
 
-A page that plays Alex Reyes's weeks on the mock GREATER API's scenario clock and, at each moment, shows what Alex has said, Alex's current plan, the follow-ups it set, and at most one draft for a person to approve. Approved drafts go to the mock's `POST /outbox` as `recorded_not_sent`; nothing is sent. Everything is synthetic.
+A page that plays Alex Reyes's weeks on the mock GREATER API's scenario clock and, at each moment, shows what Alex has said, Alex's current plan, the follow-ups it set, and at most one draft for a person to approve. Approved drafts go to `POST :8788/outbox/approved` as `recorded_not_sent`; nothing is sent. Everything is synthetic.
 
 Python 3.9+ standard library only. Claude is optional and off by default.
 
 ## Run
 
 ```
-python mock-api/server.py                      # mock API on :8787 (or --port 8903)
-python prototypes/alex-companion/app.py        # page on http://127.0.0.1:8803
-python prototypes/alex-companion/app.py --api http://127.0.0.1:8903   # another mock port; or MOCK_API=...
+./run_demo.sh  # open http://127.0.0.1:8803
 python prototypes/alex-companion/test_alex.py  # starts its own mock on a free port
 ```
 

@@ -37,6 +37,8 @@ class BoardRules(unittest.TestCase):
     @classmethod
     def setUpClass(cls):
         cls.proc, cls.mock = start_mock()
+        from demo_test import start_data_api
+        start_data_api(cls, cls.mock)
         cls.board = app.build(cls.mock)
         cls.rows = {r["ref"]: r for r in cls.board["rows"]}
 
@@ -181,6 +183,8 @@ class Approve(unittest.TestCase):
     @classmethod
     def setUpClass(cls):
         cls.proc, cls.mock = start_mock()
+        from demo_test import start_data_api
+        start_data_api(cls, cls.mock)
 
     @classmethod
     def tearDownClass(cls):
