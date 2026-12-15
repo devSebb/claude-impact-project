@@ -1,0 +1,80 @@
+<!DOCTYPE html><html lang=en><head><meta charset=utf-8><title>QWELL Monday digest 2026-12-13</title><style>body{font-family:"Plus Jakarta Sans",system-ui,-apple-system,Segoe UI,sans-serif;color:#24212B;background:#F5F1EC;margin:0}
+main{max-width:980px;margin:0 auto;padding:24px}h1{font-size:28px;font-weight:800;line-height:36px}h2{font-size:20px;font-weight:800;margin-top:32px}
+h3{font-size:16px}.muted{color:rgba(36,33,43,.72)}.card{background:#fff;border-radius:16px;padding:16px 20px;margin:12px 0}
+table{border-collapse:collapse;width:100%;background:#fff;border-radius:12px;overflow:hidden;font-size:14px}
+th,td{text-align:left;padding:8px 10px;border-bottom:1px solid #E6E0D9;vertical-align:top}th{background:#F5F1EC}
+td.n{text-align:right}.ok{border-left:6px solid #24212B}.bad{border-left:6px solid #E44B7E;font-weight:700}
+form.pick{display:flex;gap:8px;align-items:center}input[type=date]{padding:6px;border-radius:8px;border:1px solid #E6E0D9}
+button{background:#24212B;color:#fff;border:0;border-radius:999px;padding:8px 16px;font-weight:700}label{white-space:nowrap}</style></head><body><main>
+<h1>Monday digest for Monday, December 14, 2026</h1>
+<p class=muted>QWELL volunteer pipeline as of the end of Sunday, December 13, 2026. Every number is computed from the data files and re-checked by code.</p>
+<div class=card><p>As of the end of December 13, 14 people are active (no change on the week), 2 inactive and 65 never activated. 29 stalls or hand-offs need a person this week; they are listed below with the next step for each. The most common stuck point is &quot;volunteer agreement sent, not signed&quot; (19 people), and its process fix is yours to approve or decline.</p><p class=muted><small>Template summary (no ANTHROPIC_API_KEY).</small></p></div>
+<h2>Activation (84 pipeline records)</h2>
+<p class=muted><small>Definition: Pipeline records by activation status at the end of the as-of day; same rule and unit as GET /org/activation. A record is a website signup, or a volunteer with status new who joined without one, so a duplicate signup counts once per record. active: a contribution in the last 45 days; inactive: contributed before, not in the last 45; never_activated: no contribution; paused and withdrawn come from the signup.</small></p>
+<div class='card ok'>Counts match API (16 checks passed).</div>
+<table><tr><th>Status</th><th>Dec 13</th><th>Dec 6</th><th>Change</th></tr>
+<tr><td>active</td><td class=n>14</td><td class=n>14</td><td class=n>no change</td></tr>
+<tr><td>inactive</td><td class=n>2</td><td class=n>2</td><td class=n>no change</td></tr>
+<tr><td>never activated</td><td class=n>65</td><td class=n>60</td><td class=n>+5</td></tr>
+<tr><td>paused</td><td class=n>1</td><td class=n>1</td><td class=n>no change</td></tr>
+<tr><td>withdrawn</td><td class=n>2</td><td class=n>2</td><td class=n>no change</td></tr>
+</table>
+<h2>Needs a person this week (29)</h2>
+<p class=muted>IDs only. Each is a stuck step, not a judgment of the person.</p>
+<p class=muted><small>Definition: Stalls and hand-offs that need a person, one item per person; a duplicate signup with no reply to either is one item. Kinds: hand-offs (business owner, access request with no first task), no reply over 7 days, placed with no follow-up over 7 days, workspace invite missed over 1 day, agreement unsigned 12 days or more.</small></p>
+<h3>Hand-off (2)</h3><table><tr><th>Person</th><th>What is stuck</th><th>Days</th><th>Next action</th><th>Owner</th></tr>
+<tr><td>SU-0031</td><td>Asked for an access accommodation; no first task offered</td><td class=n>50</td><td>A person confirms the accommodation and offers a remote task (fits today: OPP-103, OPP-105, OPP-106).</td><td>ops_lead</td></tr>
+<tr><td>SU-0044</td><td>A business owner in the volunteer queue; no reply to the signup</td><td class=n>38</td><td>Hand to the CRO to answer the partnership ask; take out of the volunteer count.</td><td>CRO</td></tr>
+</table>
+<h3>No reply over 7 days (8)</h3><table><tr><th>Person</th><th>What is stuck</th><th>Days</th><th>Next action</th><th>Owner</th></tr>
+<tr><td>SU-0009 + SU-0038</td><td>Same person signed up twice; no reply to either</td><td class=n>90</td><td>Merge into one record and send one reply that apologizes for the wait.</td><td>ops_lead</td></tr>
+<tr><td>SU-0004</td><td>No reply to the signup</td><td class=n>96</td><td>Send the welcome reply with the agreement link this week.</td><td>ops_lead</td></tr>
+<tr><td>SU-0016</td><td>No reply to the signup</td><td class=n>82</td><td>Send the welcome reply with the agreement link this week.</td><td>ops_lead</td></tr>
+<tr><td>SU-0020</td><td>No reply to the signup</td><td class=n>73</td><td>Send the welcome reply with the agreement link this week.</td><td>ops_lead</td></tr>
+<tr><td>SU-0025</td><td>No reply to the signup</td><td class=n>61</td><td>Send the welcome reply with the agreement link this week.</td><td>ops_lead</td></tr>
+<tr><td>SU-0033</td><td>No reply to the signup</td><td class=n>54</td><td>Send the welcome reply with the agreement link this week.</td><td>ops_lead</td></tr>
+<tr><td>SU-0039</td><td>No reply to the signup</td><td class=n>46</td><td>Send the welcome reply with the agreement link this week.</td><td>ops_lead</td></tr>
+<tr><td>SU-0063</td><td>No reply to the signup</td><td class=n>11</td><td>Send the welcome reply with the agreement link this week.</td><td>ops_lead</td></tr>
+</table>
+<h3>Placed, no follow-up (2)</h3><table><tr><th>Person</th><th>What is stuck</th><th>Days</th><th>Next action</th><th>Owner</th></tr>
+<tr><td>SU-0022</td><td>On the roster; first task offered, not done, no follow-up</td><td class=n>59</td><td>Check in: ask if the task still fits, offer a smaller or remote one.</td><td>ops_lead</td></tr>
+<tr><td>SU-0043</td><td>On the roster; first task offered, not done, no follow-up</td><td class=n>29</td><td>Check in: ask if the task still fits, offer a smaller or remote one.</td><td>ops_lead</td></tr>
+</table>
+<h3>Missed workspace invite (1)</h3><table><tr><th>Person</th><th>What is stuck</th><th>Days</th><th>Next action</th><th>Owner</th></tr>
+<tr><td>SU-0045</td><td>Agreement signed; the automatic workspace invite never went</td><td class=n>25</td><td>Send the workspace invite today and check why the automation missed it.</td><td>ops_lead</td></tr>
+</table>
+<h3>Agreement unsigned 12+ days (16)</h3><table><tr><th>Person</th><th>What is stuck</th><th>Days</th><th>Next action</th><th>Owner</th></tr>
+<tr><td>SU-0007</td><td>Volunteer agreement sent, not signed</td><td class=n>91</td><td>A friendly reminder, and ask if anything in the agreement is unclear.</td><td>ops_lead</td></tr>
+<tr><td>SU-0008</td><td>Volunteer agreement sent, not signed</td><td class=n>88</td><td>A friendly reminder, and ask if anything in the agreement is unclear.</td><td>ops_lead</td></tr>
+<tr><td>SU-0011</td><td>Volunteer agreement sent, not signed</td><td class=n>84</td><td>A friendly reminder, and ask if anything in the agreement is unclear.</td><td>ops_lead</td></tr>
+<tr><td>SU-0014</td><td>Volunteer agreement sent, not signed</td><td class=n>79</td><td>A friendly reminder, and ask if anything in the agreement is unclear.</td><td>ops_lead</td></tr>
+<tr><td>SU-0021</td><td>Volunteer agreement sent, not signed</td><td class=n>62</td><td>A friendly reminder, and ask if anything in the agreement is unclear.</td><td>ops_lead</td></tr>
+<tr><td>SU-0027</td><td>Volunteer agreement sent, not signed</td><td class=n>56</td><td>A friendly reminder, and ask if anything in the agreement is unclear.</td><td>ops_lead</td></tr>
+<tr><td>SU-0030</td><td>Volunteer agreement sent, not signed</td><td class=n>56</td><td>A friendly reminder, and ask if anything in the agreement is unclear.</td><td>ops_lead</td></tr>
+<tr><td>SU-0029</td><td>Volunteer agreement sent, not signed</td><td class=n>45</td><td>A friendly reminder, and ask if anything in the agreement is unclear.</td><td>ops_lead</td></tr>
+<tr><td>SU-0037</td><td>Volunteer agreement sent, not signed</td><td class=n>36</td><td>A friendly reminder, and ask if anything in the agreement is unclear.</td><td>ops_lead</td></tr>
+<tr><td>SU-0047</td><td>Volunteer agreement sent, not signed</td><td class=n>33</td><td>A friendly reminder, and ask if anything in the agreement is unclear.</td><td>ops_lead</td></tr>
+<tr><td>SU-0050</td><td>Volunteer agreement sent, not signed</td><td class=n>30</td><td>A friendly reminder, and ask if anything in the agreement is unclear.</td><td>ops_lead</td></tr>
+<tr><td>SU-0049</td><td>Volunteer agreement sent, not signed</td><td class=n>27</td><td>A friendly reminder, and ask if anything in the agreement is unclear.</td><td>ops_lead</td></tr>
+<tr><td>SU-0053</td><td>Volunteer agreement sent, not signed</td><td class=n>27</td><td>A friendly reminder, and ask if anything in the agreement is unclear.</td><td>ops_lead</td></tr>
+<tr><td>SU-0051</td><td>Volunteer agreement sent, not signed</td><td class=n>25</td><td>A friendly reminder, and ask if anything in the agreement is unclear.</td><td>ops_lead</td></tr>
+<tr><td>SU-0055</td><td>Volunteer agreement sent, not signed</td><td class=n>21</td><td>A friendly reminder, and ask if anything in the agreement is unclear.</td><td>ops_lead</td></tr>
+<tr><td>SU-0052</td><td>Volunteer agreement sent, not signed</td><td class=n>12</td><td>A friendly reminder, and ask if anything in the agreement is unclear.</td><td>ops_lead</td></tr>
+</table>
+<h2>Recurring stuck points: approve or decline each fix</h2>
+<p class=muted><small>Definition: People by first missing onboarding step at the end of the as-of day (onboarding_status.csv recomputed for that day). Duplicate signups (same lower-cased email or phone) are merged into one person: the latest signup&#x27;s step counts, and a merged &#x27;no reply&#x27; waits since the first signup. Paused people are left out. agreement_signed splits into agreement_never_sent and agreement_unsigned.</small></p>
+<table><tr><th>Stuck point</th><th>People</th><th>Median days waiting</th><th>Suggested process fix</th><th>Decision</th></tr>
+<tr><td>Volunteer agreement sent, not signed</td><td class=n>19</td><td class=n>33</td><td>One automatic reminder after 5 days; the ops lead calls at 12 days and asks what is in the way.</td><td><label><input type=radio name=2026-12-13-agreement_unsigned value=approve> approve</label> <label><input type=radio name=2026-12-13-agreement_unsigned value=decline> decline</label></td></tr>
+<tr><td>First task offered, not done</td><td class=n>16</td><td class=n>31.5</td><td>Check in 3 days after the offer; at 7 days offer a smaller or remote task instead.</td><td><label><input type=radio name=2026-12-13-first_task_done value=approve> approve</label> <label><input type=radio name=2026-12-13-first_task_done value=decline> decline</label></td></tr>
+<tr><td>Ready, but no first task offered</td><td class=n>15</td><td class=n>33</td><td>Offer a first task within 7 days of the invite, from open remote tasks of 15 to 30 minutes.</td><td><label><input type=radio name=2026-12-13-first_task_offered value=approve> approve</label> <label><input type=radio name=2026-12-13-first_task_offered value=decline> decline</label></td></tr>
+<tr><td>No reply to the signup</td><td class=n>13</td><td class=n>46</td><td>Send an automatic same-day acknowledgment in the person&#x27;s language; the ops lead replies within 2 days.</td><td><label><input type=radio name=2026-12-13-welcome_reply value=approve> approve</label> <label><input type=radio name=2026-12-13-welcome_reply value=decline> decline</label></td></tr>
+<tr><td>First task done, no check-in</td><td class=n>5</td><td class=n>29</td><td>Send a thank-you and the next task within 2 days of the first task.</td><td><label><input type=radio name=2026-12-13-checkin value=approve> approve</label> <label><input type=radio name=2026-12-13-checkin value=decline> decline</label></td></tr>
+<tr><td>Volunteer agreement never sent</td><td class=n>1</td><td class=n>33</td><td>Send the agreement link with the welcome reply, every time.</td><td><label><input type=radio name=2026-12-13-agreement_never_sent value=approve> approve</label> <label><input type=radio name=2026-12-13-agreement_never_sent value=decline> decline</label></td></tr>
+<tr><td>Agreement signed, workspace invite not sent</td><td class=n>1</td><td class=n>25</td><td>Send the invite automatically on signing; a daily check flags anyone signed without an invite.</td><td><label><input type=radio name=2026-12-13-workspace_invite value=approve> approve</label> <label><input type=radio name=2026-12-13-workspace_invite value=decline> decline</label></td></tr>
+</table><h2>Measures</h2><div class=card><ul>
+<li>Median days from signup to first task: <b>11.0</b> (across 16 people with a first task)</li>
+<li>First task within 7 days of signup: <b>5 of 77 (6.5%)</b> of people who signed up at least 7 days ago, withdrawn excluded</li>
+<li>Lead touches per 10 people (done by hand): <b>16.5 (135 touches across 82 people)</b></li>
+<li>Planning estimates, <b>unverified</b> (baseline.json, not timed): 25 minutes per signup by hand; 150 leadership minutes per 10 signups.</li></ul></div>
+<script>document.querySelectorAll('input[type=radio]').forEach(function(r){var k='qwell-digest-'+r.name;if(localStorage.getItem(k)===r.value)r.checked=true;r.addEventListener('change',function(){localStorage.setItem(k,r.value)})});</script>
+</main></body></html>

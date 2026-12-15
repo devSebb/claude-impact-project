@@ -1,0 +1,75 @@
+{
+  "seed": 20261214,
+  "simulated_period": [
+    "2025-12-01",
+    "2026-11-30"
+  ],
+  "snapshot_date": "2026-11-30",
+  "counts": {
+    "businesses": 161,
+    "places": 40,
+    "rewards": 64,
+    "simulated_members": 3730,
+    "vouches_simulated": 8088,
+    "redemptions": 4504,
+    "sponsors": 24,
+    "donors": 420,
+    "gifts": 1917,
+    "crm_interactions": 222,
+    "volunteers": 140,
+    "volunteer_shifts": 617,
+    "inbox_messages": 34,
+    "events": 35,
+    "survey_responses": 3200,
+    "free_text": 420,
+    "places_below_privacy_floor": 3
+  },
+  "extensions": {
+    "dashboard": {
+      "weekly_operating_totals": 52,
+      "channel_reach_weekly": 260,
+      "goals": 10,
+      "metric_dictionary": 56,
+      "release_labels": 56,
+      "survey_aggregates": 350,
+      "survey_rows_withheld": 5,
+      "population_reach": 7,
+      "volunteer_activity_weekly": 52,
+      "service_requests_weekly": 52,
+      "live_drop_goal_changes": 1
+    },
+    "fundraising": {
+      "actblue_rows": 161,
+      "betterunite_rows": 97,
+      "donor_replies": 33,
+      "program_updates": 14,
+      "capacity_rows": 81,
+      "capacity_donors": 61,
+      "campaigns": 14,
+      "public_sources": 31,
+      "prospect_notes": 14,
+      "past_emails": 6
+    },
+    "recovery": {
+      "research_submissions": 120,
+      "markers": 6,
+      "cases": 4,
+      "policy_components": 6
+    },
+    "story": {
+      "alex_events": 20,
+      "contact_preference_rows": 2244,
+      "contact_preference_changes": 1759,
+      "changes_after_event_day": 5,
+      "planted_paused_donors": 6
+    },
+    "volunteer_journey": {
+      "signups": 70,
+      "activation_rows": 84,
+      "opportunities": 30,
+      "open_opportunities": 25,
+      "onboarding_rows": 82,
+      "task_completions": 7
+    }
+  }
+}

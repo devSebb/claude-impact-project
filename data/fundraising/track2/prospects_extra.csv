@@ -1,0 +1,4 @@
+business_id,name,kind,subtype,city,neighborhood,zip,website,public_email,public_phone,employees_band,partner_status,source,notes
+BX01,Juniper Co-op,shop,Grocery co-op,San Marcos,,78666,https://juniper-co-op.example,hello@juniper-co-op.example,512-555-0107,21-50,in_conversation,introduction from a QWELL board member,Member-owned grocery. Runs a round-up-at-the-register program for local groups.
+BX02,Blue Lantern,food_drink,Coffee and event space,Round Rock,,78664,https://blue-lantern-rr.example,hello@blue-lantern-rr.example,512-555-0163,6-20,in_conversation,volunteer met the owner at a small-business mixer,Coffee shop with a back room it rents for community events.
+BX03,Cedar Studio,services,Print and design studio,Austin,East Austin,78702,https://cedar-studio-atx.example,hello@cedar-studio-atx.example,512-555-0121,1-5,declined,chamber directory (sample),Small print shop. Asked QWELL to stop contacting them on 2026-12-08 (see prospect_notes.jsonl).

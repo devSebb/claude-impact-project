@@ -1,0 +1,133 @@
+month,type,category,budget_usd,actual_usd
+2025-12,income,Individual gifts,5120,4065
+2025-12,income,Sponsorships,9000,11685
+2025-12,income,Grants,4000,2928
+2025-12,income,Events,600,760
+2025-12,expense,Hosting and software,450,528
+2025-12,expense,Insurance,210,181
+2025-12,expense,Event costs,700,817
+2025-12,expense,Printing and signage,150,113
+2025-12,expense,Contract design,800,1042
+2025-12,expense,Accounting,300,259
+2025-12,expense,Payment fees,160,156
+2026-01,income,Individual gifts,3200,3782
+2026-01,income,Sponsorships,9000,8197
+2026-01,income,Grants,4000,5071
+2026-01,income,Events,600,581
+2026-01,expense,Hosting and software,450,349
+2026-01,expense,Insurance,210,118
+2026-01,expense,Event costs,700,593
+2026-01,expense,Printing and signage,150,91
+2026-01,expense,Contract design,800,835
+2026-01,expense,Accounting,300,319
+2026-01,expense,Payment fees,160,186
+2026-02,income,Individual gifts,3200,2762
+2026-02,income,Sponsorships,9000,5791
+2026-02,income,Grants,4000,0
+2026-02,income,Events,600,401
+2026-02,expense,Hosting and software,450,485
+2026-02,expense,Insurance,210,187
+2026-02,expense,Event costs,700,725
+2026-02,expense,Printing and signage,150,178
+2026-02,expense,Contract design,800,900
+2026-02,expense,Accounting,300,374
+2026-02,expense,Payment fees,160,120
+2026-03,income,Individual gifts,3200,3631
+2026-03,income,Sponsorships,9000,9524
+2026-03,income,Grants,4000,4448
+2026-03,income,Events,600,584
+2026-03,expense,Hosting and software,450,319
+2026-03,expense,Insurance,210,221
+2026-03,expense,Event costs,700,879
+2026-03,expense,Printing and signage,150,129
+2026-03,expense,Contract design,800,1028
+2026-03,expense,Accounting,300,210
+2026-03,expense,Payment fees,160,139
+2026-04,income,Individual gifts,3200,3241
+2026-04,income,Sponsorships,9000,8366
+2026-04,income,Grants,4000,2946
+2026-04,income,Events,600,593
+2026-04,expense,Hosting and software,450,271
+2026-04,expense,Insurance,210,154
+2026-04,expense,Event costs,700,840
+2026-04,expense,Printing and signage,150,169
+2026-04,expense,Contract design,800,1062
+2026-04,expense,Accounting,300,269
+2026-04,expense,Payment fees,160,161
+2026-05,income,Individual gifts,3200,3532
+2026-05,income,Sponsorships,9000,9360
+2026-05,income,Grants,4000,5348
+2026-05,income,Events,600,776
+2026-05,expense,Hosting and software,450,587
+2026-05,expense,Insurance,210,132
+2026-05,expense,Event costs,700,776
+2026-05,expense,Printing and signage,150,146
+2026-05,expense,Contract design,800,636
+2026-05,expense,Accounting,300,307
+2026-05,expense,Payment fees,160,93
+2026-06,income,Individual gifts,3200,2843
+2026-06,income,Sponsorships,9000,6665
+2026-06,income,Grants,4000,4455
+2026-06,income,Events,1080,1212
+2026-06,expense,Hosting and software,450,373
+2026-06,expense,Insurance,210,127
+2026-06,expense,Event costs,1260,889
+2026-06,expense,Printing and signage,150,197
+2026-06,expense,Contract design,800,948
+2026-06,expense,Accounting,300,371
+2026-06,expense,Payment fees,160,194
+2026-07,income,Individual gifts,3200,4159
+2026-07,income,Sponsorships,9000,9942
+2026-07,income,Grants,4000,0
+2026-07,income,Events,600,461
+2026-07,expense,Hosting and software,450,314
+2026-07,expense,Insurance,210,182
+2026-07,expense,Event costs,700,862
+2026-07,expense,Printing and signage,150,160
+2026-07,expense,Contract design,800,460
+2026-07,expense,Accounting,300,184
+2026-07,expense,Payment fees,160,188
+2026-08,income,Individual gifts,3200,1916
+2026-08,income,Sponsorships,9000,8338
+2026-08,income,Grants,4000,5266
+2026-08,income,Events,600,689
+2026-08,expense,Hosting and software,450,325
+2026-08,expense,Insurance,210,274
+2026-08,expense,Event costs,700,438
+2026-08,expense,Printing and signage,150,191
+2026-08,expense,Contract design,800,803
+2026-08,expense,Accounting,300,221
+2026-08,expense,Payment fees,160,204
+2026-09,income,Individual gifts,3200,1975
+2026-09,income,Sponsorships,9000,5183
+2026-09,income,Grants,4000,4968
+2026-09,income,Events,600,510
+2026-09,expense,Hosting and software,450,510
+2026-09,expense,Insurance,210,200
+2026-09,expense,Event costs,700,698
+2026-09,expense,Printing and signage,150,144
+2026-09,expense,Contract design,800,990
+2026-09,expense,Accounting,300,334
+2026-09,expense,Payment fees,160,196
+2026-10,income,Individual gifts,3200,1931
+2026-10,income,Sponsorships,9000,6697
+2026-10,income,Grants,4000,3977
+2026-10,income,Events,600,764
+2026-10,expense,Hosting and software,450,495
+2026-10,expense,Insurance,210,169
+2026-10,expense,Event costs,700,736
+2026-10,expense,Printing and signage,150,145
+2026-10,expense,Contract design,800,1047
+2026-10,expense,Accounting,300,319
+2026-10,expense,Payment fees,160,202
+2026-11,income,Individual gifts,3200,3038
+2026-11,income,Sponsorships,9000,9899
+2026-11,income,Grants,4000,2999
+2026-11,income,Events,600,560
+2026-11,expense,Hosting and software,450,590
+2026-11,expense,Insurance,210,157
+2026-11,expense,Event costs,700,816
+2026-11,expense,Printing and signage,150,105
+2026-11,expense,Contract design,800,600
+2026-11,expense,Accounting,300,377
+2026-11,expense,Payment fees,160,186

@@ -1,0 +1,101 @@
+{
+  "organization": "QWELL Community Foundation (sample data)",
+  "scenario_date": "2026-12-14",
+  "leads": [
+    {
+      "role": "CEO",
+      "title": "Executive Director",
+      "weekly_hours": 30,
+      "paid": false,
+      "owns": [
+        "strategy",
+        "board",
+        "city and coalition partners",
+        "final say on public statements"
+      ]
+    },
+    {
+      "role": "CTO",
+      "title": "Chief Technology Officer",
+      "weekly_hours": 12,
+      "paid": false,
+      "owns": [
+        "GREATER app",
+        "data and privacy",
+        "security",
+        "tools and accounts",
+        "volunteer developers"
+      ]
+    },
+    {
+      "role": "CMO",
+      "title": "Chief Marketing Officer",
+      "weekly_hours": 8,
+      "paid": false,
+      "owns": [
+        "brand",
+        "social media",
+        "newsletter",
+        "event promotion",
+        "website copy"
+      ]
+    },
+    {
+      "role": "CRO",
+      "title": "Chief Revenue Officer",
+      "weekly_hours": 10,
+      "paid": false,
+      "owns": [
+        "sponsors",
+        "partner businesses",
+        "donor relations",
+        "grants pipeline"
+      ]
+    },
+    {
+      "role": "CFO",
+      "title": "Chief Financial Officer",
+      "weekly_hours": 5,
+      "paid": false,
+      "owns": [
+        "budget",
+        "bookkeeping",
+        "gift receipts",
+        "grant reporting",
+        "insurance"
+      ]
+    }
+  ],
+  "programs": [
+    {
+      "program_id": "P1",
+      "name": "Community meetups",
+      "description": "Members host small anonymous meetups at public places.",
+      "owner_role": "CEO"
+    },
+    {
+      "program_id": "P2",
+      "name": "Wellbeing research",
+      "description": "The anonymous study QWELL has run since 2018, now inside the app.",
+      "owner_role": "CTO"
+    },
+    {
+      "program_id": "P3",
+      "name": "Partner rewards",
+      "description": "Local businesses offer rewards for points earned in the app.",
+      "owner_role": "CRO"
+    },
+    {
+      "program_id": "P4",
+      "name": "Volunteer days",
+      "description": "Monthly service days with partner nonprofits.",
+      "owner_role": "CEO"
+    },
+    {
+      "program_id": "P5",
+      "name": "Resource navigation",
+      "description": "Helping people find affirming care, housing and legal help.",
+      "owner_role": "CEO"
+    }
+  ]
+}

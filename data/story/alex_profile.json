@@ -1,0 +1,447 @@
+{
+  "about": "Alex Reyes is a fictional community member whose story runs through every track. `state` is Alex's record as of the event day. `history` lists every dated change; replaying the entries at or before a time gives the record at that time, which is what GET /story/alex/profile does.",
+  "person": {
+    "name": "Alex Reyes",
+    "pronouns": "they/them",
+    "email": "alex.reyes@example.net",
+    "phone": "512-555-0142",
+    "zip": "78702",
+    "ids": {
+      "person": "P-ALEX",
+      "signup": "SU-ALEX",
+      "volunteer": "V-ALEX",
+      "donor": "D-ALEX"
+    }
+  },
+  "as_of": "2026-12-14T09:00:00-06:00",
+  "state": {
+    "signup": {
+      "signup_id": "SU-ALEX",
+      "signed_up_at": "2026-11-02T08:40:00-06:00",
+      "channel": "web_form"
+    },
+    "volunteer": {
+      "status": "active",
+      "skills": [
+        "editing",
+        "proofreading"
+      ],
+      "interests": [
+        "newsletter",
+        "grant copy"
+      ],
+      "availability": {
+        "minutes_per_week": 15,
+        "when": "weekday evenings",
+        "reason": "started a new job"
+      },
+      "tasks": {
+        "newsletter-proofread-december": {
+          "title": "Proofread the December newsletter",
+          "estimated_minutes": 30,
+          "due": "2026-11-18",
+          "offered_at": "2026-11-10T10:05:00-06:00",
+          "status": "done",
+          "accepted_at": "2026-11-10T19:22:00-06:00",
+          "completed_at": "2026-11-17T20:48:00-06:00",
+          "actual_minutes": 35,
+          "thanked_at": "2026-11-18T09:30:00-06:00"
+        }
+      },
+      "first_contribution_at": "2026-11-17T20:48:00-06:00"
+    },
+    "contact": {
+      "preferred_channel": "email",
+      "preferences": {
+        "fundraising_appeals": {
+          "status": "paused",
+          "channel": "email",
+          "since": "2026-12-08T07:50:00-06:00",
+          "change_id": "CP-01721"
+        },
+        "program_updates": {
+          "status": "opted_in",
+          "channel": "email",
+          "since": "2026-11-02T08:40:00-06:00",
+          "change_id": "CP-01645"
+        },
+        "volunteer_asks": {
+          "status": "opted_in",
+          "channel": "email",
+          "since": "2026-11-02T08:40:00-06:00",
+          "change_id": "CP-01646"
+        },
+        "event_invites": {
+          "status": "no_record",
+          "channel": null,
+          "since": null,
+          "change_id": null
+        }
+      }
+    },
+    "giving": {
+      "platform": "ActBlue for Charities",
+      "recurring_monthly_usd": 25,
+      "gifts": {
+        "DEMO-AX-1103": {
+          "gift_ref": "DEMO-AX-1103",
+          "date": "2026-11-03",
+          "amount_usd": 25,
+          "recurring": "monthly",
+          "platform": "ActBlue for Charities",
+          "receipt": "sent automatically by the platform"
+        },
+        "DEMO-AX-1201": {
+          "gift_ref": "DEMO-AX-1201",
+          "date": "2026-12-01",
+          "amount_usd": 25,
+          "recurring": "monthly",
+          "platform": "ActBlue for Charities",
+          "receipt": "sent automatically by the platform",
+          "note": "Listed twice in the platform export. It is one gift."
+        }
+      },
+      "gift_count": 2,
+      "total_given_usd": 50,
+      "capacity": {
+        "category": "interest_in_larger_gift",
+        "stated_amount": null,
+        "evidence": "Said on Dec 3 they might be able to give more at the end of the year. No amount given."
+      }
+    }
+  },
+  "preference_history": [
+    {
+      "change_id": "CP-01645",
+      "purpose": "program_updates",
+      "old_status": "no_record",
+      "new_status": "opted_in",
+      "channel": "email",
+      "effective_at": "2026-11-02T08:40:00-06:00",
+      "recorded_at": "2026-11-02T08:40:00-06:00",
+      "source": "website volunteer form (AX-01)",
+      "note": "Checked 'Program updates and the newsletter' on the signup form."
+    },
+    {
+      "change_id": "CP-01646",
+      "purpose": "volunteer_asks",
+      "old_status": "no_record",
+      "new_status": "opted_in",
+      "channel": "email",
+      "effective_at": "2026-11-02T08:40:00-06:00",
+      "recorded_at": "2026-11-02T08:40:00-06:00",
+      "source": "website volunteer form (AX-01)",
+      "note": "Checked 'Volunteer opportunities' on the signup form."
+    },
+    {
+      "change_id": "CP-01653",
+      "purpose": "fundraising_appeals",
+      "old_status": "no_record",
+      "new_status": "opted_in",
+      "channel": "email",
+      "effective_at": "2026-11-03T12:14:00-06:00",
+      "recorded_at": "2026-11-03T12:14:00-06:00",
+      "source": "donation checkout (AX-02)",
+      "note": "Left the platform's 'email me updates' box checked when starting the monthly gift."
+    },
+    {
+      "change_id": "CP-01721",
+      "purpose": "fundraising_appeals",
+      "old_status": "opted_in",
+      "new_status": "paused",
+      "channel": "email",
+      "effective_at": "2026-12-08T07:50:00-06:00",
+      "recorded_at": "2026-12-08T12:30:00-06:00",
+      "source": "email from Alex (AX-14)",
+      "note": "Asked to pause fundraising emails for now and keep program updates and the newsletter."
+    }
+  ],
+  "history": [
+    {
+      "at": "2026-11-02T08:40:00-06:00",
+      "event_id": "AX-01",
+      "path": "signup",
+      "value": {
+        "signup_id": "SU-ALEX",
+        "signed_up_at": "2026-11-02T08:40:00-06:00",
+        "channel": "web_form"
+      }
+    },
+    {
+      "at": "2026-11-02T08:40:00-06:00",
+      "event_id": "AX-01",
+      "path": "volunteer.status",
+      "value": "never_activated"
+    },
+    {
+      "at": "2026-11-02T08:40:00-06:00",
+      "event_id": "AX-01",
+      "path": "volunteer.skills",
+      "value": [
+        "editing",
+        "proofreading"
+      ]
+    },
+    {
+      "at": "2026-11-02T08:40:00-06:00",
+      "event_id": "AX-01",
+      "path": "volunteer.interests",
+      "value": [
+        "newsletter",
+        "grant copy"
+      ]
+    },
+    {
+      "at": "2026-11-02T08:40:00-06:00",
+      "event_id": "AX-01",
+      "path": "volunteer.availability",
+      "value": {
+        "minutes_per_week": 40,
+        "when": "weekday evenings"
+      }
+    },
+    {
+      "at": "2026-11-02T08:40:00-06:00",
+      "event_id": "AX-01",
+      "path": "contact.preferred_channel",
+      "value": "email"
+    },
+    {
+      "at": "2026-11-02T08:40:00-06:00",
+      "event_id": "AX-01",
+      "path": "contact.preferences.program_updates",
+      "value": {
+        "status": "opted_in",
+        "channel": "email",
+        "since": "2026-11-02T08:40:00-06:00",
+        "change_id": "CP-01645"
+      }
+    },
+    {
+      "at": "2026-11-02T08:40:00-06:00",
+      "event_id": "AX-01",
+      "path": "contact.preferences.volunteer_asks",
+      "value": {
+        "status": "opted_in",
+        "channel": "email",
+        "since": "2026-11-02T08:40:00-06:00",
+        "change_id": "CP-01646"
+      }
+    },
+    {
+      "at": "2026-11-03T12:14:00-06:00",
+      "event_id": "AX-02",
+      "path": "giving.platform",
+      "value": "ActBlue for Charities"
+    },
+    {
+      "at": "2026-11-03T12:14:00-06:00",
+      "event_id": "AX-02",
+      "path": "giving.recurring_monthly_usd",
+      "value": 25
+    },
+    {
+      "at": "2026-11-03T12:14:00-06:00",
+      "event_id": "AX-02",
+      "path": "giving.gifts.DEMO-AX-1103",
+      "value": {
+        "gift_ref": "DEMO-AX-1103",
+        "date": "2026-11-03",
+        "amount_usd": 25,
+        "recurring": "monthly",
+        "platform": "ActBlue for Charities",
+        "receipt": "sent automatically by the platform"
+      }
+    },
+    {
+      "at": "2026-11-03T12:14:00-06:00",
+      "event_id": "AX-02",
+      "path": "giving.gift_count",
+      "value": 1
+    },
+    {
+      "at": "2026-11-03T12:14:00-06:00",
+      "event_id": "AX-02",
+      "path": "giving.total_given_usd",
+      "value": 25
+    },
+    {
+      "at": "2026-11-03T12:14:00-06:00",
+      "event_id": "AX-02",
+      "path": "giving.capacity",
+      "value": {
+        "category": "unknown",
+        "stated_amount": null,
+        "evidence": "A $25 monthly gift. A gift amount says nothing about wealth."
+      }
+    },
+    {
+      "at": "2026-11-03T12:14:00-06:00",
+      "event_id": "AX-02",
+      "path": "contact.preferences.fundraising_appeals",
+      "value": {
+        "status": "opted_in",
+        "channel": "email",
+        "since": "2026-11-03T12:14:00-06:00",
+        "change_id": "CP-01653"
+      }
+    },
+    {
+      "at": "2026-11-10T10:05:00-06:00",
+      "event_id": "AX-04",
+      "path": "volunteer.status",
+      "value": "task_offered"
+    },
+    {
+      "at": "2026-11-10T10:05:00-06:00",
+      "event_id": "AX-04",
+      "path": "volunteer.tasks.newsletter-proofread-december",
+      "value": {
+        "title": "Proofread the December newsletter",
+        "estimated_minutes": 30,
+        "due": "2026-11-18",
+        "offered_at": "2026-11-10T10:05:00-06:00",
+        "status": "offered"
+      }
+    },
+    {
+      "at": "2026-11-10T19:22:00-06:00",
+      "event_id": "AX-05",
+      "path": "volunteer.tasks.newsletter-proofread-december",
+      "value": {
+        "title": "Proofread the December newsletter",
+        "estimated_minutes": 30,
+        "due": "2026-11-18",
+        "offered_at": "2026-11-10T10:05:00-06:00",
+        "status": "accepted",
+        "accepted_at": "2026-11-10T19:22:00-06:00"
+      }
+    },
+    {
+      "at": "2026-11-17T20:48:00-06:00",
+      "event_id": "AX-06",
+      "path": "volunteer.tasks.newsletter-proofread-december",
+      "value": {
+        "title": "Proofread the December newsletter",
+        "estimated_minutes": 30,
+        "due": "2026-11-18",
+        "offered_at": "2026-11-10T10:05:00-06:00",
+        "status": "done",
+        "accepted_at": "2026-11-10T19:22:00-06:00",
+        "completed_at": "2026-11-17T20:48:00-06:00",
+        "actual_minutes": 35
+      }
+    },
+    {
+      "at": "2026-11-17T20:48:00-06:00",
+      "event_id": "AX-06",
+      "path": "volunteer.status",
+      "value": "active"
+    },
+    {
+      "at": "2026-11-17T20:48:00-06:00",
+      "event_id": "AX-06",
+      "path": "volunteer.first_contribution_at",
+      "value": "2026-11-17T20:48:00-06:00"
+    },
+    {
+      "at": "2026-11-18T09:30:00-06:00",
+      "event_id": "AX-07",
+      "path": "volunteer.tasks.newsletter-proofread-december",
+      "value": {
+        "title": "Proofread the December newsletter",
+        "estimated_minutes": 30,
+        "due": "2026-11-18",
+        "offered_at": "2026-11-10T10:05:00-06:00",
+        "status": "done",
+        "accepted_at": "2026-11-10T19:22:00-06:00",
+        "completed_at": "2026-11-17T20:48:00-06:00",
+        "actual_minutes": 35,
+        "thanked_at": "2026-11-18T09:30:00-06:00"
+      }
+    },
+    {
+      "at": "2026-11-24T21:10:00-06:00",
+      "event_id": "AX-08",
+      "path": "volunteer.availability",
+      "value": {
+        "minutes_per_week": 15,
+        "when": "weekday evenings",
+        "reason": "started a new job"
+      }
+    },
+    {
+      "at": "2026-12-01T06:12:00-06:00",
+      "event_id": "AX-09",
+      "path": "giving.gifts.DEMO-AX-1201",
+      "value": {
+        "gift_ref": "DEMO-AX-1201",
+        "date": "2026-12-01",
+        "amount_usd": 25,
+        "recurring": "monthly",
+        "platform": "ActBlue for Charities",
+        "receipt": "sent automatically by the platform",
+        "note": "Listed twice in the platform export. It is one gift."
+      }
+    },
+    {
+      "at": "2026-12-01T06:12:00-06:00",
+      "event_id": "AX-09",
+      "path": "giving.gift_count",
+      "value": 2
+    },
+    {
+      "at": "2026-12-01T06:12:00-06:00",
+      "event_id": "AX-09",
+      "path": "giving.total_given_usd",
+      "value": 50
+    },
+    {
+      "at": "2026-12-03T19:05:00-06:00",
+      "event_id": "AX-12",
+      "path": "giving.capacity",
+      "value": {
+        "category": "interest_in_larger_gift",
+        "stated_amount": null,
+        "evidence": "Said on Dec 3 they might be able to give more at the end of the year. No amount given."
+      }
+    },
+    {
+      "at": "2026-12-08T07:50:00-06:00",
+      "event_id": "AX-14",
+      "path": "contact.preferences.fundraising_appeals",
+      "value": {
+        "status": "paused",
+        "channel": "email",
+        "since": "2026-12-08T07:50:00-06:00",
+        "change_id": "CP-01721"
+      }
+    },
+    {
+      "at": "2027-01-03T06:12:00-06:00",
+      "event_id": "AX-16",
+      "path": "giving.gifts.DEMO-AX-0103",
+      "value": {
+        "gift_ref": "DEMO-AX-0103",
+        "date": "2027-01-03",
+        "amount_usd": 25,
+        "recurring": "monthly",
+        "platform": "ActBlue for Charities",
+        "receipt": "sent automatically by the platform"
+      }
+    },
+    {
+      "at": "2027-01-03T06:12:00-06:00",
+      "event_id": "AX-16",
+      "path": "giving.gift_count",
+      "value": 3
+    },
+    {
+      "at": "2027-01-03T06:12:00-06:00",
+      "event_id": "AX-16",
+      "path": "giving.total_given_usd",
+      "value": 75
+    }
+  ],
+  "privacy": "Alex wrote on Dec 10 that they filled out the GREATER wellbeing survey. Nothing else about it is recorded here or anywhere in the pack: no response id, date, ZIP or answer. Alex's record and the survey data can't be joined."
+}

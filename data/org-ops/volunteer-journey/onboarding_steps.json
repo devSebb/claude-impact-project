@@ -1,0 +1,173 @@
+{
+  "about": "The onboarding flow from QWELL's December 7 team call, written as a starting point. Teams may change it. owner_role ops_lead is the General Operations Lead named in the team's brief; team.json does not list that role separately, and volunteer tasks sit with the CEO in tasks.csv today.",
+  "steps": [
+    {
+      "step_id": "welcome_reply",
+      "order": 1,
+      "title": "Welcome and intake reply",
+      "optional": false,
+      "target": "within 2 days of the signup",
+      "owner_role": "ops_lead",
+      "can_be_automated": [
+        "Acknowledge the signup the same day in the language the person wrote in",
+        "Summarize skills, availability and interests from the free text for the lead",
+        "Ask one or two follow-up questions when the form is vague"
+      ],
+      "needs_a_person": [
+        "Anything that sounds like a crisis, a complaint or a business partnership",
+        "Accessibility requests that need a promise about a site",
+        "Approving the first version of each message template"
+      ],
+      "draft_message": "Hi {first_name}, thank you for offering to help QWELL. You said you're good at {skill} and free {availability}. We'll send you a short volunteer agreement next, then a first task that fits. If anything in your plans changes, just reply here.",
+      "minimum_data": [
+        "first name",
+        "one contact route (email or phone)",
+        "how they want to help",
+        "skills, availability and interests in their own words",
+        "contact purposes they agreed to"
+      ],
+      "do_not_collect": [
+        "gender identity or sexual orientation",
+        "health conditions beyond an accommodation the person chooses to share",
+        "immigration status",
+        "date of birth (ask only 'are you 18 or older?')",
+        "anything from the wellbeing survey or the GREATER app"
+      ]
+    },
+    {
+      "step_id": "agreement_signed",
+      "order": 2,
+      "title": "Volunteer agreement and NDA, e-signed",
+      "optional": false,
+      "target": "signed within 7 days of being sent",
+      "owner_role": "ops_lead",
+      "can_be_automated": [
+        "Send the agreement link with the welcome",
+        "One friendly reminder after 5 days",
+        "Record the signed date"
+      ],
+      "needs_a_person": [
+        "Questions about what the NDA covers",
+        "A request for the agreement in another language",
+        "Deciding what happens when someone won't sign"
+      ],
+      "draft_message": "Here's our volunteer agreement. It takes about five minutes and covers how we keep community information private. Sign it whenever you're ready, and we'll send your workspace invite right after.",
+      "minimum_data": [
+        "legal name as signed",
+        "signed date",
+        "agreement version"
+      ],
+      "do_not_collect": [
+        "Social Security number",
+        "government ID scans",
+        "home address unless a task needs it"
+      ]
+    },
+    {
+      "step_id": "photo_permission",
+      "order": 3,
+      "title": "Headshot or permission to post",
+      "optional": true,
+      "target": "asked once, with the agreement",
+      "owner_role": "CMO",
+      "can_be_automated": [
+        "Ask once with a clear 'no thanks' option",
+        "Record yes, no or no answer",
+        "Never ask again after a no"
+      ],
+      "needs_a_person": [
+        "Choosing which photos are posted",
+        "Removing a photo when someone changes their mind"
+      ],
+      "draft_message": "Optional: would you like to send a headshot for our volunteer page, or let us post event photos that include you? No is a perfectly good answer, and it won't change anything about your volunteering.",
+      "minimum_data": [
+        "yes, no or no answer",
+        "the photo itself if they send one"
+      ],
+      "do_not_collect": [
+        "photos taken without asking",
+        "names or tags of other people in a photo"
+      ]
+    },
+    {
+      "step_id": "workspace_invite",
+      "order": 4,
+      "title": "Community workspace invite, sent automatically",
+      "optional": false,
+      "target": "the same day the agreement is signed",
+      "owner_role": "CTO",
+      "can_be_automated": [
+        "Send the invite as soon as the agreement is signed",
+        "Alert the CTO when an invite fails or bounces"
+      ],
+      "needs_a_person": [
+        "Access to anything beyond the general volunteer channels",
+        "Removing access when someone withdraws"
+      ],
+      "draft_message": "You're in! Here's your invite to the QWELL volunteer workspace. Say hi in the welcome channel when you have a minute.",
+      "minimum_data": [
+        "the contact route used for the invite",
+        "invite sent date"
+      ],
+      "do_not_collect": [
+        "passwords",
+        "the person's other accounts or social profiles"
+      ]
+    },
+    {
+      "step_id": "first_task_offered",
+      "order": 5,
+      "title": "First task offered",
+      "optional": false,
+      "target": "within 7 days of the signup",
+      "owner_role": "ops_lead",
+      "can_be_automated": [
+        "Match open opportunities to skills, availability, language and remote needs",
+        "Explain the fit in one sentence",
+        "Hold the offer for a person to approve until the templates are trusted"
+      ],
+      "needs_a_person": [
+        "Tasks with a vulnerable group or private information",
+        "Accommodations",
+        "Anyone who paused or asked for fewer messages"
+      ],
+      "draft_message": "We have a first task that fits what you told us: {task_title}. It takes about {minutes} minutes and {schedule}. Want it? If the timing's wrong, just say so and we'll find another.",
+      "minimum_data": [
+        "opportunity id",
+        "offered date",
+        "accepted or declined"
+      ],
+      "do_not_collect": [
+        "reasons for declining beyond what the person volunteers"
+      ]
+    },
+    {
+      "step_id": "checkin",
+      "order": 6,
+      "title": "Check-in after the first task",
+      "optional": false,
+      "target": "within 3 days of the first task",
+      "owner_role": "ops_lead",
+      "can_be_automated": [
+        "Thank the person for the specific thing they did",
+        "Ask how it went in one question",
+        "Suggest a next step that fits their current availability"
+      ],
+      "needs_a_person": [
+        "A bad experience at a site",
+        "A request for more responsibility",
+        "Anything about the person's wellbeing"
+      ],
+      "draft_message": "Thank you for {what_they_did}. It made a real difference to {who_it_helped}. How did it go? When you're ready for another, we have {next_task_title} (about {minutes} minutes).",
+      "minimum_data": [
+        "check-in date",
+        "how it went, in their words",
+        "updated availability if they share it"
+      ],
+      "do_not_collect": [
+        "survey-style wellbeing questions",
+        "ratings of other volunteers"
+      ]
+    }
+  ]
+}

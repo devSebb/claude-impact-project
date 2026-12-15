@@ -1,0 +1,98 @@
+transaction_id,created_at,donor_name,email,amount_usd,fund,campaign_page,recurring,receipt_emailed
+BU-9722487,2026-09-03T11:42:52-05:00,Noa White,noa.white@example.net,50.00,General Fund,monthly-circle,Yes,Yes
+BU-5487962,2026-09-04T08:28:24-05:00,Declan Ruiz,declan.ruiz@example.org,45.00,General Fund,qwell-general,No,Yes
+BU-5164737,2026-09-05T17:45:14-05:00,Andres Reyes,andres.reyes@example.net,15.00,General Fund,monthly-circle,Yes,Yes
+BU-5508711,2026-09-05T21:15:31-05:00,Siobhan Reed,siobhan.reed@example.net,20.00,General Fund,monthly-circle,Yes,Yes
+BU-3491159,2026-09-07T09:41:16-05:00,Alex Alvarez,alex.alvarez@example.org,30.00,General Fund,greater-beta-countdown,No,Yes
+BU-7374266,2026-09-07T10:24:19-05:00,Marlowe Carter,marlowe.carter@example.net,10.00,General Fund,monthly-circle,Yes,Yes
+BU-8948705,2026-09-07T15:16:48-05:00,Oakley Hughes,oakley.hughes@example.net,20.00,General Fund,monthly-circle,Yes,Yes
+BU-6586884,2026-09-08T07:46:25-05:00,Alex Alvarez,alex.alvarez@example.org,55.00,General Fund,qwell-general,No,Yes
+BU-7863632,2026-09-11T09:19:11-05:00,Robin Rogers,robin.rogers@example.net,50.00,General Fund,monthly-circle,Yes,Yes
+BU-1351264,2026-09-12T15:55:43-05:00,Hayden Torres,hayden.torres@example.org,25.00,Resource Navigation Fund,monthly-circle,Yes,Yes
+BU-3250663,2026-09-12T18:30:41-05:00,Alex Alvarez,alex.alvarez@example.org,175.00,General Fund,qwell-general,No,Yes
+BU-1333783,2026-09-12T19:13:33-05:00,Soo-ah Johnson,sooah.johnson@example.org,50.00,General Fund,monthly-circle,Yes,Yes
+BU-0981588,2026-09-15T11:25:47-05:00,Leilani Morris,leilani.morris@example.org,15.00,General Fund,monthly-circle,Yes,Yes
+BU-2326157,2026-09-16T07:51:56-05:00,Noa Davis,noa.davis@example.net,25.00,General Fund,monthly-circle,Yes,Yes
+BU-5381671,2026-09-17T07:55:21-05:00,Marlowe Garcia,marlowe.garcia@example.net,10.00,General Fund,monthly-circle,Yes,Yes
+BU-1667703,2026-09-17T14:26:46-05:00,Riley Brown,riley.brown@example.net,20.00,General Fund,greater-beta-countdown,No,Yes
+BU-7021565,2026-09-18T08:45:40-05:00,Robin Allen,robin.allen@example.org,50.00,General Fund,monthly-circle,Yes,Yes
+BU-1352456,2026-09-18T19:46:52-05:00,Ana Adams,ana.adams@example.org,20.00,General Fund,monthly-circle,Yes,Yes
+BU-5050854,2026-09-19T15:14:45-05:00,Wren Collins,wren.collins@example.org,25.00,General Fund,monthly-circle,Yes,Yes
+BU-4168056,2026-09-21T19:15:55-05:00,Tariq Moore,tariq.moore@example.net,50.00,General Fund,qwell-general,No,Yes
+BU-9032445,2026-09-23T09:32:59-05:00,Alex Alvarez,alex.alvarez@example.org,45.00,General Fund,greater-beta-countdown,No,Yes
+BU-4337626,2026-09-25T21:29:34-05:00,Amira Robinson,amira.robinson@example.net,15.00,General Fund,monthly-circle,Yes,Yes
+BU-9712191,2026-09-28T08:08:26-05:00,Rafael Anderson,rafael.anderson@example.org,25.00,General Fund,qwell-general,No,Yes
+BU-9156876,2026-09-28T10:16:30-05:00,Parker James,parker.james@example.org,50.00,General Fund,monthly-circle,Yes,Yes
+BU-9055829,2026-09-28T10:58:55-05:00,Rafael Gutierrez,rafael.gutierrez@example.org,25.00,General Fund,monthly-circle,Yes,Yes
+BU-8145528,2026-09-29T10:52:11-05:00,Jamie Morgan,jamie.morgan@example.org,1500.00,Resource Navigation Fund,qwell-general,No,Yes
+BU-2441895,2026-10-01T18:44:43-05:00,Taylor Carter,taylor.carter@example.org,20.00,General Fund,qwell-general,No,Yes
+BU-5909531,2026-10-03T10:11:08-05:00,Noa White,noa.white@example.net,50.00,General Fund,monthly-circle,Yes,Yes
+BU-5578043,2026-10-04T09:34:28-05:00,Mateo Parker,mateo.parker@example.net,45.00,Resource Navigation Fund,qwell-general,No,Yes
+BU-8465100,2026-10-05T11:25:17-05:00,Siobhan Reed,siobhan.reed@example.net,20.00,General Fund,monthly-circle,Yes,Yes
+BU-1130034,2026-10-05T20:57:34-05:00,Andres Reyes,andres.reyes@example.net,15.00,General Fund,monthly-circle,Yes,Yes
+BU-4372287,2026-10-06T15:26:03-05:00,Declan Ruiz,declan.ruiz@example.org,35.00,General Fund,qwell-general,No,Yes
+BU-6175033,2026-10-07T17:50:03-05:00,Oakley Hughes,oakley.hughes@example.net,20.00,General Fund,monthly-circle,Yes,Yes
+BU-5405923,2026-10-08T18:50:31-05:00,Zion Sanders,zion.sanders@example.net,40.00,General Fund,qwell-general,No,Yes
+BU-6992618,2026-10-09T15:44:00-05:00,Darnell Collins,darnell.collins@example.net,20.00,General Fund,manual-entry,No,Yes
+BU-4197619,2026-10-11T15:19:54-05:00,Ayasha Reyes,ayasha.reyes@example.org,80.00,General Fund,qwell-general,No,Yes
+BU-3665722,2026-10-11T17:26:38-05:00,Robin Rogers,robin.rogers@example.net,50.00,General Fund,monthly-circle,Yes,Yes
+BU-6845052,2026-10-12T08:31:43-05:00,Hayden Torres,hayden.torres@example.org,25.00,Resource Navigation Fund,monthly-circle,Yes,Yes
+BU-1757645,2026-10-12T09:54:22-05:00,Soo-ah Johnson,sooah.johnson@example.org,50.00,General Fund,monthly-circle,Yes,Yes
+BU-9368397,2026-10-14T21:18:39-05:00,Sam Anderson,sam.anderson@example.org,25.00,General Fund,qwell-general,No,Yes
+BU-6193194,2026-10-15T21:53:06-05:00,Leilani Morris,leilani.morris@example.org,15.00,General Fund,monthly-circle,Yes,Yes
+BU-5975410,2026-10-16T19:33:25-05:00,Noa Davis,noa.davis@example.net,25.00,General Fund,monthly-circle,Yes,Yes
+BU-9216300,2026-10-17T21:12:48-05:00,Marlowe Garcia,marlowe.garcia@example.net,10.00,General Fund,monthly-circle,Yes,Yes
+BU-2930891,2026-10-18T13:09:53-05:00,Robin Allen,robin.allen@example.org,50.00,General Fund,monthly-circle,Yes,Yes
+BU-8284259,2026-10-18T21:52:25-05:00,Ana Adams,ana.adams@example.org,20.00,General Fund,monthly-circle,Yes,Yes
+BU-0516829,2026-10-19T10:53:25-05:00,Wren Collins,wren.collins@example.org,25.00,General Fund,monthly-circle,Yes,Yes
+BU-9253779,2026-10-19T16:33:36-05:00,Casey Torres,casey.torres@example.org,20.00,General Fund,monthly-circle,Yes,Yes
+BU-7042215,2026-10-24T10:36:14-05:00,Ximena Flores,ximena.flores@example.net,20.00,General Fund,monthly-circle,Yes,Yes
+BU-2831483,2026-10-28T16:57:09-05:00,Parker James,parker.james@example.org,50.00,General Fund,monthly-circle,Yes,Yes
+BU-3051372,2026-10-28T20:57:00-05:00,Rafael Gutierrez,rafael.gutierrez@example.org,25.00,General Fund,monthly-circle,Yes,Yes
+BU-2941669,2026-10-28T21:24:12-05:00,Hana Johnson,hana.johnson@example.org,50.00,GREATER App Fund,monthly-circle,Yes,Yes
+BU-9084873,2026-10-29T18:34:32-05:00,Ayasha Reyes,ayasha.reyes@example.org,30.00,General Fund,greater-beta-countdown,No,Yes
+BU-9274661,2026-11-03T17:59:04-06:00,Noa White,noa.white@example.net,50.00,General Fund,monthly-circle,Yes,Yes
+BU-7000445,2026-11-05T07:18:16-06:00,Andres Reyes,andres.reyes@example.net,15.00,General Fund,monthly-circle,Yes,Yes
+BU-5908668,2026-11-05T08:03:24-06:00,Siobhan Reed,siobhan.reed@example.net,20.00,General Fund,monthly-circle,Yes,Yes
+BU-4284943,2026-11-07T13:23:53-06:00,Marlowe Carter,marlowe.carter@example.net,10.00,General Fund,monthly-circle,Yes,Yes
+BU-6771014,2026-11-07T13:24:36-06:00,Oakley Hughes,oakley.hughes@example.net,20.00,General Fund,monthly-circle,Yes,Yes
+BU-2258453,2026-11-10T07:32:00-06:00,Alex Alvarez,alex.alvarez@example.org,55.00,General Fund,qwell-general,No,Yes
+BU-8579273,2026-11-11T21:13:06-06:00,Robin Rogers,robin.rogers@example.net,50.00,General Fund,monthly-circle,Yes,Yes
+BU-4850754,2026-11-12T16:30:22-06:00,Hayden Torres,hayden.torres@example.org,25.00,Resource Navigation Fund,monthly-circle,Yes,Yes
+BU-4151511,2026-11-15T08:53:50-06:00,Leilani Morris,leilani.morris@example.org,15.00,General Fund,monthly-circle,Yes,Yes
+BU-0093275,2026-11-15T12:01:20-06:00,Zion Brown,zion.brown@example.net,75.00,General Fund,qwell-general,No,Yes
+BU-6344690,2026-11-16T15:54:11-06:00,Noa Davis,noa.davis@example.net,25.00,General Fund,monthly-circle,Yes,Yes
+BU-5423635,2026-11-16T17:21:36-06:00,Casey Wright,casey.wright@example.org,15.00,General Fund,qwell-general,No,Yes
+BU-1408680,2026-11-17T14:06:12-06:00,Marlowe Garcia,marlowe.garcia@example.net,10.00,General Fund,monthly-circle,Yes,Yes
+BU-0352765,2026-11-19T16:17:37-06:00,Wren Collins,wren.collins@example.org,25.00,General Fund,monthly-circle,Yes,Yes
+BU-5276098,2026-11-19T17:32:45-06:00,Casey Torres,casey.torres@example.org,20.00,General Fund,monthly-circle,Yes,Yes
+BU-4683090,2026-11-20T12:06:38-06:00,Ayasha Reyes,ayasha.reyes@example.org,20.00,General Fund,greater-beta-countdown,No,Yes
+BU-6942860,2026-11-21T14:26:31-06:00,Lucia Jackson,lucia.jackson@example.net,15.00,General Fund,monthly-circle,Yes,Yes
+BU-9822628,2026-11-23T18:52:29-06:00,Ana Kowalski,ana.kowalski@example.org,55.00,General Fund,qwell-general,No,Yes
+BU-3257304,2026-11-24T19:06:19-06:00,Ximena Flores,ximena.flores@example.net,20.00,General Fund,monthly-circle,Yes,Yes
+BU-2460653,2026-11-25T09:27:42-06:00,Amira Robinson,amira.robinson@example.net,15.00,General Fund,monthly-circle,Yes,Yes
+BU-9589567,2026-11-25T17:23:04-06:00,Jamie Morgan,jamie.morgan@example.org,10000.00,Resource Navigation Fund,qwell-general,No,Yes
+BU-8888979,2026-11-28T08:40:21-06:00,Rafael Gutierrez,rafael.gutierrez@example.org,25.00,General Fund,monthly-circle,Yes,Yes
+BU-3016309,2026-11-28T13:44:02-06:00,Mateo Parker,mateo.parker@example.net,20.00,Resource Navigation Fund,qwell-general,No,Yes
+BU-2594254,2026-11-28T17:53:18-06:00,Parker James,parker.james@example.org,50.00,General Fund,monthly-circle,Yes,No
+BU-9717449,2026-12-01T07:07:25-06:00,Riley Brown,riley.brown@example.net,55.00,Giving Tuesday 2026,giving-tuesday-2026,No,Yes
+BU-4720104,2026-12-01T07:12:03-06:00,Rafael Anderson,rafael.anderson@example.org,40.00,Giving Tuesday 2026,giving-tuesday-2026,No,Yes
+BU-9605765,2026-12-01T07:22:07-06:00,Avery Hughes,avery.hughes@example.org,60.00,Giving Tuesday 2026,giving-tuesday-2026,No,Yes
+BU-1779407,2026-12-01T07:51:32-06:00,Arjun Roberts,arjun.roberts@example.net,100.00,Giving Tuesday 2026,giving-tuesday-2026,No,Yes
+BU-8815431,2026-12-01T08:06:59-06:00,Ana Baker,ana.baker@example.net,40.00,Giving Tuesday 2026,giving-tuesday-2026,No,Yes
+BU-9038101,2026-12-01T09:57:35-06:00,Elena Morris,elena.morris@example.net,20.00,Giving Tuesday 2026,giving-tuesday-2026,No,Yes
+BU-4725074,2026-12-01T10:31:53-06:00,Ola Sato,ola.sato@example.org,10.00,Giving Tuesday 2026,giving-tuesday-2026,No,Yes
+BU-6097645,2026-12-01T10:33:09-06:00,Luis Kowalski,luis.kowalski@example.net,55.00,Giving Tuesday 2026,giving-tuesday-2026,No,Yes
+BU-5409363,2026-12-01T11:01:29-06:00,Lucia Jackson,lucia.jackson@example.net,70.00,Giving Tuesday 2026,giving-tuesday-2026,No,Yes
+BU-6435123,2026-12-01T11:09:16-06:00,Arjun Patil,arjun.patil@example.net,35.00,Giving Tuesday 2026,giving-tuesday-2026,No,Yes
+BU-6982303,2026-12-01T11:24:09-06:00,Yusuf Lindqvist,yusuf.lindqvist@example.org,20.00,Giving Tuesday 2026,giving-tuesday-2026,No,Yes
+BU-1859725,2026-12-01T13:20:04-06:00,Remy Brown,remy.brown@example.org,35.00,Giving Tuesday 2026,giving-tuesday-2026,No,Yes
+BU-0251745,2026-12-01T15:05:21-06:00,Noor Watson,noor.watson@example.org,120.00,Giving Tuesday 2026,giving-tuesday-2026,No,No
+BU-5694196,2026-12-01T16:31:07-06:00,Layla Begay,layla.begay@example.org,15.00,Giving Tuesday 2026,giving-tuesday-2026,No,Yes
+BU-4765767,2026-12-01T16:45:11-06:00,Yusuf Bailey,yusuf.bailey@example.net,1500.00,Giving Tuesday 2026,giving-tuesday-2026,No,Yes
+BU-9659657,2026-12-01T16:57:02-06:00,Leilani Morris,leilani.morris@example.org,95.00,Giving Tuesday 2026,giving-tuesday-2026,No,Yes
+BU-1095399,2026-12-01T17:16:42-06:00,Amira Robinson,amira.robinson@example.net,20.00,Giving Tuesday 2026,giving-tuesday-2026,No,Yes
+BU-2357994,2026-12-01T18:22:12-06:00,Alex Hall,alex.hall@example.org,65.00,Giving Tuesday 2026,giving-tuesday-2026,No,Yes
+BU-5975005,2026-12-01T19:22:38-06:00,Robin Jackson,robin.jackson@example.net,75.00,Giving Tuesday 2026,giving-tuesday-2026,No,Yes
+BU-7625411,2026-12-01T20:04:28-06:00,Tatum Kowalski,tatum.kowalski@example.org,105.00,Giving Tuesday 2026,giving-tuesday-2026,No,Yes
+BU-9809437,2026-12-01T20:13:12-06:00,Tala Hill,tala.hill@example.net,40.00,Giving Tuesday 2026,giving-tuesday-2026,No,Yes

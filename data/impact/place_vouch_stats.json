@@ -1,0 +1,5489 @@
+[
+  {
+    "place_id": "4f99d4eb-65ef-448a-a62e-e8e4baa9079f",
+    "place_name": "Lavender Lounge",
+    "snapshot_date": "2026-11-30",
+    "vouch_count": 120,
+    "recommend_yes_pct": 68,
+    "recommend_meh_pct": 32,
+    "recommend_no_pct": 1,
+    "impact_avg": 3.5,
+    "inclusivity_avg": 4.0,
+    "integrity_avg": 4.2,
+    "sub_avgs": {
+      "impact_partnerships": 3.4,
+      "impact_giving_back": 3.7,
+      "inclusivity_facilities": 4.0,
+      "inclusivity_welcome": 4.1,
+      "integrity_politics": 4.3,
+      "integrity_service": 4.1
+    },
+    "distributions": {
+      "impact": {
+        "1": 0,
+        "2": 24,
+        "3": 100,
+        "4": 83,
+        "5": 33
+      },
+      "inclusivity": {
+        "1": 0,
+        "2": 9,
+        "3": 53,
+        "4": 104,
+        "5": 74
+      },
+      "integrity": {
+        "1": 0,
+        "2": 3,
+        "3": 39,
+        "4": 102,
+        "5": 96
+      }
+    },
+    "welcome_signal_counts": {
+      "stickers": 55,
+      "flags": 33,
+      "signs": 38,
+      "other": 7
+    },
+    "trend": {
+      "impact": [
+        {
+          "month": "2026-06",
+          "vouches": 9,
+          "avg": 3.6
+        },
+        {
+          "month": "2026-07",
+          "vouches": 21,
+          "avg": 3.4
+        },
+        {
+          "month": "2026-08",
+          "vouches": 15,
+          "avg": 3.6
+        },
+        {
+          "month": "2026-09",
+          "vouches": 15,
+          "avg": 3.8
+        },
+        {
+          "month": "2026-10",
+          "vouches": 19,
+          "avg": 3.5
+        },
+        {
+          "month": "2026-11",
+          "vouches": 24,
+          "avg": 3.4
+        }
+      ],
+      "inclusivity": [
+        {
+          "month": "2026-06",
+          "vouches": 9,
+          "avg": 4.0
+        },
+        {
+          "month": "2026-07",
+          "vouches": 21,
+          "avg": 4.0
+        },
+        {
+          "month": "2026-08",
+          "vouches": 15,
+          "avg": 3.7
+        },
+        {
+          "month": "2026-09",
+          "vouches": 15,
+          "avg": 4.2
+        },
+        {
+          "month": "2026-10",
+          "vouches": 19,
+          "avg": 4.2
+        },
+        {
+          "month": "2026-11",
+          "vouches": 24,
+          "avg": 4.0
+        }
+      ],
+      "integrity": [
+        {
+          "month": "2026-06",
+          "vouches": 9,
+          "avg": 4.2
+        },
+        {
+          "month": "2026-07",
+          "vouches": 21,
+          "avg": 4.3
+        },
+        {
+          "month": "2026-08",
+          "vouches": 15,
+          "avg": 4.2
+        },
+        {
+          "month": "2026-09",
+          "vouches": 15,
+          "avg": 4.2
+        },
+        {
+          "month": "2026-10",
+          "vouches": 19,
+          "avg": 4.2
+        },
+        {
+          "month": "2026-11",
+          "vouches": 24,
+          "avg": 4.2
+        }
+      ]
+    }
+  },
+  {
+    "place_id": "4418c7d8-9018-499c-9989-8042a88ad855",
+    "place_name": "The Juniper Juice Bar",
+    "snapshot_date": "2026-11-30",
+    "vouch_count": 228,
+    "recommend_yes_pct": 57,
+    "recommend_meh_pct": 39,
+    "recommend_no_pct": 4,
+    "impact_avg": 4.3,
+    "inclusivity_avg": 4.4,
+    "integrity_avg": 2.7,
+    "sub_avgs": {
+      "impact_partnerships": 4.2,
+      "impact_giving_back": 4.3,
+      "inclusivity_facilities": 4.4,
+      "inclusivity_welcome": 4.4,
+      "integrity_politics": 2.6,
+      "integrity_service": 2.7
+    },
+    "distributions": {
+      "impact": {
+        "1": 0,
+        "2": 6,
+        "3": 68,
+        "4": 187,
+        "5": 195
+      },
+      "inclusivity": {
+        "1": 0,
+        "2": 4,
+        "3": 48,
+        "4": 171,
+        "5": 233
+      },
+      "integrity": {
+        "1": 40,
+        "2": 151,
+        "3": 199,
+        "4": 59,
+        "5": 7
+      }
+    },
+    "welcome_signal_counts": {
+      "flags": 92,
+      "stickers": 109,
+      "signs": 68,
+      "other": 11
+    },
+    "trend": {
+      "impact": [
+        {
+          "month": "2026-06",
+          "vouches": 19,
+          "avg": 4.2
+        },
+        {
+          "month": "2026-07",
+          "vouches": 33,
+          "avg": 4.1
+        },
+        {
+          "month": "2026-08",
+          "vouches": 32,
+          "avg": 4.3
+        },
+        {
+          "month": "2026-09",
+          "vouches": 29,
+          "avg": 4.2
+        },
+        {
+          "month": "2026-10",
+          "vouches": 39,
+          "avg": 4.3
+        },
+        {
+          "month": "2026-11",
+          "vouches": 43,
+          "avg": 4.3
+        }
+      ],
+      "inclusivity": [
+        {
+          "month": "2026-06",
+          "vouches": 19,
+          "avg": 4.3
+        },
+        {
+          "month": "2026-07",
+          "vouches": 33,
+          "avg": 4.3
+        },
+        {
+          "month": "2026-08",
+          "vouches": 32,
+          "avg": 4.4
+        },
+        {
+          "month": "2026-09",
+          "vouches": 29,
+          "avg": 4.5
+        },
+        {
+          "month": "2026-10",
+          "vouches": 39,
+          "avg": 4.4
+        },
+        {
+          "month": "2026-11",
+          "vouches": 43,
+          "avg": 4.4
+        }
+      ],
+      "integrity": [
+        {
+          "month": "2026-06",
+          "vouches": 19,
+          "avg": 2.7
+        },
+        {
+          "month": "2026-07",
+          "vouches": 33,
+          "avg": 2.6
+        },
+        {
+          "month": "2026-08",
+          "vouches": 32,
+          "avg": 2.5
+        },
+        {
+          "month": "2026-09",
+          "vouches": 29,
+          "avg": 2.7
+        },
+        {
+          "month": "2026-10",
+          "vouches": 39,
+          "avg": 2.6
+        },
+        {
+          "month": "2026-11",
+          "vouches": 43,
+          "avg": 2.7
+        }
+      ]
+    }
+  },
+  {
+    "place_id": "fda4b5c3-f4d9-425f-9b33-bb1b9ffc35ea",
+    "place_name": "Persimmon Yoga",
+    "snapshot_date": "2026-11-30",
+    "vouch_count": 2,
+    "recommend_yes_pct": null,
+    "recommend_meh_pct": null,
+    "recommend_no_pct": null,
+    "impact_avg": null,
+    "inclusivity_avg": null,
+    "integrity_avg": null,
+    "sub_avgs": null,
+    "distributions": null,
+    "welcome_signal_counts": null,
+    "trend": null
+  },
+  {
+    "place_id": "bf1f0569-e74e-445d-83b9-06fa9b9dc0e9",
+    "place_name": "Sunflower & Bloom",
+    "snapshot_date": "2026-11-30",
+    "vouch_count": 144,
+    "recommend_yes_pct": 59,
+    "recommend_meh_pct": 37,
+    "recommend_no_pct": 4,
+    "impact_avg": 3.7,
+    "inclusivity_avg": 4.7,
+    "integrity_avg": 3.2,
+    "sub_avgs": {
+      "impact_partnerships": 3.7,
+      "impact_giving_back": 3.7,
+      "inclusivity_facilities": 4.7,
+      "inclusivity_welcome": 4.6,
+      "integrity_politics": 3.2,
+      "integrity_service": 3.2
+    },
+    "distributions": {
+      "impact": {
+        "1": 0,
+        "2": 26,
+        "3": 98,
+        "4": 112,
+        "5": 52
+      },
+      "inclusivity": {
+        "1": 0,
+        "2": 1,
+        "3": 9,
+        "4": 76,
+        "5": 202
+      },
+      "integrity": {
+        "1": 6,
+        "2": 40,
+        "3": 143,
+        "4": 84,
+        "5": 15
+      }
+    },
+    "welcome_signal_counts": {
+      "flags": 46,
+      "stickers": 58,
+      "signs": 43,
+      "other": 15
+    },
+    "trend": {
+      "impact": [
+        {
+          "month": "2026-06",
+          "vouches": 0,
+          "avg": null
+        },
+        {
+          "month": "2026-07",
+          "vouches": 1,
+          "avg": null
+        },
+        {
+          "month": "2026-08",
+          "vouches": 43,
+          "avg": null
+        },
+        {
+          "month": "2026-09",
+          "vouches": 49,
+          "avg": null
+        },
+        {
+          "month": "2026-10",
+          "vouches": 25,
+          "avg": null
+        },
+        {
+          "month": "2026-11",
+          "vouches": 26,
+          "avg": null
+        }
+      ],
+      "inclusivity": [
+        {
+          "month": "2026-06",
+          "vouches": 0,
+          "avg": null
+        },
+        {
+          "month": "2026-07",
+          "vouches": 1,
+          "avg": null
+        },
+        {
+          "month": "2026-08",
+          "vouches": 43,
+          "avg": null
+        },
+        {
+          "month": "2026-09",
+          "vouches": 49,
+          "avg": null
+        },
+        {
+          "month": "2026-10",
+          "vouches": 25,
+          "avg": null
+        },
+        {
+          "month": "2026-11",
+          "vouches": 26,
+          "avg": null
+        }
+      ],
+      "integrity": [
+        {
+          "month": "2026-06",
+          "vouches": 0,
+          "avg": null
+        },
+        {
+          "month": "2026-07",
+          "vouches": 1,
+          "avg": null
+        },
+        {
+          "month": "2026-08",
+          "vouches": 43,
+          "avg": null
+        },
+        {
+          "month": "2026-09",
+          "vouches": 49,
+          "avg": null
+        },
+        {
+          "month": "2026-10",
+          "vouches": 25,
+          "avg": null
+        },
+        {
+          "month": "2026-11",
+          "vouches": 26,
+          "avg": null
+        }
+      ]
+    }
+  },
+  {
+    "place_id": "36245f05-3aed-4a8b-b961-d7cc77ef2796",
+    "place_name": "Yucca & Thyme",
+    "snapshot_date": "2026-11-30",
+    "vouch_count": 277,
+    "recommend_yes_pct": 84,
+    "recommend_meh_pct": 12,
+    "recommend_no_pct": 5,
+    "impact_avg": 4.0,
+    "inclusivity_avg": 4.0,
+    "integrity_avg": 4.5,
+    "sub_avgs": {
+      "impact_partnerships": 4.0,
+      "impact_giving_back": 4.0,
+      "inclusivity_facilities": 4.0,
+      "inclusivity_welcome": 3.9,
+      "integrity_politics": 4.5,
+      "integrity_service": 4.5
+    },
+    "distributions": {
+      "impact": {
+        "1": 0,
+        "2": 15,
+        "3": 124,
+        "4": 259,
+        "5": 156
+      },
+      "inclusivity": {
+        "1": 1,
+        "2": 14,
+        "3": 133,
+        "4": 254,
+        "5": 152
+      },
+      "integrity": {
+        "1": 0,
+        "2": 8,
+        "3": 32,
+        "4": 194,
+        "5": 320
+      }
+    },
+    "welcome_signal_counts": {
+      "stickers": 133,
+      "flags": 92,
+      "other": 28,
+      "signs": 80
+    },
+    "trend": {
+      "impact": [
+        {
+          "month": "2026-06",
+          "vouches": 22,
+          "avg": 4.0
+        },
+        {
+          "month": "2026-07",
+          "vouches": 26,
+          "avg": 4.0
+        },
+        {
+          "month": "2026-08",
+          "vouches": 45,
+          "avg": 4.0
+        },
+        {
+          "month": "2026-09",
+          "vouches": 36,
+          "avg": 4.0
+        },
+        {
+          "month": "2026-10",
+          "vouches": 46,
+          "avg": 3.9
+        },
+        {
+          "month": "2026-11",
+          "vouches": 52,
+          "avg": 4.1
+        }
+      ],
+      "inclusivity": [
+        {
+          "month": "2026-06",
+          "vouches": 22,
+          "avg": 3.8
+        },
+        {
+          "month": "2026-07",
+          "vouches": 26,
+          "avg": 3.8
+        },
+        {
+          "month": "2026-08",
+          "vouches": 45,
+          "avg": 3.9
+        },
+        {
+          "month": "2026-09",
+          "vouches": 36,
+          "avg": 4.0
+        },
+        {
+          "month": "2026-10",
+          "vouches": 46,
+          "avg": 4.1
+        },
+        {
+          "month": "2026-11",
+          "vouches": 52,
+          "avg": 4.0
+        }
+      ],
+      "integrity": [
+        {
+          "month": "2026-06",
+          "vouches": 22,
+          "avg": 4.6
+        },
+        {
+          "month": "2026-07",
+          "vouches": 26,
+          "avg": 4.5
+        },
+        {
+          "month": "2026-08",
+          "vouches": 45,
+          "avg": 4.5
+        },
+        {
+          "month": "2026-09",
+          "vouches": 36,
+          "avg": 4.5
+        },
+        {
+          "month": "2026-10",
+          "vouches": 46,
+          "avg": 4.5
+        },
+        {
+          "month": "2026-11",
+          "vouches": 52,
+          "avg": 4.4
+        }
+      ]
+    }
+  },
+  {
+    "place_id": "8ba86b67-0bff-4b47-bdbf-2ef3a835b215",
+    "place_name": "Firefly & Thyme",
+    "snapshot_date": "2026-11-30",
+    "vouch_count": 7,
+    "recommend_yes_pct": 86,
+    "recommend_meh_pct": 0,
+    "recommend_no_pct": 14,
+    "impact_avg": 4.6,
+    "inclusivity_avg": 3.5,
+    "integrity_avg": 4.1,
+    "sub_avgs": {
+      "impact_partnerships": 4.4,
+      "impact_giving_back": 4.9,
+      "inclusivity_facilities": 3.4,
+      "inclusivity_welcome": 3.6,
+      "integrity_politics": 3.7,
+      "integrity_service": 4.4
+    },
+    "distributions": {
+      "impact": {
+        "1": 0,
+        "2": 0,
+        "3": 0,
+        "4": 5,
+        "5": 9
+      },
+      "inclusivity": {
+        "1": 0,
+        "2": 2,
+        "3": 5,
+        "4": 5,
+        "5": 2
+      },
+      "integrity": {
+        "1": 0,
+        "2": 0,
+        "3": 4,
+        "4": 5,
+        "5": 5
+      }
+    },
+    "welcome_signal_counts": {
+      "stickers": 3,
+      "signs": 4,
+      "flags": 2,
+      "other": 1
+    },
+    "trend": {
+      "impact": [
+        {
+          "month": "2026-06",
+          "vouches": 0,
+          "avg": null
+        },
+        {
+          "month": "2026-07",
+          "vouches": 0,
+          "avg": null
+        },
+        {
+          "month": "2026-08",
+          "vouches": 0,
+          "avg": null
+        },
+        {
+          "month": "2026-09",
+          "vouches": 0,
+          "avg": null
+        },
+        {
+          "month": "2026-10",
+          "vouches": 0,
+          "avg": null
+        },
+        {
+          "month": "2026-11",
+          "vouches": 7,
+          "avg": 4.6
+        }
+      ],
+      "inclusivity": [
+        {
+          "month": "2026-06",
+          "vouches": 0,
+          "avg": null
+        },
+        {
+          "month": "2026-07",
+          "vouches": 0,
+          "avg": null
+        },
+        {
+          "month": "2026-08",
+          "vouches": 0,
+          "avg": null
+        },
+        {
+          "month": "2026-09",
+          "vouches": 0,
+          "avg": null
+        },
+        {
+          "month": "2026-10",
+          "vouches": 0,
+          "avg": null
+        },
+        {
+          "month": "2026-11",
+          "vouches": 7,
+          "avg": 3.5
+        }
+      ],
+      "integrity": [
+        {
+          "month": "2026-06",
+          "vouches": 0,
+          "avg": null
+        },
+        {
+          "month": "2026-07",
+          "vouches": 0,
+          "avg": null
+        },
+        {
+          "month": "2026-08",
+          "vouches": 0,
+          "avg": null
+        },
+        {
+          "month": "2026-09",
+          "vouches": 0,
+          "avg": null
+        },
+        {
+          "month": "2026-10",
+          "vouches": 0,
+          "avg": null
+        },
+        {
+          "month": "2026-11",
+          "vouches": 7,
+          "avg": 4.1
+        }
+      ]
+    }
+  },
+  {
+    "place_id": "9ee90d1c-be51-4923-b208-fb037e6e8ee4",
+    "place_name": "Willow & Bloom",
+    "snapshot_date": "2026-11-30",
+    "vouch_count": 158,
+    "recommend_yes_pct": 84,
+    "recommend_meh_pct": 12,
+    "recommend_no_pct": 4,
+    "impact_avg": 3.9,
+    "inclusivity_avg": 4.1,
+    "integrity_avg": 4.3,
+    "sub_avgs": {
+      "impact_partnerships": 3.9,
+      "impact_giving_back": 4.0,
+      "inclusivity_facilities": 4.1,
+      "inclusivity_welcome": 4.2,
+      "integrity_politics": 4.4,
+      "integrity_service": 4.3
+    },
+    "distributions": {
+      "impact": {
+        "1": 0,
+        "2": 12,
+        "3": 84,
+        "4": 133,
+        "5": 87
+      },
+      "inclusivity": {
+        "1": 0,
+        "2": 7,
+        "3": 57,
+        "4": 143,
+        "5": 109
+      },
+      "integrity": {
+        "1": 0,
+        "2": 2,
+        "3": 34,
+        "4": 133,
+        "5": 147
+      }
+    },
+    "welcome_signal_counts": {
+      "stickers": 62,
+      "signs": 58,
+      "other": 12,
+      "flags": 51
+    },
+    "trend": {
+      "impact": [
+        {
+          "month": "2026-06",
+          "vouches": 11,
+          "avg": 3.5
+        },
+        {
+          "month": "2026-07",
+          "vouches": 23,
+          "avg": 3.9
+        },
+        {
+          "month": "2026-08",
+          "vouches": 19,
+          "avg": 4.0
+        },
+        {
+          "month": "2026-09",
+          "vouches": 22,
+          "avg": 4.0
+        },
+        {
+          "month": "2026-10",
+          "vouches": 26,
+          "avg": 4.0
+        },
+        {
+          "month": "2026-11",
+          "vouches": 28,
+          "avg": 4.0
+        }
+      ],
+      "inclusivity": [
+        {
+          "month": "2026-06",
+          "vouches": 11,
+          "avg": 4.0
+        },
+        {
+          "month": "2026-07",
+          "vouches": 23,
+          "avg": 4.2
+        },
+        {
+          "month": "2026-08",
+          "vouches": 19,
+          "avg": 3.8
+        },
+        {
+          "month": "2026-09",
+          "vouches": 22,
+          "avg": 4.1
+        },
+        {
+          "month": "2026-10",
+          "vouches": 26,
+          "avg": 4.2
+        },
+        {
+          "month": "2026-11",
+          "vouches": 28,
+          "avg": 4.1
+        }
+      ],
+      "integrity": [
+        {
+          "month": "2026-06",
+          "vouches": 11,
+          "avg": 4.4
+        },
+        {
+          "month": "2026-07",
+          "vouches": 23,
+          "avg": 4.5
+        },
+        {
+          "month": "2026-08",
+          "vouches": 19,
+          "avg": 4.3
+        },
+        {
+          "month": "2026-09",
+          "vouches": 22,
+          "avg": 4.3
+        },
+        {
+          "month": "2026-10",
+          "vouches": 26,
+          "avg": 4.2
+        },
+        {
+          "month": "2026-11",
+          "vouches": 28,
+          "avg": 4.3
+        }
+      ]
+    }
+  },
+  {
+    "place_id": "1cdf563c-edf5-4cb7-a9e1-e2f498eaf63d",
+    "place_name": "Otter & Smoke",
+    "snapshot_date": "2026-11-30",
+    "vouch_count": 133,
+    "recommend_yes_pct": 74,
+    "recommend_meh_pct": 23,
+    "recommend_no_pct": 4,
+    "impact_avg": 4.1,
+    "inclusivity_avg": 3.8,
+    "integrity_avg": 4.1,
+    "sub_avgs": {
+      "impact_partnerships": 4.0,
+      "impact_giving_back": 4.2,
+      "inclusivity_facilities": 3.9,
+      "inclusivity_welcome": 3.7,
+      "integrity_politics": 4.0,
+      "integrity_service": 4.1
+    },
+    "distributions": {
+      "impact": {
+        "1": 0,
+        "2": 6,
+        "3": 57,
+        "4": 104,
+        "5": 99
+      },
+      "inclusivity": {
+        "1": 0,
+        "2": 13,
+        "3": 78,
+        "4": 123,
+        "5": 52
+      },
+      "integrity": {
+        "1": 1,
+        "2": 6,
+        "3": 55,
+        "4": 119,
+        "5": 85
+      }
+    },
+    "welcome_signal_counts": {
+      "signs": 45,
+      "stickers": 60,
+      "flags": 50,
+      "other": 7
+    },
+    "trend": {
+      "impact": [
+        {
+          "month": "2026-06",
+          "vouches": 16,
+          "avg": 4.1
+        },
+        {
+          "month": "2026-07",
+          "vouches": 14,
+          "avg": 4.0
+        },
+        {
+          "month": "2026-08",
+          "vouches": 20,
+          "avg": 4.3
+        },
+        {
+          "month": "2026-09",
+          "vouches": 23,
+          "avg": 4.1
+        },
+        {
+          "month": "2026-10",
+          "vouches": 24,
+          "avg": 4.1
+        },
+        {
+          "month": "2026-11",
+          "vouches": 19,
+          "avg": 4.2
+        }
+      ],
+      "inclusivity": [
+        {
+          "month": "2026-06",
+          "vouches": 16,
+          "avg": 3.5
+        },
+        {
+          "month": "2026-07",
+          "vouches": 14,
+          "avg": 3.8
+        },
+        {
+          "month": "2026-08",
+          "vouches": 20,
+          "avg": 4.0
+        },
+        {
+          "month": "2026-09",
+          "vouches": 23,
+          "avg": 3.8
+        },
+        {
+          "month": "2026-10",
+          "vouches": 24,
+          "avg": 3.8
+        },
+        {
+          "month": "2026-11",
+          "vouches": 19,
+          "avg": 3.9
+        }
+      ],
+      "integrity": [
+        {
+          "month": "2026-06",
+          "vouches": 16,
+          "avg": 4.1
+        },
+        {
+          "month": "2026-07",
+          "vouches": 14,
+          "avg": 4.2
+        },
+        {
+          "month": "2026-08",
+          "vouches": 20,
+          "avg": 4.2
+        },
+        {
+          "month": "2026-09",
+          "vouches": 23,
+          "avg": 3.9
+        },
+        {
+          "month": "2026-10",
+          "vouches": 24,
+          "avg": 4.0
+        },
+        {
+          "month": "2026-11",
+          "vouches": 19,
+          "avg": 4.2
+        }
+      ]
+    }
+  },
+  {
+    "place_id": "f5a64bd1-7df2-4ab7-a603-f43ad169dc41",
+    "place_name": "Yucca Ink",
+    "snapshot_date": "2026-11-30",
+    "vouch_count": 132,
+    "recommend_yes_pct": 49,
+    "recommend_meh_pct": 48,
+    "recommend_no_pct": 3,
+    "impact_avg": 3.7,
+    "inclusivity_avg": 4.1,
+    "integrity_avg": 3.4,
+    "sub_avgs": {
+      "impact_partnerships": 3.7,
+      "impact_giving_back": 3.7,
+      "inclusivity_facilities": 4.1,
+      "inclusivity_welcome": 4.1,
+      "integrity_politics": 3.4,
+      "integrity_service": 3.5
+    },
+    "distributions": {
+      "impact": {
+        "1": 3,
+        "2": 19,
+        "3": 72,
+        "4": 124,
+        "5": 46
+      },
+      "inclusivity": {
+        "1": 1,
+        "2": 4,
+        "3": 61,
+        "4": 100,
+        "5": 98
+      },
+      "integrity": {
+        "1": 0,
+        "2": 38,
+        "3": 109,
+        "4": 87,
+        "5": 30
+      }
+    },
+    "welcome_signal_counts": {
+      "flags": 53,
+      "signs": 42,
+      "stickers": 68,
+      "other": 6
+    },
+    "trend": {
+      "impact": [
+        {
+          "month": "2026-06",
+          "vouches": 9,
+          "avg": 3.6
+        },
+        {
+          "month": "2026-07",
+          "vouches": 15,
+          "avg": 3.6
+        },
+        {
+          "month": "2026-08",
+          "vouches": 18,
+          "avg": 3.8
+        },
+        {
+          "month": "2026-09",
+          "vouches": 18,
+          "avg": 3.6
+        },
+        {
+          "month": "2026-10",
+          "vouches": 22,
+          "avg": 4.0
+        },
+        {
+          "month": "2026-11",
+          "vouches": 27,
+          "avg": 3.7
+        }
+      ],
+      "inclusivity": [
+        {
+          "month": "2026-06",
+          "vouches": 9,
+          "avg": 4.1
+        },
+        {
+          "month": "2026-07",
+          "vouches": 15,
+          "avg": 3.9
+        },
+        {
+          "month": "2026-08",
+          "vouches": 18,
+          "avg": 4.3
+        },
+        {
+          "month": "2026-09",
+          "vouches": 18,
+          "avg": 4.2
+        },
+        {
+          "month": "2026-10",
+          "vouches": 22,
+          "avg": 4.0
+        },
+        {
+          "month": "2026-11",
+          "vouches": 27,
+          "avg": 4.2
+        }
+      ],
+      "integrity": [
+        {
+          "month": "2026-06",
+          "vouches": 9,
+          "avg": 3.4
+        },
+        {
+          "month": "2026-07",
+          "vouches": 15,
+          "avg": 3.4
+        },
+        {
+          "month": "2026-08",
+          "vouches": 18,
+          "avg": 3.3
+        },
+        {
+          "month": "2026-09",
+          "vouches": 18,
+          "avg": 3.5
+        },
+        {
+          "month": "2026-10",
+          "vouches": 22,
+          "avg": 3.3
+        },
+        {
+          "month": "2026-11",
+          "vouches": 27,
+          "avg": 3.5
+        }
+      ]
+    }
+  },
+  {
+    "place_id": "93d758b4-d23a-46c5-ae27-c8879d8ff55e",
+    "place_name": "The Honeysuckle Insurance",
+    "snapshot_date": "2026-11-30",
+    "vouch_count": 654,
+    "recommend_yes_pct": 43,
+    "recommend_meh_pct": 54,
+    "recommend_no_pct": 3,
+    "impact_avg": 4.1,
+    "inclusivity_avg": 3.2,
+    "integrity_avg": 3.8,
+    "sub_avgs": {
+      "impact_partnerships": 4.1,
+      "impact_giving_back": 4.1,
+      "inclusivity_facilities": 3.2,
+      "inclusivity_welcome": 3.2,
+      "integrity_politics": 3.8,
+      "integrity_service": 3.8
+    },
+    "distributions": {
+      "impact": {
+        "1": 0,
+        "2": 35,
+        "3": 236,
+        "4": 577,
+        "5": 460
+      },
+      "inclusivity": {
+        "1": 22,
+        "2": 271,
+        "3": 566,
+        "4": 370,
+        "5": 79
+      },
+      "integrity": {
+        "1": 3,
+        "2": 55,
+        "3": 401,
+        "4": 560,
+        "5": 289
+      }
+    },
+    "welcome_signal_counts": {
+      "flags": 235,
+      "signs": 204,
+      "stickers": 299,
+      "other": 46
+    },
+    "trend": {
+      "impact": [
+        {
+          "month": "2026-06",
+          "vouches": 58,
+          "avg": 4.1
+        },
+        {
+          "month": "2026-07",
+          "vouches": 80,
+          "avg": 4.1
+        },
+        {
+          "month": "2026-08",
+          "vouches": 85,
+          "avg": 4.1
+        },
+        {
+          "month": "2026-09",
+          "vouches": 105,
+          "avg": 4.1
+        },
+        {
+          "month": "2026-10",
+          "vouches": 100,
+          "avg": 4.1
+        },
+        {
+          "month": "2026-11",
+          "vouches": 119,
+          "avg": 4.1
+        }
+      ],
+      "inclusivity": [
+        {
+          "month": "2026-06",
+          "vouches": 58,
+          "avg": 3.1
+        },
+        {
+          "month": "2026-07",
+          "vouches": 80,
+          "avg": 3.2
+        },
+        {
+          "month": "2026-08",
+          "vouches": 85,
+          "avg": 3.2
+        },
+        {
+          "month": "2026-09",
+          "vouches": 105,
+          "avg": 3.2
+        },
+        {
+          "month": "2026-10",
+          "vouches": 100,
+          "avg": 3.1
+        },
+        {
+          "month": "2026-11",
+          "vouches": 119,
+          "avg": 3.2
+        }
+      ],
+      "integrity": [
+        {
+          "month": "2026-06",
+          "vouches": 58,
+          "avg": 3.7
+        },
+        {
+          "month": "2026-07",
+          "vouches": 80,
+          "avg": 3.8
+        },
+        {
+          "month": "2026-08",
+          "vouches": 85,
+          "avg": 3.8
+        },
+        {
+          "month": "2026-09",
+          "vouches": 105,
+          "avg": 3.9
+        },
+        {
+          "month": "2026-10",
+          "vouches": 100,
+          "avg": 3.8
+        },
+        {
+          "month": "2026-11",
+          "vouches": 119,
+          "avg": 3.8
+        }
+      ]
+    }
+  },
+  {
+    "place_id": "ee7bf491-22ff-4894-ba40-d3da76a840e3",
+    "place_name": "The Peach Karaoke",
+    "snapshot_date": "2026-11-30",
+    "vouch_count": 104,
+    "recommend_yes_pct": 85,
+    "recommend_meh_pct": 11,
+    "recommend_no_pct": 5,
+    "impact_avg": 4.3,
+    "inclusivity_avg": 4.2,
+    "integrity_avg": 4.0,
+    "sub_avgs": {
+      "impact_partnerships": 4.3,
+      "impact_giving_back": 4.4,
+      "inclusivity_facilities": 4.1,
+      "inclusivity_welcome": 4.2,
+      "integrity_politics": 4.0,
+      "integrity_service": 4.1
+    },
+    "distributions": {
+      "impact": {
+        "1": 0,
+        "2": 1,
+        "3": 20,
+        "4": 94,
+        "5": 93
+      },
+      "inclusivity": {
+        "1": 0,
+        "2": 6,
+        "3": 30,
+        "4": 94,
+        "5": 78
+      },
+      "integrity": {
+        "1": 0,
+        "2": 9,
+        "3": 40,
+        "4": 91,
+        "5": 68
+      }
+    },
+    "welcome_signal_counts": {
+      "flags": 43,
+      "stickers": 53,
+      "signs": 29,
+      "other": 9
+    },
+    "trend": {
+      "impact": [
+        {
+          "month": "2026-06",
+          "vouches": 15,
+          "avg": 4.3
+        },
+        {
+          "month": "2026-07",
+          "vouches": 9,
+          "avg": 4.3
+        },
+        {
+          "month": "2026-08",
+          "vouches": 13,
+          "avg": 4.3
+        },
+        {
+          "month": "2026-09",
+          "vouches": 24,
+          "avg": 4.4
+        },
+        {
+          "month": "2026-10",
+          "vouches": 19,
+          "avg": 4.3
+        },
+        {
+          "month": "2026-11",
+          "vouches": 14,
+          "avg": 4.3
+        }
+      ],
+      "inclusivity": [
+        {
+          "month": "2026-06",
+          "vouches": 15,
+          "avg": 4.3
+        },
+        {
+          "month": "2026-07",
+          "vouches": 9,
+          "avg": 4.2
+        },
+        {
+          "month": "2026-08",
+          "vouches": 13,
+          "avg": 4.1
+        },
+        {
+          "month": "2026-09",
+          "vouches": 24,
+          "avg": 4.1
+        },
+        {
+          "month": "2026-10",
+          "vouches": 19,
+          "avg": 4.3
+        },
+        {
+          "month": "2026-11",
+          "vouches": 14,
+          "avg": 4.1
+        }
+      ],
+      "integrity": [
+        {
+          "month": "2026-06",
+          "vouches": 15,
+          "avg": 4.0
+        },
+        {
+          "month": "2026-07",
+          "vouches": 9,
+          "avg": 4.0
+        },
+        {
+          "month": "2026-08",
+          "vouches": 13,
+          "avg": 4.2
+        },
+        {
+          "month": "2026-09",
+          "vouches": 24,
+          "avg": 4.2
+        },
+        {
+          "month": "2026-10",
+          "vouches": 19,
+          "avg": 3.9
+        },
+        {
+          "month": "2026-11",
+          "vouches": 14,
+          "avg": 3.9
+        }
+      ]
+    }
+  },
+  {
+    "place_id": "7de72be5-fe1d-45af-af45-b8af04e1cf05",
+    "place_name": "The Kestrel Barber Co.",
+    "snapshot_date": "2026-11-30",
+    "vouch_count": 128,
+    "recommend_yes_pct": 88,
+    "recommend_meh_pct": 10,
+    "recommend_no_pct": 2,
+    "impact_avg": 4.1,
+    "inclusivity_avg": 4.7,
+    "integrity_avg": 4.2,
+    "sub_avgs": {
+      "impact_partnerships": 4.1,
+      "impact_giving_back": 4.1,
+      "inclusivity_facilities": 4.7,
+      "inclusivity_welcome": 4.7,
+      "integrity_politics": 4.2,
+      "integrity_service": 4.3
+    },
+    "distributions": {
+      "impact": {
+        "1": 0,
+        "2": 7,
+        "3": 52,
+        "4": 108,
+        "5": 89
+      },
+      "inclusivity": {
+        "1": 0,
+        "2": 1,
+        "3": 10,
+        "4": 58,
+        "5": 187
+      },
+      "integrity": {
+        "1": 0,
+        "2": 5,
+        "3": 32,
+        "4": 117,
+        "5": 102
+      }
+    },
+    "welcome_signal_counts": {
+      "other": 12,
+      "stickers": 46,
+      "signs": 52,
+      "flags": 52
+    },
+    "trend": {
+      "impact": [
+        {
+          "month": "2026-06",
+          "vouches": 9,
+          "avg": 4.2
+        },
+        {
+          "month": "2026-07",
+          "vouches": 16,
+          "avg": 3.9
+        },
+        {
+          "month": "2026-08",
+          "vouches": 22,
+          "avg": 4.2
+        },
+        {
+          "month": "2026-09",
+          "vouches": 18,
+          "avg": 4.0
+        },
+        {
+          "month": "2026-10",
+          "vouches": 14,
+          "avg": 4.2
+        },
+        {
+          "month": "2026-11",
+          "vouches": 30,
+          "avg": 4.0
+        }
+      ],
+      "inclusivity": [
+        {
+          "month": "2026-06",
+          "vouches": 9,
+          "avg": 4.8
+        },
+        {
+          "month": "2026-07",
+          "vouches": 16,
+          "avg": 4.8
+        },
+        {
+          "month": "2026-08",
+          "vouches": 22,
+          "avg": 4.6
+        },
+        {
+          "month": "2026-09",
+          "vouches": 18,
+          "avg": 4.8
+        },
+        {
+          "month": "2026-10",
+          "vouches": 14,
+          "avg": 4.6
+        },
+        {
+          "month": "2026-11",
+          "vouches": 30,
+          "avg": 4.6
+        }
+      ],
+      "integrity": [
+        {
+          "month": "2026-06",
+          "vouches": 9,
+          "avg": 4.3
+        },
+        {
+          "month": "2026-07",
+          "vouches": 16,
+          "avg": 4.0
+        },
+        {
+          "month": "2026-08",
+          "vouches": 22,
+          "avg": 4.3
+        },
+        {
+          "month": "2026-09",
+          "vouches": 18,
+          "avg": 4.2
+        },
+        {
+          "month": "2026-10",
+          "vouches": 14,
+          "avg": 4.3
+        },
+        {
+          "month": "2026-11",
+          "vouches": 30,
+          "avg": 4.3
+        }
+      ]
+    }
+  },
+  {
+    "place_id": "8e669ac4-657f-4f14-9134-d00b29ac09ce",
+    "place_name": "Plum & Pine",
+    "snapshot_date": "2026-11-30",
+    "vouch_count": 120,
+    "recommend_yes_pct": 80,
+    "recommend_meh_pct": 15,
+    "recommend_no_pct": 5,
+    "impact_avg": 3.9,
+    "inclusivity_avg": 4.0,
+    "integrity_avg": 4.6,
+    "sub_avgs": {
+      "impact_partnerships": 3.9,
+      "impact_giving_back": 4.0,
+      "inclusivity_facilities": 4.0,
+      "inclusivity_welcome": 4.1,
+      "integrity_politics": 4.7,
+      "integrity_service": 4.6
+    },
+    "distributions": {
+      "impact": {
+        "1": 0,
+        "2": 12,
+        "3": 49,
+        "4": 119,
+        "5": 60
+      },
+      "inclusivity": {
+        "1": 2,
+        "2": 8,
+        "3": 47,
+        "4": 106,
+        "5": 77
+      },
+      "integrity": {
+        "1": 0,
+        "2": 1,
+        "3": 7,
+        "4": 69,
+        "5": 163
+      }
+    },
+    "welcome_signal_counts": {
+      "stickers": 50,
+      "signs": 35,
+      "flags": 53,
+      "other": 11
+    },
+    "trend": {
+      "impact": [
+        {
+          "month": "2026-06",
+          "vouches": 16,
+          "avg": 4.1
+        },
+        {
+          "month": "2026-07",
+          "vouches": 13,
+          "avg": 3.6
+        },
+        {
+          "month": "2026-08",
+          "vouches": 17,
+          "avg": 3.7
+        },
+        {
+          "month": "2026-09",
+          "vouches": 14,
+          "avg": 4.1
+        },
+        {
+          "month": "2026-10",
+          "vouches": 17,
+          "avg": 4.2
+        },
+        {
+          "month": "2026-11",
+          "vouches": 25,
+          "avg": 3.9
+        }
+      ],
+      "inclusivity": [
+        {
+          "month": "2026-06",
+          "vouches": 16,
+          "avg": 4.0
+        },
+        {
+          "month": "2026-07",
+          "vouches": 13,
+          "avg": 3.9
+        },
+        {
+          "month": "2026-08",
+          "vouches": 17,
+          "avg": 4.0
+        },
+        {
+          "month": "2026-09",
+          "vouches": 14,
+          "avg": 4.1
+        },
+        {
+          "month": "2026-10",
+          "vouches": 17,
+          "avg": 3.7
+        },
+        {
+          "month": "2026-11",
+          "vouches": 25,
+          "avg": 4.1
+        }
+      ],
+      "integrity": [
+        {
+          "month": "2026-06",
+          "vouches": 16,
+          "avg": 4.6
+        },
+        {
+          "month": "2026-07",
+          "vouches": 13,
+          "avg": 4.6
+        },
+        {
+          "month": "2026-08",
+          "vouches": 17,
+          "avg": 4.6
+        },
+        {
+          "month": "2026-09",
+          "vouches": 14,
+          "avg": 4.6
+        },
+        {
+          "month": "2026-10",
+          "vouches": 17,
+          "avg": 4.5
+        },
+        {
+          "month": "2026-11",
+          "vouches": 25,
+          "avg": 4.8
+        }
+      ]
+    }
+  },
+  {
+    "place_id": "61b9c65c-97e8-4734-a608-65c6a8096f4d",
+    "place_name": "Plum Dance Co.",
+    "snapshot_date": "2026-11-30",
+    "vouch_count": 133,
+    "recommend_yes_pct": 36,
+    "recommend_meh_pct": 57,
+    "recommend_no_pct": 7,
+    "impact_avg": 3.2,
+    "inclusivity_avg": 4.1,
+    "integrity_avg": 3.6,
+    "sub_avgs": {
+      "impact_partnerships": 3.3,
+      "impact_giving_back": 3.0,
+      "inclusivity_facilities": 4.0,
+      "inclusivity_welcome": 4.1,
+      "integrity_politics": 3.6,
+      "integrity_service": 3.7
+    },
+    "distributions": {
+      "impact": {
+        "1": 10,
+        "2": 42,
+        "3": 119,
+        "4": 83,
+        "5": 12
+      },
+      "inclusivity": {
+        "1": 0,
+        "2": 5,
+        "3": 54,
+        "4": 122,
+        "5": 85
+      },
+      "integrity": {
+        "1": 0,
+        "2": 26,
+        "3": 96,
+        "4": 98,
+        "5": 46
+      }
+    },
+    "welcome_signal_counts": {
+      "flags": 43,
+      "stickers": 53,
+      "signs": 38,
+      "other": 10
+    },
+    "trend": {
+      "impact": [
+        {
+          "month": "2026-06",
+          "vouches": 13,
+          "avg": 3.2
+        },
+        {
+          "month": "2026-07",
+          "vouches": 29,
+          "avg": 3.2
+        },
+        {
+          "month": "2026-08",
+          "vouches": 25,
+          "avg": 3.3
+        },
+        {
+          "month": "2026-09",
+          "vouches": 21,
+          "avg": 3.3
+        },
+        {
+          "month": "2026-10",
+          "vouches": 26,
+          "avg": 3.1
+        },
+        {
+          "month": "2026-11",
+          "vouches": 19,
+          "avg": 3.0
+        }
+      ],
+      "inclusivity": [
+        {
+          "month": "2026-06",
+          "vouches": 13,
+          "avg": 4.2
+        },
+        {
+          "month": "2026-07",
+          "vouches": 29,
+          "avg": 4.0
+        },
+        {
+          "month": "2026-08",
+          "vouches": 25,
+          "avg": 4.1
+        },
+        {
+          "month": "2026-09",
+          "vouches": 21,
+          "avg": 4.2
+        },
+        {
+          "month": "2026-10",
+          "vouches": 26,
+          "avg": 4.0
+        },
+        {
+          "month": "2026-11",
+          "vouches": 19,
+          "avg": 4.0
+        }
+      ],
+      "integrity": [
+        {
+          "month": "2026-06",
+          "vouches": 13,
+          "avg": 3.5
+        },
+        {
+          "month": "2026-07",
+          "vouches": 29,
+          "avg": 3.6
+        },
+        {
+          "month": "2026-08",
+          "vouches": 25,
+          "avg": 3.7
+        },
+        {
+          "month": "2026-09",
+          "vouches": 21,
+          "avg": 3.5
+        },
+        {
+          "month": "2026-10",
+          "vouches": 26,
+          "avg": 3.7
+        },
+        {
+          "month": "2026-11",
+          "vouches": 19,
+          "avg": 3.5
+        }
+      ]
+    }
+  },
+  {
+    "place_id": "a4f83aa3-7a61-4f3b-b8de-c7298ea9887b",
+    "place_name": "Fig Stage",
+    "snapshot_date": "2026-11-30",
+    "vouch_count": 134,
+    "recommend_yes_pct": 57,
+    "recommend_meh_pct": 37,
+    "recommend_no_pct": 6,
+    "impact_avg": 3.3,
+    "inclusivity_avg": 4.2,
+    "integrity_avg": 4.1,
+    "sub_avgs": {
+      "impact_partnerships": 3.3,
+      "impact_giving_back": 3.3,
+      "inclusivity_facilities": 4.2,
+      "inclusivity_welcome": 4.2,
+      "integrity_politics": 4.1,
+      "integrity_service": 4.1
+    },
+    "distributions": {
+      "impact": {
+        "1": 5,
+        "2": 41,
+        "3": 110,
+        "4": 93,
+        "5": 19
+      },
+      "inclusivity": {
+        "1": 0,
+        "2": 5,
+        "3": 39,
+        "4": 124,
+        "5": 100
+      },
+      "integrity": {
+        "1": 0,
+        "2": 6,
+        "3": 47,
+        "4": 129,
+        "5": 86
+      }
+    },
+    "welcome_signal_counts": {
+      "flags": 42,
+      "stickers": 68,
+      "signs": 35,
+      "other": 19
+    },
+    "trend": {
+      "impact": [
+        {
+          "month": "2026-06",
+          "vouches": 12,
+          "avg": 3.4
+        },
+        {
+          "month": "2026-07",
+          "vouches": 16,
+          "avg": 3.2
+        },
+        {
+          "month": "2026-08",
+          "vouches": 20,
+          "avg": 3.6
+        },
+        {
+          "month": "2026-09",
+          "vouches": 15,
+          "avg": 3.4
+        },
+        {
+          "month": "2026-10",
+          "vouches": 20,
+          "avg": 3.1
+        },
+        {
+          "month": "2026-11",
+          "vouches": 24,
+          "avg": 3.3
+        }
+      ],
+      "inclusivity": [
+        {
+          "month": "2026-06",
+          "vouches": 12,
+          "avg": 4.3
+        },
+        {
+          "month": "2026-07",
+          "vouches": 16,
+          "avg": 4.0
+        },
+        {
+          "month": "2026-08",
+          "vouches": 20,
+          "avg": 4.1
+        },
+        {
+          "month": "2026-09",
+          "vouches": 15,
+          "avg": 4.3
+        },
+        {
+          "month": "2026-10",
+          "vouches": 20,
+          "avg": 4.2
+        },
+        {
+          "month": "2026-11",
+          "vouches": 24,
+          "avg": 4.3
+        }
+      ],
+      "integrity": [
+        {
+          "month": "2026-06",
+          "vouches": 12,
+          "avg": 4.1
+        },
+        {
+          "month": "2026-07",
+          "vouches": 16,
+          "avg": 4.3
+        },
+        {
+          "month": "2026-08",
+          "vouches": 20,
+          "avg": 4.2
+        },
+        {
+          "month": "2026-09",
+          "vouches": 15,
+          "avg": 3.9
+        },
+        {
+          "month": "2026-10",
+          "vouches": 20,
+          "avg": 4.1
+        },
+        {
+          "month": "2026-11",
+          "vouches": 24,
+          "avg": 4.1
+        }
+      ]
+    }
+  },
+  {
+    "place_id": "2e25426b-735b-4cc7-9592-40de03568de6",
+    "place_name": "Sundial & Stem",
+    "snapshot_date": "2026-11-30",
+    "vouch_count": 101,
+    "recommend_yes_pct": 5,
+    "recommend_meh_pct": 83,
+    "recommend_no_pct": 12,
+    "impact_avg": 3.6,
+    "inclusivity_avg": 3.3,
+    "integrity_avg": 2.5,
+    "sub_avgs": {
+      "impact_partnerships": 3.6,
+      "impact_giving_back": 3.5,
+      "inclusivity_facilities": 3.4,
+      "inclusivity_welcome": 3.3,
+      "integrity_politics": 2.4,
+      "integrity_service": 2.6
+    },
+    "distributions": {
+      "impact": {
+        "1": 3,
+        "2": 13,
+        "3": 79,
+        "4": 80,
+        "5": 27
+      },
+      "inclusivity": {
+        "1": 4,
+        "2": 27,
+        "3": 87,
+        "4": 64,
+        "5": 20
+      },
+      "integrity": {
+        "1": 23,
+        "2": 83,
+        "3": 69,
+        "4": 25,
+        "5": 2
+      }
+    },
+    "welcome_signal_counts": {
+      "flags": 32,
+      "signs": 30,
+      "stickers": 40,
+      "other": 10
+    },
+    "trend": {
+      "impact": [
+        {
+          "month": "2026-06",
+          "vouches": 11,
+          "avg": 3.6
+        },
+        {
+          "month": "2026-07",
+          "vouches": 16,
+          "avg": 3.5
+        },
+        {
+          "month": "2026-08",
+          "vouches": 14,
+          "avg": 3.4
+        },
+        {
+          "month": "2026-09",
+          "vouches": 14,
+          "avg": 3.5
+        },
+        {
+          "month": "2026-10",
+          "vouches": 17,
+          "avg": 3.7
+        },
+        {
+          "month": "2026-11",
+          "vouches": 18,
+          "avg": 3.5
+        }
+      ],
+      "inclusivity": [
+        {
+          "month": "2026-06",
+          "vouches": 11,
+          "avg": 3.5
+        },
+        {
+          "month": "2026-07",
+          "vouches": 16,
+          "avg": 3.3
+        },
+        {
+          "month": "2026-08",
+          "vouches": 14,
+          "avg": 3.4
+        },
+        {
+          "month": "2026-09",
+          "vouches": 14,
+          "avg": 3.3
+        },
+        {
+          "month": "2026-10",
+          "vouches": 17,
+          "avg": 3.4
+        },
+        {
+          "month": "2026-11",
+          "vouches": 18,
+          "avg": 3.4
+        }
+      ],
+      "integrity": [
+        {
+          "month": "2026-06",
+          "vouches": 11,
+          "avg": 2.4
+        },
+        {
+          "month": "2026-07",
+          "vouches": 16,
+          "avg": 2.5
+        },
+        {
+          "month": "2026-08",
+          "vouches": 14,
+          "avg": 2.8
+        },
+        {
+          "month": "2026-09",
+          "vouches": 14,
+          "avg": 2.4
+        },
+        {
+          "month": "2026-10",
+          "vouches": 17,
+          "avg": 2.3
+        },
+        {
+          "month": "2026-11",
+          "vouches": 18,
+          "avg": 2.8
+        }
+      ]
+    }
+  },
+  {
+    "place_id": "630f8c9c-46c6-4cc8-82d0-f143590a6dec",
+    "place_name": "Wisteria Bakery",
+    "snapshot_date": "2026-11-30",
+    "vouch_count": 131,
+    "recommend_yes_pct": 94,
+    "recommend_meh_pct": 2,
+    "recommend_no_pct": 4,
+    "impact_avg": 4.7,
+    "inclusivity_avg": 4.7,
+    "integrity_avg": 4.2,
+    "sub_avgs": {
+      "impact_partnerships": 4.7,
+      "impact_giving_back": 4.7,
+      "inclusivity_facilities": 4.7,
+      "inclusivity_welcome": 4.7,
+      "integrity_politics": 4.2,
+      "integrity_service": 4.2
+    },
+    "distributions": {
+      "impact": {
+        "1": 0,
+        "2": 0,
+        "3": 7,
+        "4": 67,
+        "5": 188
+      },
+      "inclusivity": {
+        "1": 0,
+        "2": 0,
+        "3": 9,
+        "4": 61,
+        "5": 192
+      },
+      "integrity": {
+        "1": 0,
+        "2": 4,
+        "3": 46,
+        "4": 104,
+        "5": 108
+      }
+    },
+    "welcome_signal_counts": {
+      "stickers": 58,
+      "flags": 40,
+      "other": 9,
+      "signs": 40
+    },
+    "trend": {
+      "impact": [
+        {
+          "month": "2026-06",
+          "vouches": 11,
+          "avg": 4.7
+        },
+        {
+          "month": "2026-07",
+          "vouches": 15,
+          "avg": 4.7
+        },
+        {
+          "month": "2026-08",
+          "vouches": 26,
+          "avg": 4.8
+        },
+        {
+          "month": "2026-09",
+          "vouches": 16,
+          "avg": 4.7
+        },
+        {
+          "month": "2026-10",
+          "vouches": 18,
+          "avg": 4.6
+        },
+        {
+          "month": "2026-11",
+          "vouches": 23,
+          "avg": 4.7
+        }
+      ],
+      "inclusivity": [
+        {
+          "month": "2026-06",
+          "vouches": 11,
+          "avg": 4.8
+        },
+        {
+          "month": "2026-07",
+          "vouches": 15,
+          "avg": 4.7
+        },
+        {
+          "month": "2026-08",
+          "vouches": 26,
+          "avg": 4.7
+        },
+        {
+          "month": "2026-09",
+          "vouches": 16,
+          "avg": 4.7
+        },
+        {
+          "month": "2026-10",
+          "vouches": 18,
+          "avg": 4.6
+        },
+        {
+          "month": "2026-11",
+          "vouches": 23,
+          "avg": 4.7
+        }
+      ],
+      "integrity": [
+        {
+          "month": "2026-06",
+          "vouches": 11,
+          "avg": 4.1
+        },
+        {
+          "month": "2026-07",
+          "vouches": 15,
+          "avg": 4.2
+        },
+        {
+          "month": "2026-08",
+          "vouches": 26,
+          "avg": 4.3
+        },
+        {
+          "month": "2026-09",
+          "vouches": 16,
+          "avg": 4.1
+        },
+        {
+          "month": "2026-10",
+          "vouches": 18,
+          "avg": 4.6
+        },
+        {
+          "month": "2026-11",
+          "vouches": 23,
+          "avg": 4.0
+        }
+      ]
+    }
+  },
+  {
+    "place_id": "59d85f5c-0ac8-408f-ae30-ccc51fab1d8f",
+    "place_name": "Rosemary & Ash",
+    "snapshot_date": "2026-11-30",
+    "vouch_count": 104,
+    "recommend_yes_pct": 47,
+    "recommend_meh_pct": 49,
+    "recommend_no_pct": 4,
+    "impact_avg": 3.6,
+    "inclusivity_avg": 3.3,
+    "integrity_avg": 4.2,
+    "sub_avgs": {
+      "impact_partnerships": 3.6,
+      "impact_giving_back": 3.7,
+      "inclusivity_facilities": 3.3,
+      "inclusivity_welcome": 3.3,
+      "integrity_politics": 4.1,
+      "integrity_service": 4.3
+    },
+    "distributions": {
+      "impact": {
+        "1": 0,
+        "2": 15,
+        "3": 77,
+        "4": 82,
+        "5": 34
+      },
+      "inclusivity": {
+        "1": 4,
+        "2": 33,
+        "3": 90,
+        "4": 64,
+        "5": 17
+      },
+      "integrity": {
+        "1": 0,
+        "2": 5,
+        "3": 28,
+        "4": 94,
+        "5": 81
+      }
+    },
+    "welcome_signal_counts": {
+      "stickers": 45,
+      "signs": 29,
+      "flags": 33,
+      "other": 7
+    },
+    "trend": {
+      "impact": [
+        {
+          "month": "2026-06",
+          "vouches": 11,
+          "avg": 3.4
+        },
+        {
+          "month": "2026-07",
+          "vouches": 12,
+          "avg": 3.7
+        },
+        {
+          "month": "2026-08",
+          "vouches": 9,
+          "avg": 3.6
+        },
+        {
+          "month": "2026-09",
+          "vouches": 19,
+          "avg": 3.8
+        },
+        {
+          "month": "2026-10",
+          "vouches": 20,
+          "avg": 3.8
+        },
+        {
+          "month": "2026-11",
+          "vouches": 15,
+          "avg": 3.6
+        }
+      ],
+      "inclusivity": [
+        {
+          "month": "2026-06",
+          "vouches": 11,
+          "avg": 3.3
+        },
+        {
+          "month": "2026-07",
+          "vouches": 12,
+          "avg": 3.0
+        },
+        {
+          "month": "2026-08",
+          "vouches": 9,
+          "avg": 3.4
+        },
+        {
+          "month": "2026-09",
+          "vouches": 19,
+          "avg": 3.3
+        },
+        {
+          "month": "2026-10",
+          "vouches": 20,
+          "avg": 3.2
+        },
+        {
+          "month": "2026-11",
+          "vouches": 15,
+          "avg": 3.6
+        }
+      ],
+      "integrity": [
+        {
+          "month": "2026-06",
+          "vouches": 11,
+          "avg": 4.2
+        },
+        {
+          "month": "2026-07",
+          "vouches": 12,
+          "avg": 4.2
+        },
+        {
+          "month": "2026-08",
+          "vouches": 9,
+          "avg": 4.4
+        },
+        {
+          "month": "2026-09",
+          "vouches": 19,
+          "avg": 4.3
+        },
+        {
+          "month": "2026-10",
+          "vouches": 20,
+          "avg": 4.1
+        },
+        {
+          "month": "2026-11",
+          "vouches": 15,
+          "avg": 4.3
+        }
+      ]
+    }
+  },
+  {
+    "place_id": "956b6e02-1146-4fb3-97d3-973814404250",
+    "place_name": "Lavender Boxing Club",
+    "snapshot_date": "2026-11-30",
+    "vouch_count": 168,
+    "recommend_yes_pct": 62,
+    "recommend_meh_pct": 35,
+    "recommend_no_pct": 4,
+    "impact_avg": 4.2,
+    "inclusivity_avg": 4.4,
+    "integrity_avg": 3.2,
+    "sub_avgs": {
+      "impact_partnerships": 4.2,
+      "impact_giving_back": 4.1,
+      "inclusivity_facilities": 4.4,
+      "inclusivity_welcome": 4.4,
+      "integrity_politics": 3.2,
+      "integrity_service": 3.1
+    },
+    "distributions": {
+      "impact": {
+        "1": 1,
+        "2": 6,
+        "3": 50,
+        "4": 162,
+        "5": 117
+      },
+      "inclusivity": {
+        "1": 0,
+        "2": 3,
+        "3": 38,
+        "4": 121,
+        "5": 174
+      },
+      "integrity": {
+        "1": 11,
+        "2": 66,
+        "3": 136,
+        "4": 104,
+        "5": 19
+      }
+    },
+    "welcome_signal_counts": {
+      "stickers": 74,
+      "signs": 46,
+      "flags": 65,
+      "other": 12
+    },
+    "trend": {
+      "impact": [
+        {
+          "month": "2026-06",
+          "vouches": 13,
+          "avg": 4.4
+        },
+        {
+          "month": "2026-07",
+          "vouches": 21,
+          "avg": 4.4
+        },
+        {
+          "month": "2026-08",
+          "vouches": 20,
+          "avg": 4.1
+        },
+        {
+          "month": "2026-09",
+          "vouches": 27,
+          "avg": 4.1
+        },
+        {
+          "month": "2026-10",
+          "vouches": 22,
+          "avg": 4.0
+        },
+        {
+          "month": "2026-11",
+          "vouches": 31,
+          "avg": 4.1
+        }
+      ],
+      "inclusivity": [
+        {
+          "month": "2026-06",
+          "vouches": 13,
+          "avg": 4.4
+        },
+        {
+          "month": "2026-07",
+          "vouches": 21,
+          "avg": 4.4
+        },
+        {
+          "month": "2026-08",
+          "vouches": 20,
+          "avg": 4.3
+        },
+        {
+          "month": "2026-09",
+          "vouches": 27,
+          "avg": 4.5
+        },
+        {
+          "month": "2026-10",
+          "vouches": 22,
+          "avg": 4.5
+        },
+        {
+          "month": "2026-11",
+          "vouches": 31,
+          "avg": 4.4
+        }
+      ],
+      "integrity": [
+        {
+          "month": "2026-06",
+          "vouches": 13,
+          "avg": 3.3
+        },
+        {
+          "month": "2026-07",
+          "vouches": 21,
+          "avg": 3.0
+        },
+        {
+          "month": "2026-08",
+          "vouches": 20,
+          "avg": 3.2
+        },
+        {
+          "month": "2026-09",
+          "vouches": 27,
+          "avg": 2.9
+        },
+        {
+          "month": "2026-10",
+          "vouches": 22,
+          "avg": 3.1
+        },
+        {
+          "month": "2026-11",
+          "vouches": 31,
+          "avg": 3.1
+        }
+      ]
+    }
+  },
+  {
+    "place_id": "e2afac66-125c-4bd5-9bd5-04c641d2eb88",
+    "place_name": "Lark Pharmacy",
+    "snapshot_date": "2026-11-30",
+    "vouch_count": 337,
+    "recommend_yes_pct": 50,
+    "recommend_meh_pct": 45,
+    "recommend_no_pct": 4,
+    "impact_avg": 3.5,
+    "inclusivity_avg": 4.1,
+    "integrity_avg": 3.7,
+    "sub_avgs": {
+      "impact_partnerships": 3.5,
+      "impact_giving_back": 3.5,
+      "inclusivity_facilities": 4.1,
+      "inclusivity_welcome": 4.1,
+      "integrity_politics": 3.7,
+      "integrity_service": 3.7
+    },
+    "distributions": {
+      "impact": {
+        "1": 7,
+        "2": 63,
+        "3": 277,
+        "4": 249,
+        "5": 78
+      },
+      "inclusivity": {
+        "1": 0,
+        "2": 14,
+        "3": 133,
+        "4": 288,
+        "5": 239
+      },
+      "integrity": {
+        "1": 2,
+        "2": 44,
+        "3": 215,
+        "4": 293,
+        "5": 120
+      }
+    },
+    "welcome_signal_counts": {
+      "stickers": 151,
+      "flags": 121,
+      "signs": 99,
+      "other": 24
+    },
+    "trend": {
+      "impact": [
+        {
+          "month": "2026-06",
+          "vouches": 30,
+          "avg": 3.5
+        },
+        {
+          "month": "2026-07",
+          "vouches": 39,
+          "avg": 3.5
+        },
+        {
+          "month": "2026-08",
+          "vouches": 43,
+          "avg": 3.6
+        },
+        {
+          "month": "2026-09",
+          "vouches": 50,
+          "avg": 3.3
+        },
+        {
+          "month": "2026-10",
+          "vouches": 49,
+          "avg": 3.5
+        },
+        {
+          "month": "2026-11",
+          "vouches": 65,
+          "avg": 3.5
+        }
+      ],
+      "inclusivity": [
+        {
+          "month": "2026-06",
+          "vouches": 30,
+          "avg": 4.1
+        },
+        {
+          "month": "2026-07",
+          "vouches": 39,
+          "avg": 4.2
+        },
+        {
+          "month": "2026-08",
+          "vouches": 43,
+          "avg": 4.1
+        },
+        {
+          "month": "2026-09",
+          "vouches": 50,
+          "avg": 4.0
+        },
+        {
+          "month": "2026-10",
+          "vouches": 49,
+          "avg": 4.2
+        },
+        {
+          "month": "2026-11",
+          "vouches": 65,
+          "avg": 4.1
+        }
+      ],
+      "integrity": [
+        {
+          "month": "2026-06",
+          "vouches": 30,
+          "avg": 3.7
+        },
+        {
+          "month": "2026-07",
+          "vouches": 39,
+          "avg": 3.8
+        },
+        {
+          "month": "2026-08",
+          "vouches": 43,
+          "avg": 3.5
+        },
+        {
+          "month": "2026-09",
+          "vouches": 50,
+          "avg": 3.8
+        },
+        {
+          "month": "2026-10",
+          "vouches": 49,
+          "avg": 3.7
+        },
+        {
+          "month": "2026-11",
+          "vouches": 65,
+          "avg": 3.8
+        }
+      ]
+    }
+  },
+  {
+    "place_id": "d2b5668b-8ea0-4524-913a-3981dfbd02fa",
+    "place_name": "Marigold Social Club",
+    "snapshot_date": "2026-11-30",
+    "vouch_count": 241,
+    "recommend_yes_pct": 85,
+    "recommend_meh_pct": 12,
+    "recommend_no_pct": 2,
+    "impact_avg": 4.4,
+    "inclusivity_avg": 4.2,
+    "integrity_avg": 3.8,
+    "sub_avgs": {
+      "impact_partnerships": 4.4,
+      "impact_giving_back": 4.4,
+      "inclusivity_facilities": 4.2,
+      "inclusivity_welcome": 4.2,
+      "integrity_politics": 3.8,
+      "integrity_service": 3.9
+    },
+    "distributions": {
+      "impact": {
+        "1": 0,
+        "2": 3,
+        "3": 43,
+        "4": 182,
+        "5": 254
+      },
+      "inclusivity": {
+        "1": 0,
+        "2": 9,
+        "3": 70,
+        "4": 210,
+        "5": 193
+      },
+      "integrity": {
+        "1": 0,
+        "2": 34,
+        "3": 126,
+        "4": 207,
+        "5": 115
+      }
+    },
+    "welcome_signal_counts": {
+      "signs": 72,
+      "flags": 79,
+      "other": 35,
+      "stickers": 112
+    },
+    "trend": {
+      "impact": [
+        {
+          "month": "2026-06",
+          "vouches": 20,
+          "avg": 4.5
+        },
+        {
+          "month": "2026-07",
+          "vouches": 26,
+          "avg": 4.5
+        },
+        {
+          "month": "2026-08",
+          "vouches": 31,
+          "avg": 4.5
+        },
+        {
+          "month": "2026-09",
+          "vouches": 32,
+          "avg": 4.4
+        },
+        {
+          "month": "2026-10",
+          "vouches": 38,
+          "avg": 4.4
+        },
+        {
+          "month": "2026-11",
+          "vouches": 44,
+          "avg": 4.4
+        }
+      ],
+      "inclusivity": [
+        {
+          "month": "2026-06",
+          "vouches": 20,
+          "avg": 4.2
+        },
+        {
+          "month": "2026-07",
+          "vouches": 26,
+          "avg": 4.2
+        },
+        {
+          "month": "2026-08",
+          "vouches": 31,
+          "avg": 4.2
+        },
+        {
+          "month": "2026-09",
+          "vouches": 32,
+          "avg": 4.1
+        },
+        {
+          "month": "2026-10",
+          "vouches": 38,
+          "avg": 4.3
+        },
+        {
+          "month": "2026-11",
+          "vouches": 44,
+          "avg": 4.3
+        }
+      ],
+      "integrity": [
+        {
+          "month": "2026-06",
+          "vouches": 20,
+          "avg": 4.0
+        },
+        {
+          "month": "2026-07",
+          "vouches": 26,
+          "avg": 3.7
+        },
+        {
+          "month": "2026-08",
+          "vouches": 31,
+          "avg": 4.0
+        },
+        {
+          "month": "2026-09",
+          "vouches": 32,
+          "avg": 3.7
+        },
+        {
+          "month": "2026-10",
+          "vouches": 38,
+          "avg": 4.0
+        },
+        {
+          "month": "2026-11",
+          "vouches": 44,
+          "avg": 3.7
+        }
+      ]
+    }
+  },
+  {
+    "place_id": "684a4b96-00df-455c-b960-ce14725dd5a7",
+    "place_name": "Persimmon Vintage",
+    "snapshot_date": "2026-11-30",
+    "vouch_count": 692,
+    "recommend_yes_pct": 18,
+    "recommend_meh_pct": 75,
+    "recommend_no_pct": 6,
+    "impact_avg": 2.5,
+    "inclusivity_avg": 3.3,
+    "integrity_avg": 4.5,
+    "sub_avgs": {
+      "impact_partnerships": 2.5,
+      "impact_giving_back": 2.5,
+      "inclusivity_facilities": 3.4,
+      "inclusivity_welcome": 3.3,
+      "integrity_politics": 4.5,
+      "integrity_service": 4.5
+    },
+    "distributions": {
+      "impact": {
+        "1": 184,
+        "2": 528,
+        "3": 522,
+        "4": 142,
+        "5": 8
+      },
+      "inclusivity": {
+        "1": 22,
+        "2": 205,
+        "3": 578,
+        "4": 462,
+        "5": 117
+      },
+      "integrity": {
+        "1": 0,
+        "2": 10,
+        "3": 112,
+        "4": 475,
+        "5": 787
+      }
+    },
+    "welcome_signal_counts": {
+      "stickers": 328,
+      "signs": 218,
+      "flags": 238,
+      "other": 53
+    },
+    "trend": {
+      "impact": [
+        {
+          "month": "2026-06",
+          "vouches": 71,
+          "avg": 2.5
+        },
+        {
+          "month": "2026-07",
+          "vouches": 89,
+          "avg": 2.4
+        },
+        {
+          "month": "2026-08",
+          "vouches": 89,
+          "avg": 2.5
+        },
+        {
+          "month": "2026-09",
+          "vouches": 105,
+          "avg": 2.5
+        },
+        {
+          "month": "2026-10",
+          "vouches": 98,
+          "avg": 2.4
+        },
+        {
+          "month": "2026-11",
+          "vouches": 129,
+          "avg": 2.5
+        }
+      ],
+      "inclusivity": [
+        {
+          "month": "2026-06",
+          "vouches": 71,
+          "avg": 3.4
+        },
+        {
+          "month": "2026-07",
+          "vouches": 89,
+          "avg": 3.4
+        },
+        {
+          "month": "2026-08",
+          "vouches": 89,
+          "avg": 3.3
+        },
+        {
+          "month": "2026-09",
+          "vouches": 105,
+          "avg": 3.4
+        },
+        {
+          "month": "2026-10",
+          "vouches": 98,
+          "avg": 3.3
+        },
+        {
+          "month": "2026-11",
+          "vouches": 129,
+          "avg": 3.3
+        }
+      ],
+      "integrity": [
+        {
+          "month": "2026-06",
+          "vouches": 71,
+          "avg": 4.5
+        },
+        {
+          "month": "2026-07",
+          "vouches": 89,
+          "avg": 4.5
+        },
+        {
+          "month": "2026-08",
+          "vouches": 89,
+          "avg": 4.5
+        },
+        {
+          "month": "2026-09",
+          "vouches": 105,
+          "avg": 4.4
+        },
+        {
+          "month": "2026-10",
+          "vouches": 98,
+          "avg": 4.6
+        },
+        {
+          "month": "2026-11",
+          "vouches": 129,
+          "avg": 4.5
+        }
+      ]
+    }
+  },
+  {
+    "place_id": "ec9b8b30-74a4-49f8-9949-8a86749e2aa4",
+    "place_name": "The Cypress Theater",
+    "snapshot_date": "2026-11-30",
+    "vouch_count": 111,
+    "recommend_yes_pct": 66,
+    "recommend_meh_pct": 32,
+    "recommend_no_pct": 2,
+    "impact_avg": 3.6,
+    "inclusivity_avg": 4.2,
+    "integrity_avg": 4.0,
+    "sub_avgs": {
+      "impact_partnerships": 3.6,
+      "impact_giving_back": 3.6,
+      "inclusivity_facilities": 4.2,
+      "inclusivity_welcome": 4.2,
+      "integrity_politics": 4.0,
+      "integrity_service": 4.0
+    },
+    "distributions": {
+      "impact": {
+        "1": 0,
+        "2": 15,
+        "3": 93,
+        "4": 84,
+        "5": 30
+      },
+      "inclusivity": {
+        "1": 0,
+        "2": 1,
+        "3": 43,
+        "4": 86,
+        "5": 92
+      },
+      "integrity": {
+        "1": 0,
+        "2": 6,
+        "3": 54,
+        "4": 89,
+        "5": 73
+      }
+    },
+    "welcome_signal_counts": {
+      "stickers": 40,
+      "signs": 32,
+      "flags": 34,
+      "other": 13
+    },
+    "trend": {
+      "impact": [
+        {
+          "month": "2026-06",
+          "vouches": 16,
+          "avg": 3.6
+        },
+        {
+          "month": "2026-07",
+          "vouches": 12,
+          "avg": 3.6
+        },
+        {
+          "month": "2026-08",
+          "vouches": 10,
+          "avg": 3.6
+        },
+        {
+          "month": "2026-09",
+          "vouches": 11,
+          "avg": 3.5
+        },
+        {
+          "month": "2026-10",
+          "vouches": 19,
+          "avg": 3.6
+        },
+        {
+          "month": "2026-11",
+          "vouches": 24,
+          "avg": 3.6
+        }
+      ],
+      "inclusivity": [
+        {
+          "month": "2026-06",
+          "vouches": 16,
+          "avg": 4.2
+        },
+        {
+          "month": "2026-07",
+          "vouches": 12,
+          "avg": 4.1
+        },
+        {
+          "month": "2026-08",
+          "vouches": 10,
+          "avg": 4.5
+        },
+        {
+          "month": "2026-09",
+          "vouches": 11,
+          "avg": 4.0
+        },
+        {
+          "month": "2026-10",
+          "vouches": 19,
+          "avg": 4.2
+        },
+        {
+          "month": "2026-11",
+          "vouches": 24,
+          "avg": 4.3
+        }
+      ],
+      "integrity": [
+        {
+          "month": "2026-06",
+          "vouches": 16,
+          "avg": 4.1
+        },
+        {
+          "month": "2026-07",
+          "vouches": 12,
+          "avg": 4.2
+        },
+        {
+          "month": "2026-08",
+          "vouches": 10,
+          "avg": 4.1
+        },
+        {
+          "month": "2026-09",
+          "vouches": 11,
+          "avg": 4.2
+        },
+        {
+          "month": "2026-10",
+          "vouches": 19,
+          "avg": 3.9
+        },
+        {
+          "month": "2026-11",
+          "vouches": 24,
+          "avg": 4.0
+        }
+      ]
+    }
+  },
+  {
+    "place_id": "1ebea946-170a-48b8-93cb-51903f737f57",
+    "place_name": "The Cedar Salon",
+    "snapshot_date": "2026-11-30",
+    "vouch_count": 4,
+    "recommend_yes_pct": null,
+    "recommend_meh_pct": null,
+    "recommend_no_pct": null,
+    "impact_avg": null,
+    "inclusivity_avg": null,
+    "integrity_avg": null,
+    "sub_avgs": null,
+    "distributions": null,
+    "welcome_signal_counts": null,
+    "trend": null
+  },
+  {
+    "place_id": "e1787a15-1f4a-4b59-aea1-8727320fea76",
+    "place_name": "Tumbleweed Pizza",
+    "snapshot_date": "2026-11-30",
+    "vouch_count": 434,
+    "recommend_yes_pct": 65,
+    "recommend_meh_pct": 30,
+    "recommend_no_pct": 6,
+    "impact_avg": 3.4,
+    "inclusivity_avg": 4.2,
+    "integrity_avg": 4.1,
+    "sub_avgs": {
+      "impact_partnerships": 3.4,
+      "impact_giving_back": 3.4,
+      "inclusivity_facilities": 4.2,
+      "inclusivity_welcome": 4.2,
+      "integrity_politics": 4.1,
+      "integrity_service": 4.2
+    },
+    "distributions": {
+      "impact": {
+        "1": 15,
+        "2": 119,
+        "3": 327,
+        "4": 319,
+        "5": 88
+      },
+      "inclusivity": {
+        "1": 1,
+        "2": 14,
+        "3": 143,
+        "4": 368,
+        "5": 342
+      },
+      "integrity": {
+        "1": 1,
+        "2": 17,
+        "3": 156,
+        "4": 386,
+        "5": 308
+      }
+    },
+    "welcome_signal_counts": {
+      "stickers": 191,
+      "signs": 152,
+      "flags": 150,
+      "other": 35
+    },
+    "trend": {
+      "impact": [
+        {
+          "month": "2026-06",
+          "vouches": 71,
+          "avg": 3.4
+        },
+        {
+          "month": "2026-07",
+          "vouches": 64,
+          "avg": 3.3
+        },
+        {
+          "month": "2026-08",
+          "vouches": 62,
+          "avg": 3.5
+        },
+        {
+          "month": "2026-09",
+          "vouches": 67,
+          "avg": 3.5
+        },
+        {
+          "month": "2026-10",
+          "vouches": 61,
+          "avg": 3.4
+        },
+        {
+          "month": "2026-11",
+          "vouches": 82,
+          "avg": 3.3
+        }
+      ],
+      "inclusivity": [
+        {
+          "month": "2026-06",
+          "vouches": 71,
+          "avg": 4.2
+        },
+        {
+          "month": "2026-07",
+          "vouches": 64,
+          "avg": 4.1
+        },
+        {
+          "month": "2026-08",
+          "vouches": 62,
+          "avg": 4.3
+        },
+        {
+          "month": "2026-09",
+          "vouches": 67,
+          "avg": 4.2
+        },
+        {
+          "month": "2026-10",
+          "vouches": 61,
+          "avg": 4.1
+        },
+        {
+          "month": "2026-11",
+          "vouches": 82,
+          "avg": 4.2
+        }
+      ],
+      "integrity": [
+        {
+          "month": "2026-06",
+          "vouches": 71,
+          "avg": 4.1
+        },
+        {
+          "month": "2026-07",
+          "vouches": 64,
+          "avg": 4.0
+        },
+        {
+          "month": "2026-08",
+          "vouches": 62,
+          "avg": 4.1
+        },
+        {
+          "month": "2026-09",
+          "vouches": 67,
+          "avg": 4.2
+        },
+        {
+          "month": "2026-10",
+          "vouches": 61,
+          "avg": 4.2
+        },
+        {
+          "month": "2026-11",
+          "vouches": 82,
+          "avg": 4.2
+        }
+      ]
+    }
+  },
+  {
+    "place_id": "6ef68016-dbd4-41c5-a559-e8419573f249",
+    "place_name": "The Moss Insurance",
+    "snapshot_date": "2026-11-30",
+    "vouch_count": 271,
+    "recommend_yes_pct": 55,
+    "recommend_meh_pct": 44,
+    "recommend_no_pct": 2,
+    "impact_avg": 4.4,
+    "inclusivity_avg": 3.5,
+    "integrity_avg": 3.4,
+    "sub_avgs": {
+      "impact_partnerships": 4.4,
+      "impact_giving_back": 4.4,
+      "inclusivity_facilities": 3.5,
+      "inclusivity_welcome": 3.5,
+      "integrity_politics": 3.5,
+      "integrity_service": 3.4
+    },
+    "distributions": {
+      "impact": {
+        "1": 0,
+        "2": 2,
+        "3": 60,
+        "4": 207,
+        "5": 273
+      },
+      "inclusivity": {
+        "1": 6,
+        "2": 61,
+        "3": 202,
+        "4": 206,
+        "5": 67
+      },
+      "integrity": {
+        "1": 7,
+        "2": 75,
+        "3": 189,
+        "4": 216,
+        "5": 55
+      }
+    },
+    "welcome_signal_counts": {
+      "flags": 93,
+      "signs": 87,
+      "stickers": 110,
+      "other": 26
+    },
+    "trend": {
+      "impact": [
+        {
+          "month": "2026-06",
+          "vouches": 34,
+          "avg": 4.3
+        },
+        {
+          "month": "2026-07",
+          "vouches": 35,
+          "avg": 4.5
+        },
+        {
+          "month": "2026-08",
+          "vouches": 33,
+          "avg": 4.4
+        },
+        {
+          "month": "2026-09",
+          "vouches": 38,
+          "avg": 4.4
+        },
+        {
+          "month": "2026-10",
+          "vouches": 45,
+          "avg": 4.3
+        },
+        {
+          "month": "2026-11",
+          "vouches": 39,
+          "avg": 4.4
+        }
+      ],
+      "inclusivity": [
+        {
+          "month": "2026-06",
+          "vouches": 34,
+          "avg": 3.5
+        },
+        {
+          "month": "2026-07",
+          "vouches": 35,
+          "avg": 3.4
+        },
+        {
+          "month": "2026-08",
+          "vouches": 33,
+          "avg": 3.6
+        },
+        {
+          "month": "2026-09",
+          "vouches": 38,
+          "avg": 3.7
+        },
+        {
+          "month": "2026-10",
+          "vouches": 45,
+          "avg": 3.4
+        },
+        {
+          "month": "2026-11",
+          "vouches": 39,
+          "avg": 3.5
+        }
+      ],
+      "integrity": [
+        {
+          "month": "2026-06",
+          "vouches": 34,
+          "avg": 3.5
+        },
+        {
+          "month": "2026-07",
+          "vouches": 35,
+          "avg": 3.3
+        },
+        {
+          "month": "2026-08",
+          "vouches": 33,
+          "avg": 3.4
+        },
+        {
+          "month": "2026-09",
+          "vouches": 38,
+          "avg": 3.5
+        },
+        {
+          "month": "2026-10",
+          "vouches": 45,
+          "avg": 3.5
+        },
+        {
+          "month": "2026-11",
+          "vouches": 39,
+          "avg": 3.3
+        }
+      ]
+    }
+  },
+  {
+    "place_id": "dfb650f0-5b91-40e5-9c7d-175fbfaeb029",
+    "place_name": "Grackle Nail Studio",
+    "snapshot_date": "2026-11-30",
+    "vouch_count": 1376,
+    "recommend_yes_pct": 40,
+    "recommend_meh_pct": 56,
+    "recommend_no_pct": 4,
+    "impact_avg": 3.2,
+    "inclusivity_avg": 3.4,
+    "integrity_avg": 4.4,
+    "sub_avgs": {
+      "impact_partnerships": 3.2,
+      "impact_giving_back": 3.2,
+      "inclusivity_facilities": 3.5,
+      "inclusivity_welcome": 3.4,
+      "integrity_politics": 4.4,
+      "integrity_service": 4.4
+    },
+    "distributions": {
+      "impact": {
+        "1": 61,
+        "2": 488,
+        "3": 1195,
+        "4": 852,
+        "5": 156
+      },
+      "inclusivity": {
+        "1": 30,
+        "2": 357,
+        "3": 1038,
+        "4": 1023,
+        "5": 304
+      },
+      "integrity": {
+        "1": 2,
+        "2": 17,
+        "3": 269,
+        "4": 1053,
+        "5": 1411
+      }
+    },
+    "welcome_signal_counts": {
+      "flags": 446,
+      "signs": 394,
+      "other": 101,
+      "stickers": 625
+    },
+    "trend": {
+      "impact": [
+        {
+          "month": "2026-06",
+          "vouches": 102,
+          "avg": 3.2
+        },
+        {
+          "month": "2026-07",
+          "vouches": 177,
+          "avg": 3.1
+        },
+        {
+          "month": "2026-08",
+          "vouches": 172,
+          "avg": 3.2
+        },
+        {
+          "month": "2026-09",
+          "vouches": 197,
+          "avg": 3.2
+        },
+        {
+          "month": "2026-10",
+          "vouches": 220,
+          "avg": 3.2
+        },
+        {
+          "month": "2026-11",
+          "vouches": 267,
+          "avg": 3.3
+        }
+      ],
+      "inclusivity": [
+        {
+          "month": "2026-06",
+          "vouches": 102,
+          "avg": 3.5
+        },
+        {
+          "month": "2026-07",
+          "vouches": 177,
+          "avg": 3.5
+        },
+        {
+          "month": "2026-08",
+          "vouches": 172,
+          "avg": 3.5
+        },
+        {
+          "month": "2026-09",
+          "vouches": 197,
+          "avg": 3.4
+        },
+        {
+          "month": "2026-10",
+          "vouches": 220,
+          "avg": 3.4
+        },
+        {
+          "month": "2026-11",
+          "vouches": 267,
+          "avg": 3.5
+        }
+      ],
+      "integrity": [
+        {
+          "month": "2026-06",
+          "vouches": 102,
+          "avg": 4.4
+        },
+        {
+          "month": "2026-07",
+          "vouches": 177,
+          "avg": 4.4
+        },
+        {
+          "month": "2026-08",
+          "vouches": 172,
+          "avg": 4.4
+        },
+        {
+          "month": "2026-09",
+          "vouches": 197,
+          "avg": 4.4
+        },
+        {
+          "month": "2026-10",
+          "vouches": 220,
+          "avg": 4.4
+        },
+        {
+          "month": "2026-11",
+          "vouches": 267,
+          "avg": 4.4
+        }
+      ]
+    }
+  },
+  {
+    "place_id": "29ac06e1-4314-4f31-b252-7d3cc32e3d3f",
+    "place_name": "Thistle Cowork",
+    "snapshot_date": "2026-11-30",
+    "vouch_count": 118,
+    "recommend_yes_pct": 83,
+    "recommend_meh_pct": 13,
+    "recommend_no_pct": 4,
+    "impact_avg": 4.3,
+    "inclusivity_avg": 4.4,
+    "integrity_avg": 3.8,
+    "sub_avgs": {
+      "impact_partnerships": 4.2,
+      "impact_giving_back": 4.4,
+      "inclusivity_facilities": 4.4,
+      "inclusivity_welcome": 4.4,
+      "integrity_politics": 3.7,
+      "integrity_service": 3.9
+    },
+    "distributions": {
+      "impact": {
+        "1": 0,
+        "2": 1,
+        "3": 34,
+        "4": 94,
+        "5": 107
+      },
+      "inclusivity": {
+        "1": 0,
+        "2": 3,
+        "3": 25,
+        "4": 86,
+        "5": 122
+      },
+      "integrity": {
+        "1": 2,
+        "2": 15,
+        "3": 67,
+        "4": 100,
+        "5": 52
+      }
+    },
+    "welcome_signal_counts": {
+      "stickers": 48,
+      "signs": 35,
+      "flags": 41,
+      "other": 10
+    },
+    "trend": {
+      "impact": [
+        {
+          "month": "2026-06",
+          "vouches": 10,
+          "avg": 4.5
+        },
+        {
+          "month": "2026-07",
+          "vouches": 11,
+          "avg": 4.5
+        },
+        {
+          "month": "2026-08",
+          "vouches": 17,
+          "avg": 4.1
+        },
+        {
+          "month": "2026-09",
+          "vouches": 17,
+          "avg": 4.3
+        },
+        {
+          "month": "2026-10",
+          "vouches": 16,
+          "avg": 4.2
+        },
+        {
+          "month": "2026-11",
+          "vouches": 24,
+          "avg": 4.2
+        }
+      ],
+      "inclusivity": [
+        {
+          "month": "2026-06",
+          "vouches": 10,
+          "avg": 4.5
+        },
+        {
+          "month": "2026-07",
+          "vouches": 11,
+          "avg": 4.3
+        },
+        {
+          "month": "2026-08",
+          "vouches": 17,
+          "avg": 4.6
+        },
+        {
+          "month": "2026-09",
+          "vouches": 17,
+          "avg": 4.3
+        },
+        {
+          "month": "2026-10",
+          "vouches": 16,
+          "avg": 4.2
+        },
+        {
+          "month": "2026-11",
+          "vouches": 24,
+          "avg": 4.3
+        }
+      ],
+      "integrity": [
+        {
+          "month": "2026-06",
+          "vouches": 10,
+          "avg": 3.8
+        },
+        {
+          "month": "2026-07",
+          "vouches": 11,
+          "avg": 3.8
+        },
+        {
+          "month": "2026-08",
+          "vouches": 17,
+          "avg": 3.9
+        },
+        {
+          "month": "2026-09",
+          "vouches": 17,
+          "avg": 3.9
+        },
+        {
+          "month": "2026-10",
+          "vouches": 16,
+          "avg": 3.5
+        },
+        {
+          "month": "2026-11",
+          "vouches": 24,
+          "avg": 3.8
+        }
+      ]
+    }
+  },
+  {
+    "place_id": "7e08af97-adf0-446f-b2ea-3a577306955c",
+    "place_name": "Rosemary & Honey",
+    "snapshot_date": "2026-11-30",
+    "vouch_count": 180,
+    "recommend_yes_pct": 62,
+    "recommend_meh_pct": 34,
+    "recommend_no_pct": 4,
+    "impact_avg": 3.4,
+    "inclusivity_avg": 3.4,
+    "integrity_avg": 4.7,
+    "sub_avgs": {
+      "impact_partnerships": 3.3,
+      "impact_giving_back": 3.4,
+      "inclusivity_facilities": 3.3,
+      "inclusivity_welcome": 3.5,
+      "integrity_politics": 4.7,
+      "integrity_service": 4.7
+    },
+    "distributions": {
+      "impact": {
+        "1": 7,
+        "2": 42,
+        "3": 154,
+        "4": 124,
+        "5": 33
+      },
+      "inclusivity": {
+        "1": 8,
+        "2": 49,
+        "3": 131,
+        "4": 143,
+        "5": 29
+      },
+      "integrity": {
+        "1": 0,
+        "2": 0,
+        "3": 10,
+        "4": 77,
+        "5": 273
+      }
+    },
+    "welcome_signal_counts": {
+      "flags": 72,
+      "signs": 53,
+      "stickers": 86,
+      "other": 12
+    },
+    "trend": {
+      "impact": [
+        {
+          "month": "2026-06",
+          "vouches": 17,
+          "avg": 3.3
+        },
+        {
+          "month": "2026-07",
+          "vouches": 27,
+          "avg": 3.6
+        },
+        {
+          "month": "2026-08",
+          "vouches": 22,
+          "avg": 3.3
+        },
+        {
+          "month": "2026-09",
+          "vouches": 22,
+          "avg": 3.2
+        },
+        {
+          "month": "2026-10",
+          "vouches": 21,
+          "avg": 3.1
+        },
+        {
+          "month": "2026-11",
+          "vouches": 31,
+          "avg": 3.5
+        }
+      ],
+      "inclusivity": [
+        {
+          "month": "2026-06",
+          "vouches": 17,
+          "avg": 3.6
+        },
+        {
+          "month": "2026-07",
+          "vouches": 27,
+          "avg": 3.6
+        },
+        {
+          "month": "2026-08",
+          "vouches": 22,
+          "avg": 3.2
+        },
+        {
+          "month": "2026-09",
+          "vouches": 22,
+          "avg": 3.1
+        },
+        {
+          "month": "2026-10",
+          "vouches": 21,
+          "avg": 3.7
+        },
+        {
+          "month": "2026-11",
+          "vouches": 31,
+          "avg": 3.3
+        }
+      ],
+      "integrity": [
+        {
+          "month": "2026-06",
+          "vouches": 17,
+          "avg": 4.5
+        },
+        {
+          "month": "2026-07",
+          "vouches": 27,
+          "avg": 4.8
+        },
+        {
+          "month": "2026-08",
+          "vouches": 22,
+          "avg": 4.8
+        },
+        {
+          "month": "2026-09",
+          "vouches": 22,
+          "avg": 4.6
+        },
+        {
+          "month": "2026-10",
+          "vouches": 21,
+          "avg": 4.8
+        },
+        {
+          "month": "2026-11",
+          "vouches": 31,
+          "avg": 4.7
+        }
+      ]
+    }
+  },
+  {
+    "place_id": "bacd388c-a060-4dee-9dbf-8a98d9602b82",
+    "place_name": "The Sunflower Theater",
+    "snapshot_date": "2026-11-30",
+    "vouch_count": 210,
+    "recommend_yes_pct": 75,
+    "recommend_meh_pct": 23,
+    "recommend_no_pct": 1,
+    "impact_avg": 3.8,
+    "inclusivity_avg": 4.6,
+    "integrity_avg": 3.6,
+    "sub_avgs": {
+      "impact_partnerships": 3.9,
+      "impact_giving_back": 3.8,
+      "inclusivity_facilities": 4.6,
+      "inclusivity_welcome": 4.5,
+      "integrity_politics": 3.6,
+      "integrity_service": 3.7
+    },
+    "distributions": {
+      "impact": {
+        "1": 1,
+        "2": 24,
+        "3": 111,
+        "4": 190,
+        "5": 94
+      },
+      "inclusivity": {
+        "1": 0,
+        "2": 0,
+        "3": 31,
+        "4": 123,
+        "5": 266
+      },
+      "integrity": {
+        "1": 5,
+        "2": 30,
+        "3": 136,
+        "4": 192,
+        "5": 57
+      }
+    },
+    "welcome_signal_counts": {
+      "flags": 80,
+      "signs": 60,
+      "stickers": 96,
+      "other": 16
+    },
+    "trend": {
+      "impact": [
+        {
+          "month": "2026-06",
+          "vouches": 22,
+          "avg": 3.6
+        },
+        {
+          "month": "2026-07",
+          "vouches": 29,
+          "avg": 3.9
+        },
+        {
+          "month": "2026-08",
+          "vouches": 33,
+          "avg": 4.0
+        },
+        {
+          "month": "2026-09",
+          "vouches": 25,
+          "avg": 3.8
+        },
+        {
+          "month": "2026-10",
+          "vouches": 29,
+          "avg": 3.8
+        },
+        {
+          "month": "2026-11",
+          "vouches": 35,
+          "avg": 3.7
+        }
+      ],
+      "inclusivity": [
+        {
+          "month": "2026-06",
+          "vouches": 22,
+          "avg": 4.5
+        },
+        {
+          "month": "2026-07",
+          "vouches": 29,
+          "avg": 4.6
+        },
+        {
+          "month": "2026-08",
+          "vouches": 33,
+          "avg": 4.5
+        },
+        {
+          "month": "2026-09",
+          "vouches": 25,
+          "avg": 4.7
+        },
+        {
+          "month": "2026-10",
+          "vouches": 29,
+          "avg": 4.5
+        },
+        {
+          "month": "2026-11",
+          "vouches": 35,
+          "avg": 4.5
+        }
+      ],
+      "integrity": [
+        {
+          "month": "2026-06",
+          "vouches": 22,
+          "avg": 3.5
+        },
+        {
+          "month": "2026-07",
+          "vouches": 29,
+          "avg": 3.6
+        },
+        {
+          "month": "2026-08",
+          "vouches": 33,
+          "avg": 3.7
+        },
+        {
+          "month": "2026-09",
+          "vouches": 25,
+          "avg": 3.6
+        },
+        {
+          "month": "2026-10",
+          "vouches": 29,
+          "avg": 3.8
+        },
+        {
+          "month": "2026-11",
+          "vouches": 35,
+          "avg": 3.5
+        }
+      ]
+    }
+  },
+  {
+    "place_id": "67c1d68b-0a02-42f7-bd30-64a29b00cd50",
+    "place_name": "Ember Coffee Co.",
+    "snapshot_date": "2026-11-30",
+    "vouch_count": 16,
+    "recommend_yes_pct": 81,
+    "recommend_meh_pct": 6,
+    "recommend_no_pct": 12,
+    "impact_avg": 3.9,
+    "inclusivity_avg": 4.6,
+    "integrity_avg": 4.7,
+    "sub_avgs": {
+      "impact_partnerships": 3.9,
+      "impact_giving_back": 3.9,
+      "inclusivity_facilities": 4.7,
+      "inclusivity_welcome": 4.5,
+      "integrity_politics": 4.7,
+      "integrity_service": 4.8
+    },
+    "distributions": {
+      "impact": {
+        "1": 0,
+        "2": 3,
+        "3": 5,
+        "4": 15,
+        "5": 9
+      },
+      "inclusivity": {
+        "1": 0,
+        "2": 0,
+        "3": 4,
+        "4": 5,
+        "5": 23
+      },
+      "integrity": {
+        "1": 0,
+        "2": 0,
+        "3": 1,
+        "4": 7,
+        "5": 24
+      }
+    },
+    "welcome_signal_counts": {
+      "flags": 5,
+      "stickers": 7,
+      "signs": 6,
+      "other": 2
+    },
+    "trend": {
+      "impact": [
+        {
+          "month": "2026-06",
+          "vouches": 0,
+          "avg": null
+        },
+        {
+          "month": "2026-07",
+          "vouches": 0,
+          "avg": null
+        },
+        {
+          "month": "2026-08",
+          "vouches": 0,
+          "avg": null
+        },
+        {
+          "month": "2026-09",
+          "vouches": 0,
+          "avg": null
+        },
+        {
+          "month": "2026-10",
+          "vouches": 0,
+          "avg": null
+        },
+        {
+          "month": "2026-11",
+          "vouches": 16,
+          "avg": 3.9
+        }
+      ],
+      "inclusivity": [
+        {
+          "month": "2026-06",
+          "vouches": 0,
+          "avg": null
+        },
+        {
+          "month": "2026-07",
+          "vouches": 0,
+          "avg": null
+        },
+        {
+          "month": "2026-08",
+          "vouches": 0,
+          "avg": null
+        },
+        {
+          "month": "2026-09",
+          "vouches": 0,
+          "avg": null
+        },
+        {
+          "month": "2026-10",
+          "vouches": 0,
+          "avg": null
+        },
+        {
+          "month": "2026-11",
+          "vouches": 16,
+          "avg": 4.6
+        }
+      ],
+      "integrity": [
+        {
+          "month": "2026-06",
+          "vouches": 0,
+          "avg": null
+        },
+        {
+          "month": "2026-07",
+          "vouches": 0,
+          "avg": null
+        },
+        {
+          "month": "2026-08",
+          "vouches": 0,
+          "avg": null
+        },
+        {
+          "month": "2026-09",
+          "vouches": 0,
+          "avg": null
+        },
+        {
+          "month": "2026-10",
+          "vouches": 0,
+          "avg": null
+        },
+        {
+          "month": "2026-11",
+          "vouches": 16,
+          "avg": 4.7
+        }
+      ]
+    }
+  },
+  {
+    "place_id": "95f34a8c-87c7-4756-aefe-746f7daac1d1",
+    "place_name": "Orchid Family Clinic",
+    "snapshot_date": "2026-11-30",
+    "vouch_count": 1,
+    "recommend_yes_pct": null,
+    "recommend_meh_pct": null,
+    "recommend_no_pct": null,
+    "impact_avg": null,
+    "inclusivity_avg": null,
+    "integrity_avg": null,
+    "sub_avgs": null,
+    "distributions": null,
+    "welcome_signal_counts": null,
+    "trend": null
+  },
+  {
+    "place_id": "ffba4040-cec1-4187-a3a8-c11347ed9036",
+    "place_name": "Nopal Gallery",
+    "snapshot_date": "2026-11-30",
+    "vouch_count": 200,
+    "recommend_yes_pct": 90,
+    "recommend_meh_pct": 7,
+    "recommend_no_pct": 3,
+    "impact_avg": 3.9,
+    "inclusivity_avg": 4.7,
+    "integrity_avg": 4.3,
+    "sub_avgs": {
+      "impact_partnerships": 4.0,
+      "impact_giving_back": 3.9,
+      "inclusivity_facilities": 4.6,
+      "inclusivity_welcome": 4.7,
+      "integrity_politics": 4.3,
+      "integrity_service": 4.3
+    },
+    "distributions": {
+      "impact": {
+        "1": 3,
+        "2": 13,
+        "3": 102,
+        "4": 181,
+        "5": 101
+      },
+      "inclusivity": {
+        "1": 0,
+        "2": 0,
+        "3": 13,
+        "4": 107,
+        "5": 280
+      },
+      "integrity": {
+        "1": 0,
+        "2": 3,
+        "3": 48,
+        "4": 188,
+        "5": 161
+      }
+    },
+    "welcome_signal_counts": {
+      "stickers": 87,
+      "flags": 68,
+      "signs": 62,
+      "other": 14
+    },
+    "trend": {
+      "impact": [
+        {
+          "month": "2026-06",
+          "vouches": 0,
+          "avg": null
+        },
+        {
+          "month": "2026-07",
+          "vouches": 9,
+          "avg": 3.8
+        },
+        {
+          "month": "2026-08",
+          "vouches": 64,
+          "avg": 3.9
+        },
+        {
+          "month": "2026-09",
+          "vouches": 45,
+          "avg": 3.9
+        },
+        {
+          "month": "2026-10",
+          "vouches": 50,
+          "avg": 3.9
+        },
+        {
+          "month": "2026-11",
+          "vouches": 32,
+          "avg": 4.0
+        }
+      ],
+      "inclusivity": [
+        {
+          "month": "2026-06",
+          "vouches": 0,
+          "avg": null
+        },
+        {
+          "month": "2026-07",
+          "vouches": 9,
+          "avg": 4.8
+        },
+        {
+          "month": "2026-08",
+          "vouches": 64,
+          "avg": 4.7
+        },
+        {
+          "month": "2026-09",
+          "vouches": 45,
+          "avg": 4.6
+        },
+        {
+          "month": "2026-10",
+          "vouches": 50,
+          "avg": 4.7
+        },
+        {
+          "month": "2026-11",
+          "vouches": 32,
+          "avg": 4.6
+        }
+      ],
+      "integrity": [
+        {
+          "month": "2026-06",
+          "vouches": 0,
+          "avg": null
+        },
+        {
+          "month": "2026-07",
+          "vouches": 9,
+          "avg": 4.4
+        },
+        {
+          "month": "2026-08",
+          "vouches": 64,
+          "avg": 4.2
+        },
+        {
+          "month": "2026-09",
+          "vouches": 45,
+          "avg": 4.3
+        },
+        {
+          "month": "2026-10",
+          "vouches": 50,
+          "avg": 4.3
+        },
+        {
+          "month": "2026-11",
+          "vouches": 32,
+          "avg": 4.2
+        }
+      ]
+    }
+  },
+  {
+    "place_id": "a7323436-8c92-4ccf-a087-f9e3d4ac8c3b",
+    "place_name": "The Lark Florist",
+    "snapshot_date": "2026-11-30",
+    "vouch_count": 176,
+    "recommend_yes_pct": 19,
+    "recommend_meh_pct": 76,
+    "recommend_no_pct": 5,
+    "impact_avg": 4.3,
+    "inclusivity_avg": 2.7,
+    "integrity_avg": 3.2,
+    "sub_avgs": {
+      "impact_partnerships": 4.3,
+      "impact_giving_back": 4.2,
+      "inclusivity_facilities": 2.7,
+      "inclusivity_welcome": 2.7,
+      "integrity_politics": 3.2,
+      "integrity_service": 3.2
+    },
+    "distributions": {
+      "impact": {
+        "1": 0,
+        "2": 3,
+        "3": 48,
+        "4": 157,
+        "5": 144
+      },
+      "inclusivity": {
+        "1": 25,
+        "2": 108,
+        "3": 156,
+        "4": 58,
+        "5": 5
+      },
+      "integrity": {
+        "1": 9,
+        "2": 67,
+        "3": 154,
+        "4": 98,
+        "5": 24
+      }
+    },
+    "welcome_signal_counts": {
+      "stickers": 67,
+      "other": 9,
+      "flags": 59,
+      "signs": 55
+    },
+    "trend": {
+      "impact": [
+        {
+          "month": "2026-06",
+          "vouches": 24,
+          "avg": 4.3
+        },
+        {
+          "month": "2026-07",
+          "vouches": 39,
+          "avg": 4.2
+        },
+        {
+          "month": "2026-08",
+          "vouches": 28,
+          "avg": 4.1
+        },
+        {
+          "month": "2026-09",
+          "vouches": 19,
+          "avg": 4.3
+        },
+        {
+          "month": "2026-10",
+          "vouches": 27,
+          "avg": 4.3
+        },
+        {
+          "month": "2026-11",
+          "vouches": 34,
+          "avg": 4.3
+        }
+      ],
+      "inclusivity": [
+        {
+          "month": "2026-06",
+          "vouches": 24,
+          "avg": 2.8
+        },
+        {
+          "month": "2026-07",
+          "vouches": 39,
+          "avg": 2.7
+        },
+        {
+          "month": "2026-08",
+          "vouches": 28,
+          "avg": 2.9
+        },
+        {
+          "month": "2026-09",
+          "vouches": 19,
+          "avg": 2.8
+        },
+        {
+          "month": "2026-10",
+          "vouches": 27,
+          "avg": 2.8
+        },
+        {
+          "month": "2026-11",
+          "vouches": 34,
+          "avg": 2.6
+        }
+      ],
+      "integrity": [
+        {
+          "month": "2026-06",
+          "vouches": 24,
+          "avg": 3.0
+        },
+        {
+          "month": "2026-07",
+          "vouches": 39,
+          "avg": 3.1
+        },
+        {
+          "month": "2026-08",
+          "vouches": 28,
+          "avg": 3.2
+        },
+        {
+          "month": "2026-09",
+          "vouches": 19,
+          "avg": 3.4
+        },
+        {
+          "month": "2026-10",
+          "vouches": 27,
+          "avg": 3.1
+        },
+        {
+          "month": "2026-11",
+          "vouches": 34,
+          "avg": 3.2
+        }
+      ]
+    }
+  },
+  {
+    "place_id": "eb92d31e-13eb-4bea-b4b2-d9679c0ea385",
+    "place_name": "The Petal Family Clinic",
+    "snapshot_date": "2026-11-30",
+    "vouch_count": 90,
+    "recommend_yes_pct": 37,
+    "recommend_meh_pct": 57,
+    "recommend_no_pct": 7,
+    "impact_avg": 3.9,
+    "inclusivity_avg": 3.6,
+    "integrity_avg": 3.5,
+    "sub_avgs": {
+      "impact_partnerships": 4.0,
+      "impact_giving_back": 3.9,
+      "inclusivity_facilities": 3.7,
+      "inclusivity_welcome": 3.5,
+      "integrity_politics": 3.5,
+      "integrity_service": 3.4
+    },
+    "distributions": {
+      "impact": {
+        "1": 2,
+        "2": 7,
+        "3": 46,
+        "4": 72,
+        "5": 53
+      },
+      "inclusivity": {
+        "1": 0,
+        "2": 18,
+        "3": 67,
+        "4": 63,
+        "5": 32
+      },
+      "integrity": {
+        "1": 2,
+        "2": 22,
+        "3": 74,
+        "4": 54,
+        "5": 28
+      }
+    },
+    "welcome_signal_counts": {
+      "flags": 31,
+      "signs": 32,
+      "stickers": 37,
+      "other": 9
+    },
+    "trend": {
+      "impact": [
+        {
+          "month": "2026-06",
+          "vouches": 8,
+          "avg": 4.1
+        },
+        {
+          "month": "2026-07",
+          "vouches": 14,
+          "avg": 3.7
+        },
+        {
+          "month": "2026-08",
+          "vouches": 17,
+          "avg": 4.3
+        },
+        {
+          "month": "2026-09",
+          "vouches": 9,
+          "avg": 3.6
+        },
+        {
+          "month": "2026-10",
+          "vouches": 14,
+          "avg": 3.9
+        },
+        {
+          "month": "2026-11",
+          "vouches": 14,
+          "avg": 3.9
+        }
+      ],
+      "inclusivity": [
+        {
+          "month": "2026-06",
+          "vouches": 8,
+          "avg": 3.4
+        },
+        {
+          "month": "2026-07",
+          "vouches": 14,
+          "avg": 3.5
+        },
+        {
+          "month": "2026-08",
+          "vouches": 17,
+          "avg": 3.7
+        },
+        {
+          "month": "2026-09",
+          "vouches": 9,
+          "avg": 3.3
+        },
+        {
+          "month": "2026-10",
+          "vouches": 14,
+          "avg": 3.8
+        },
+        {
+          "month": "2026-11",
+          "vouches": 14,
+          "avg": 3.7
+        }
+      ],
+      "integrity": [
+        {
+          "month": "2026-06",
+          "vouches": 8,
+          "avg": 3.2
+        },
+        {
+          "month": "2026-07",
+          "vouches": 14,
+          "avg": 3.8
+        },
+        {
+          "month": "2026-08",
+          "vouches": 17,
+          "avg": 3.5
+        },
+        {
+          "month": "2026-09",
+          "vouches": 9,
+          "avg": 3.5
+        },
+        {
+          "month": "2026-10",
+          "vouches": 14,
+          "avg": 3.5
+        },
+        {
+          "month": "2026-11",
+          "vouches": 14,
+          "avg": 3.4
+        }
+      ]
+    }
+  },
+  {
+    "place_id": "8d6b3e95-47e0-4782-966c-e40c25997bd2",
+    "place_name": "The Pecan Stage",
+    "snapshot_date": "2026-11-30",
+    "vouch_count": 120,
+    "recommend_yes_pct": 89,
+    "recommend_meh_pct": 6,
+    "recommend_no_pct": 5,
+    "impact_avg": 3.9,
+    "inclusivity_avg": 4.4,
+    "integrity_avg": 4.2,
+    "sub_avgs": {
+      "impact_partnerships": 3.8,
+      "impact_giving_back": 3.9,
+      "inclusivity_facilities": 4.5,
+      "inclusivity_welcome": 4.4,
+      "integrity_politics": 4.2,
+      "integrity_service": 4.2
+    },
+    "distributions": {
+      "impact": {
+        "1": 0,
+        "2": 15,
+        "3": 65,
+        "4": 94,
+        "5": 66
+      },
+      "inclusivity": {
+        "1": 0,
+        "2": 2,
+        "3": 20,
+        "4": 88,
+        "5": 130
+      },
+      "integrity": {
+        "1": 0,
+        "2": 2,
+        "3": 36,
+        "4": 115,
+        "5": 87
+      }
+    },
+    "welcome_signal_counts": {
+      "flags": 44,
+      "signs": 42,
+      "stickers": 50,
+      "other": 10
+    },
+    "trend": {
+      "impact": [
+        {
+          "month": "2026-06",
+          "vouches": 9,
+          "avg": 3.8
+        },
+        {
+          "month": "2026-07",
+          "vouches": 10,
+          "avg": 3.9
+        },
+        {
+          "month": "2026-08",
+          "vouches": 13,
+          "avg": 4.0
+        },
+        {
+          "month": "2026-09",
+          "vouches": 24,
+          "avg": 3.7
+        },
+        {
+          "month": "2026-10",
+          "vouches": 22,
+          "avg": 3.9
+        },
+        {
+          "month": "2026-11",
+          "vouches": 24,
+          "avg": 4.0
+        }
+      ],
+      "inclusivity": [
+        {
+          "month": "2026-06",
+          "vouches": 9,
+          "avg": 4.6
+        },
+        {
+          "month": "2026-07",
+          "vouches": 10,
+          "avg": 4.4
+        },
+        {
+          "month": "2026-08",
+          "vouches": 13,
+          "avg": 4.4
+        },
+        {
+          "month": "2026-09",
+          "vouches": 24,
+          "avg": 4.2
+        },
+        {
+          "month": "2026-10",
+          "vouches": 22,
+          "avg": 4.5
+        },
+        {
+          "month": "2026-11",
+          "vouches": 24,
+          "avg": 4.5
+        }
+      ],
+      "integrity": [
+        {
+          "month": "2026-06",
+          "vouches": 9,
+          "avg": 4.4
+        },
+        {
+          "month": "2026-07",
+          "vouches": 10,
+          "avg": 4.2
+        },
+        {
+          "month": "2026-08",
+          "vouches": 13,
+          "avg": 4.3
+        },
+        {
+          "month": "2026-09",
+          "vouches": 24,
+          "avg": 4.0
+        },
+        {
+          "month": "2026-10",
+          "vouches": 22,
+          "avg": 4.1
+        },
+        {
+          "month": "2026-11",
+          "vouches": 24,
+          "avg": 4.3
+        }
+      ]
+    }
+  },
+  {
+    "place_id": "d8e96dc1-2b43-4b08-94d9-d346040a3f42",
+    "place_name": "The Willow Ice Cream",
+    "snapshot_date": "2026-11-30",
+    "vouch_count": 129,
+    "recommend_yes_pct": 90,
+    "recommend_meh_pct": 8,
+    "recommend_no_pct": 2,
+    "impact_avg": 4.1,
+    "inclusivity_avg": 4.5,
+    "integrity_avg": 4.4,
+    "sub_avgs": {
+      "impact_partnerships": 4.1,
+      "impact_giving_back": 4.1,
+      "inclusivity_facilities": 4.4,
+      "inclusivity_welcome": 4.5,
+      "integrity_politics": 4.3,
+      "integrity_service": 4.4
+    },
+    "distributions": {
+      "impact": {
+        "1": 0,
+        "2": 10,
+        "3": 44,
+        "4": 114,
+        "5": 90
+      },
+      "inclusivity": {
+        "1": 0,
+        "2": 2,
+        "3": 18,
+        "4": 95,
+        "5": 143
+      },
+      "integrity": {
+        "1": 0,
+        "2": 0,
+        "3": 26,
+        "4": 115,
+        "5": 117
+      }
+    },
+    "welcome_signal_counts": {
+      "stickers": 63,
+      "signs": 41,
+      "flags": 56,
+      "other": 11
+    },
+    "trend": {
+      "impact": [
+        {
+          "month": "2026-06",
+          "vouches": 7,
+          "avg": 4.3
+        },
+        {
+          "month": "2026-07",
+          "vouches": 15,
+          "avg": 4.1
+        },
+        {
+          "month": "2026-08",
+          "vouches": 19,
+          "avg": 4.3
+        },
+        {
+          "month": "2026-09",
+          "vouches": 24,
+          "avg": 4.0
+        },
+        {
+          "month": "2026-10",
+          "vouches": 12,
+          "avg": 4.0
+        },
+        {
+          "month": "2026-11",
+          "vouches": 29,
+          "avg": 4.1
+        }
+      ],
+      "inclusivity": [
+        {
+          "month": "2026-06",
+          "vouches": 7,
+          "avg": 4.6
+        },
+        {
+          "month": "2026-07",
+          "vouches": 15,
+          "avg": 4.3
+        },
+        {
+          "month": "2026-08",
+          "vouches": 19,
+          "avg": 4.6
+        },
+        {
+          "month": "2026-09",
+          "vouches": 24,
+          "avg": 4.4
+        },
+        {
+          "month": "2026-10",
+          "vouches": 12,
+          "avg": 4.4
+        },
+        {
+          "month": "2026-11",
+          "vouches": 29,
+          "avg": 4.5
+        }
+      ],
+      "integrity": [
+        {
+          "month": "2026-06",
+          "vouches": 7,
+          "avg": 4.4
+        },
+        {
+          "month": "2026-07",
+          "vouches": 15,
+          "avg": 4.2
+        },
+        {
+          "month": "2026-08",
+          "vouches": 19,
+          "avg": 4.3
+        },
+        {
+          "month": "2026-09",
+          "vouches": 24,
+          "avg": 4.5
+        },
+        {
+          "month": "2026-10",
+          "vouches": 12,
+          "avg": 4.3
+        },
+        {
+          "month": "2026-11",
+          "vouches": 29,
+          "avg": 4.3
+        }
+      ]
+    }
+  },
+  {
+    "place_id": "545e1282-eb56-44d6-95d1-3a00f98e28d5",
+    "place_name": "The Plum Café",
+    "snapshot_date": "2026-11-30",
+    "vouch_count": 109,
+    "recommend_yes_pct": 50,
+    "recommend_meh_pct": 47,
+    "recommend_no_pct": 3,
+    "impact_avg": 3.3,
+    "inclusivity_avg": 3.6,
+    "integrity_avg": 4.4,
+    "sub_avgs": {
+      "impact_partnerships": 3.3,
+      "impact_giving_back": 3.2,
+      "inclusivity_facilities": 3.6,
+      "inclusivity_welcome": 3.7,
+      "integrity_politics": 4.3,
+      "integrity_service": 4.4
+    },
+    "distributions": {
+      "impact": {
+        "1": 1,
+        "2": 41,
+        "3": 91,
+        "4": 68,
+        "5": 17
+      },
+      "inclusivity": {
+        "1": 0,
+        "2": 13,
+        "3": 87,
+        "4": 82,
+        "5": 36
+      },
+      "integrity": {
+        "1": 0,
+        "2": 2,
+        "3": 26,
+        "4": 82,
+        "5": 108
+      }
+    },
+    "welcome_signal_counts": {
+      "flags": 35,
+      "stickers": 44,
+      "signs": 25,
+      "other": 13
+    },
+    "trend": {
+      "impact": [
+        {
+          "month": "2026-06",
+          "vouches": 16,
+          "avg": 3.4
+        },
+        {
+          "month": "2026-07",
+          "vouches": 10,
+          "avg": 3.2
+        },
+        {
+          "month": "2026-08",
+          "vouches": 13,
+          "avg": 3.4
+        },
+        {
+          "month": "2026-09",
+          "vouches": 12,
+          "avg": 3.3
+        },
+        {
+          "month": "2026-10",
+          "vouches": 28,
+          "avg": 3.2
+        },
+        {
+          "month": "2026-11",
+          "vouches": 14,
+          "avg": 3.1
+        }
+      ],
+      "inclusivity": [
+        {
+          "month": "2026-06",
+          "vouches": 16,
+          "avg": 3.6
+        },
+        {
+          "month": "2026-07",
+          "vouches": 10,
+          "avg": 3.6
+        },
+        {
+          "month": "2026-08",
+          "vouches": 13,
+          "avg": 3.4
+        },
+        {
+          "month": "2026-09",
+          "vouches": 12,
+          "avg": 3.8
+        },
+        {
+          "month": "2026-10",
+          "vouches": 28,
+          "avg": 3.6
+        },
+        {
+          "month": "2026-11",
+          "vouches": 14,
+          "avg": 3.7
+        }
+      ],
+      "integrity": [
+        {
+          "month": "2026-06",
+          "vouches": 16,
+          "avg": 4.6
+        },
+        {
+          "month": "2026-07",
+          "vouches": 10,
+          "avg": 4.2
+        },
+        {
+          "month": "2026-08",
+          "vouches": 13,
+          "avg": 4.4
+        },
+        {
+          "month": "2026-09",
+          "vouches": 12,
+          "avg": 4.0
+        },
+        {
+          "month": "2026-10",
+          "vouches": 28,
+          "avg": 4.3
+        },
+        {
+          "month": "2026-11",
+          "vouches": 14,
+          "avg": 4.5
+        }
+      ]
+    }
+  },
+  {
+    "place_id": "9a9617e0-fe5d-46fa-9180-10bc943c82bb",
+    "place_name": "Pecan Gallery",
+    "snapshot_date": "2026-11-30",
+    "vouch_count": 112,
+    "recommend_yes_pct": 47,
+    "recommend_meh_pct": 45,
+    "recommend_no_pct": 8,
+    "impact_avg": 3.9,
+    "inclusivity_avg": 3.8,
+    "integrity_avg": 3.6,
+    "sub_avgs": {
+      "impact_partnerships": 4.0,
+      "impact_giving_back": 3.8,
+      "inclusivity_facilities": 3.7,
+      "inclusivity_welcome": 3.8,
+      "integrity_politics": 3.7,
+      "integrity_service": 3.6
+    },
+    "distributions": {
+      "impact": {
+        "1": 1,
+        "2": 12,
+        "3": 49,
+        "4": 107,
+        "5": 55
+      },
+      "inclusivity": {
+        "1": 1,
+        "2": 12,
+        "3": 70,
+        "4": 94,
+        "5": 47
+      },
+      "integrity": {
+        "1": 2,
+        "2": 15,
+        "3": 79,
+        "4": 95,
+        "5": 33
+      }
+    },
+    "welcome_signal_counts": {
+      "flags": 36,
+      "stickers": 41,
+      "other": 9,
+      "signs": 27
+    },
+    "trend": {
+      "impact": [
+        {
+          "month": "2026-06",
+          "vouches": 13,
+          "avg": 4.2
+        },
+        {
+          "month": "2026-07",
+          "vouches": 14,
+          "avg": 3.9
+        },
+        {
+          "month": "2026-08",
+          "vouches": 14,
+          "avg": 3.8
+        },
+        {
+          "month": "2026-09",
+          "vouches": 13,
+          "avg": 3.6
+        },
+        {
+          "month": "2026-10",
+          "vouches": 15,
+          "avg": 3.7
+        },
+        {
+          "month": "2026-11",
+          "vouches": 14,
+          "avg": 4.3
+        }
+      ],
+      "inclusivity": [
+        {
+          "month": "2026-06",
+          "vouches": 13,
+          "avg": 3.8
+        },
+        {
+          "month": "2026-07",
+          "vouches": 14,
+          "avg": 3.8
+        },
+        {
+          "month": "2026-08",
+          "vouches": 14,
+          "avg": 3.8
+        },
+        {
+          "month": "2026-09",
+          "vouches": 13,
+          "avg": 3.5
+        },
+        {
+          "month": "2026-10",
+          "vouches": 15,
+          "avg": 3.6
+        },
+        {
+          "month": "2026-11",
+          "vouches": 14,
+          "avg": 3.9
+        }
+      ],
+      "integrity": [
+        {
+          "month": "2026-06",
+          "vouches": 13,
+          "avg": 3.7
+        },
+        {
+          "month": "2026-07",
+          "vouches": 14,
+          "avg": 3.5
+        },
+        {
+          "month": "2026-08",
+          "vouches": 14,
+          "avg": 3.7
+        },
+        {
+          "month": "2026-09",
+          "vouches": 13,
+          "avg": 3.6
+        },
+        {
+          "month": "2026-10",
+          "vouches": 15,
+          "avg": 3.6
+        },
+        {
+          "month": "2026-11",
+          "vouches": 14,
+          "avg": 3.6
+        }
+      ]
+    }
+  },
+  {
+    "place_id": "0dbef4e7-832a-49ab-b076-84a4ac2b73a8",
+    "place_name": "The Honeysuckle Vintage",
+    "snapshot_date": "2026-11-30",
+    "vouch_count": 183,
+    "recommend_yes_pct": 75,
+    "recommend_meh_pct": 20,
+    "recommend_no_pct": 5,
+    "impact_avg": 4.7,
+    "inclusivity_avg": 3.3,
+    "integrity_avg": 4.2,
+    "sub_avgs": {
+      "impact_partnerships": 4.7,
+      "impact_giving_back": 4.6,
+      "inclusivity_facilities": 3.3,
+      "inclusivity_welcome": 3.3,
+      "integrity_politics": 4.2,
+      "integrity_service": 4.1
+    },
+    "distributions": {
+      "impact": {
+        "1": 0,
+        "2": 2,
+        "3": 12,
+        "4": 89,
+        "5": 263
+      },
+      "inclusivity": {
+        "1": 3,
+        "2": 52,
+        "3": 166,
+        "4": 115,
+        "5": 30
+      },
+      "integrity": {
+        "1": 0,
+        "2": 8,
+        "3": 67,
+        "4": 153,
+        "5": 138
+      }
+    },
+    "welcome_signal_counts": {
+      "other": 17,
+      "signs": 47,
+      "flags": 49,
+      "stickers": 84
+    },
+    "trend": {
+      "impact": [
+        {
+          "month": "2026-06",
+          "vouches": 22,
+          "avg": 4.7
+        },
+        {
+          "month": "2026-07",
+          "vouches": 23,
+          "avg": 4.5
+        },
+        {
+          "month": "2026-08",
+          "vouches": 22,
+          "avg": 4.8
+        },
+        {
+          "month": "2026-09",
+          "vouches": 20,
+          "avg": 4.7
+        },
+        {
+          "month": "2026-10",
+          "vouches": 29,
+          "avg": 4.7
+        },
+        {
+          "month": "2026-11",
+          "vouches": 34,
+          "avg": 4.7
+        }
+      ],
+      "inclusivity": [
+        {
+          "month": "2026-06",
+          "vouches": 22,
+          "avg": 3.3
+        },
+        {
+          "month": "2026-07",
+          "vouches": 23,
+          "avg": 3.4
+        },
+        {
+          "month": "2026-08",
+          "vouches": 22,
+          "avg": 3.3
+        },
+        {
+          "month": "2026-09",
+          "vouches": 20,
+          "avg": 3.4
+        },
+        {
+          "month": "2026-10",
+          "vouches": 29,
+          "avg": 3.2
+        },
+        {
+          "month": "2026-11",
+          "vouches": 34,
+          "avg": 3.3
+        }
+      ],
+      "integrity": [
+        {
+          "month": "2026-06",
+          "vouches": 22,
+          "avg": 4.2
+        },
+        {
+          "month": "2026-07",
+          "vouches": 23,
+          "avg": 4.2
+        },
+        {
+          "month": "2026-08",
+          "vouches": 22,
+          "avg": 4.2
+        },
+        {
+          "month": "2026-09",
+          "vouches": 20,
+          "avg": 4.2
+        },
+        {
+          "month": "2026-10",
+          "vouches": 29,
+          "avg": 4.0
+        },
+        {
+          "month": "2026-11",
+          "vouches": 34,
+          "avg": 4.1
+        }
+      ]
+    }
+  }
+]

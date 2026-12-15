@@ -1,0 +1,80 @@
+{
+  "label": "Planning estimates are unverified. QWELL has not timed this work; measure it in the January pilot. Values under computed_from_data come from the files in this folder as of the end of 2026-12-13.",
+  "as_of": "2026-12-13",
+  "estimates_unverified": {
+    "minutes_per_signup_by_hand": {
+      "value": 25,
+      "unit": "minutes",
+      "covers": "read the form, write a welcome, send the agreement and chase it, find a first task, check in afterwards",
+      "basis": "planning guess, not measured"
+    },
+    "leadership_minutes_per_10_signups": {
+      "value": 150,
+      "unit": "minutes",
+      "covers": "the minutes above for 10 signups, minus routine steps a volunteer could take, plus judgment calls (accommodations, partnerships, duplicates)",
+      "basis": "planning guess, not measured"
+    }
+  },
+  "computed_from_data": {
+    "median_days_to_first_task": 11.0,
+    "people_with_a_first_task": 16,
+    "people_in_activation_status": 84,
+    "status_counts": {
+      "active": 14,
+      "inactive": 2,
+      "never_activated": 65,
+      "paused": 1,
+      "withdrawn": 2
+    }
+  },
+  "january_measures": [
+    {
+      "measure": "Share completing a first task within seven days",
+      "definition": "people who signed up at least 7 days before the as-of date (withdrawn excluded) whose first contribution came within 7 days of signing up",
+      "value_in_this_data": {
+        "numerator": 5,
+        "denominator": 77,
+        "share": 0.065
+      }
+    },
+    {
+      "measure": "Repeat contributions",
+      "definition": "people with 2 or more contributions, out of people with at least 1",
+      "value_in_this_data": {
+        "numerator": 9,
+        "denominator": 16,
+        "share": 0.562
+      }
+    },
+    {
+      "measure": "Unassigned signups",
+      "definition": "website signups with status new or contacted that have not been offered a first task",
+      "value_in_this_data": {
+        "count": 48,
+        "of_signups": 70
+      }
+    },
+    {
+      "measure": "How often the lead had to intervene",
+      "definition": "sum of lead_touches in onboarding_status.csv: replies, reminders, task offers and check-ins a lead did by hand",
+      "value_in_this_data": {
+        "lead_touches": 135,
+        "people": 82,
+        "per_person": 1.65
+      }
+    },
+    {
+      "measure": "Time to first useful action",
+      "definition": "days from signup to the first reply (welcome_reply_on in onboarding_status.csv), for website signups that got one",
+      "value_in_this_data": {
+        "median_days": 4.0
+      }
+    },
+    {
+      "measure": "Leadership minutes per ten signups",
+      "definition": "minutes leads spend per 10 website signups, timed during the pilot",
+      "value_in_this_data": null,
+      "note": "Not in the data. Use the unverified estimate above until it is measured."
+    }
+  ]
+}

@@ -1,0 +1,18 @@
+entity_type,entity_id,email,reason
+donor,D0052,avery.young@example.net,asked not to be contacted
+donor,D0064,leilani.cook@example.net,asked not to be contacted
+donor,D0125,kiona.jackson@example.org,asked not to be contacted
+donor,D0173,andres.murphy@example.org,asked not to be contacted
+donor,D0174,sooah.wood@example.org,asked not to be contacted
+donor,D0214,priya.howard@example.net,asked not to be contacted
+donor,D0218,zion.richardson@example.org,asked not to be contacted
+donor,D0226,viktor.mitchell@example.org,asked not to be contacted
+donor,D0271,meera.bailey@example.org,asked not to be contacted
+donor,D0314,zainab.robinson@example.org,asked not to be contacted
+donor,D0348,meera.gutierrez@example.net,asked not to be contacted
+donor,D0368,jae.thompson@example.net,asked not to be contacted
+donor,D0402,ximena.yazzie@example.org,asked not to be contacted
+business,B0047,hello@moss-and-honey.example,"declined, asked not to be contacted again"
+business,B0061,hello@honeysuckle-cowork.example,"declined, asked not to be contacted again"
+business,B0066,hello@otter-and-loom.example,"declined, asked not to be contacted again"
+business,B0076,hello@nopal-and-bloom.example,"declined, asked not to be contacted again"

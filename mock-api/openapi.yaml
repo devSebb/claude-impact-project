@@ -1,0 +1,288 @@
+openapi: 3.0.3
+info:
+  title: GREATER mock API (synthetic data)
+  version: "1.0"
+  description: >
+    A local mock of QWELL's GREATER API for the Claude Impact Lab. It serves invented data with the
+    same snake_case field names as the real API. Nothing here connects to a live QWELL system.
+servers:
+  - url: http://127.0.0.1:8787
+tags:
+  - name: places
+  - name: impact
+  - name: redemptions
+paths:
+  /health:
+    get:
+      summary: Liveness check
+      responses:
+        "200": { description: OK, content: { application/json: { schema: { type: object, properties: { ok: { type: boolean } } } } } }
+  /places:
+    get:
+      tags: [places]
+      summary: Approved places
+      parameters:
+        - { name: kind, in: query, schema: { $ref: "#/components/schemas/Kind" } }
+        - { name: neighborhood, in: query, schema: { type: string } }
+        - { name: query, in: query, schema: { type: string }, description: Matches the name or subtype }
+      responses:
+        "200": { description: Places, content: { application/json: { schema: { type: array, items: { $ref: "#/components/schemas/Place" } } } } }
+  /places/{place_id}:
+    get:
+      tags: [places]
+      parameters: [ { $ref: "#/components/parameters/PlaceId" } ]
+      responses:
+        "200": { description: A place, content: { application/json: { schema: { $ref: "#/components/schemas/Place" } } } }
+        "404": { $ref: "#/components/responses/NotFound" }
+  /places/{place_id}/stats:
+    get:
+      tags: [places]
+      summary: VouchCard stats (daily snapshot, privacy floor applied)
+      parameters: [ { $ref: "#/components/parameters/PlaceId" } ]
+      responses:
+        "200": { description: Stats, content: { application/json: { schema: { $ref: "#/components/schemas/PlaceStats" } } } }
+        "404": { $ref: "#/components/responses/NotFound" }
+  /rewards:
+    get:
+      tags: [places]
+      parameters:
+        - { name: category, in: query, schema: { $ref: "#/components/schemas/Kind" } }
+        - { name: place_id, in: query, schema: { type: string, format: uuid } }
+      responses:
+        "200": { description: Active rewards, content: { application/json: { schema: { type: array, items: { $ref: "#/components/schemas/Reward" } } } } }
+  /rewards/{reward_id}:
+    get:
+      tags: [places]
+      parameters: [ { name: reward_id, in: path, required: true, schema: { type: string, format: uuid } } ]
+      responses:
+        "200": { description: A reward, content: { application/json: { schema: { $ref: "#/components/schemas/Reward" } } } }
+        "404": { $ref: "#/components/responses/NotFound" }
+  /impact/org/daily:
+    get:
+      tags: [impact]
+      summary: Community-wide daily totals
+      parameters:
+        - { name: from, in: query, schema: { type: string, format: date } }
+        - { name: to, in: query, schema: { type: string, format: date } }
+      responses:
+        "200": { description: Days, content: { application/json: { schema: { type: array, items: { $ref: "#/components/schemas/OrgDay" } } } } }
+  /impact/places/{place_id}/monthly:
+    get:
+      tags: [impact]
+      summary: One partner's monthly totals (counts of 1-4 are null)
+      parameters: [ { $ref: "#/components/parameters/PlaceId" } ]
+      responses:
+        "200": { description: Months, content: { application/json: { schema: { type: array, items: { $ref: "#/components/schemas/PartnerMonth" } } } } }
+        "404": { $ref: "#/components/responses/NotFound" }
+  /impact/sponsors:
+    get:
+      tags: [impact]
+      responses:
+        "200": { description: Sponsors, content: { application/json: { schema: { type: array, items: { $ref: "#/components/schemas/Sponsor" } } } } }
+  /impact/sponsors/{sponsor_id}/monthly:
+    get:
+      tags: [impact]
+      parameters: [ { name: sponsor_id, in: path, required: true, schema: { type: string, example: S001 } } ]
+      responses:
+        "200":
+          description: The sponsor, their months and the events they backed
+          content:
+            application/json:
+              schema:
+                type: object
+                properties:
+                  sponsor: { $ref: "#/components/schemas/Sponsor" }
+                  months: { type: array, items: { $ref: "#/components/schemas/SponsorMonth" } }
+                  events: { type: array, items: { $ref: "#/components/schemas/Event" } }
+        "404": { $ref: "#/components/responses/NotFound" }
+  /redemptions:
+    post:
+      tags: [redemptions]
+      summary: Member side. Issue a 15-minute code for a reward (points aren't checked in the mock)
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              type: object
+              required: [reward_id]
+              properties:
+                reward_id: { type: string, format: uuid }
+                check_in: { type: boolean, default: false }
+      responses:
+        "201": { description: Issued, content: { application/json: { schema: { $ref: "#/components/schemas/Redemption" } } } }
+        "400": { description: Unknown or inactive reward }
+  /redemptions/{id}/cancel:
+    post:
+      tags: [redemptions]
+      parameters: [ { name: id, in: path, required: true, schema: { type: string } } ]
+      responses:
+        "200": { description: Cancelled }
+        "404": { $ref: "#/components/responses/NotFound" }
+        "409": { description: Already used, expired or cancelled }
+  /staff/places/{place_id}/codes/{code}:
+    get:
+      tags: [redemptions]
+      summary: Counter side. Check a code at one place
+      parameters: [ { $ref: "#/components/parameters/PlaceId" }, { $ref: "#/components/parameters/Code" } ]
+      responses:
+        "200": { description: What the cashier sees, content: { application/json: { schema: { $ref: "#/components/schemas/StaffView" } } } }
+        "404": { description: Unknown code (including a badly typed one), or a code from another place }
+  /staff/places/{place_id}/codes/{code}/redeem:
+    post:
+      tags: [redemptions]
+      summary: Counter side. Mark a code used
+      parameters: [ { $ref: "#/components/parameters/PlaceId" }, { $ref: "#/components/parameters/Code" } ]
+      responses:
+        "200": { description: Used, content: { application/json: { schema: { $ref: "#/components/schemas/StaffView" } } } }
+        "404": { description: Unknown code, or a code from another place }
+        "409": { description: Already used, expired or cancelled }
+components:
+  parameters:
+    PlaceId: { name: place_id, in: path, required: true, schema: { type: string, format: uuid } }
+    Code: { name: code, in: path, required: true, description: "Case and surrounding spaces don't matter", schema: { type: string, example: QW-7F3K } }
+  responses:
+    NotFound: { description: Not found, content: { application/json: { schema: { type: object, properties: { error: { type: string } } } } } }
+  schemas:
+    Kind: { type: string, enum: [food_drink, care, style, shop, fitness, arts, services, nightlife] }
+    Place:
+      type: object
+      properties:
+        id: { type: string, format: uuid }
+        business_id: { type: string, description: Join key to data/shared/businesses.csv (mock only) }
+        name: { type: string }
+        kind: { $ref: "#/components/schemas/Kind" }
+        category_path: { type: array, items: { type: string } }
+        subtype: { type: string, nullable: true }
+        description: { type: string }
+        address: { type: string }
+        lat: { type: number }
+        lng: { type: number }
+        neighborhood: { type: string }
+        city: { type: string }
+        logo_tint: { type: string, enum: [lavender, rose, blush, peach] }
+        image_url: { type: string, nullable: true }
+        status: { type: string, enum: [pending, approved, rejected] }
+        listed_since: { type: string, format: date, description: Mock only }
+    Reward:
+      type: object
+      properties:
+        id: { type: string, format: uuid }
+        place_id: { type: string, format: uuid }
+        title: { type: string }
+        description: { type: string }
+        points_cost: { type: integer }
+        image_url: { type: string, nullable: true }
+        category: { $ref: "#/components/schemas/Kind" }
+        is_active: { type: boolean }
+        stock: { type: integer, nullable: true }
+        per_member_limit: { type: integer, nullable: true }
+        places: { type: object, properties: { name: { type: string } } }
+    PlaceStats:
+      type: object
+      description: When vouch_count < 5, every field other than place_id, place_name, snapshot_date and vouch_count is null.
+      properties:
+        place_id: { type: string, format: uuid }
+        place_name: { type: string }
+        snapshot_date: { type: string, format: date }
+        vouch_count: { type: integer }
+        recommend_yes_pct: { type: integer, nullable: true }
+        recommend_meh_pct: { type: integer, nullable: true }
+        recommend_no_pct: { type: integer, nullable: true }
+        impact_avg: { type: number, nullable: true }
+        inclusivity_avg: { type: number, nullable: true }
+        integrity_avg: { type: number, nullable: true }
+        sub_avgs: { type: object, nullable: true }
+        distributions: { type: object, nullable: true, description: "Per dimension, counts of answers 1-5 (both sub-questions)" }
+        welcome_signal_counts: { type: object, nullable: true }
+        trend:
+          type: object
+          nullable: true
+          description: "Per dimension, the last 6 months as {month, vouches, avg}. avg is null under 5 vouches, and all are null if the hidden months add up to 1-4 vouches."
+    OrgDay:
+      type: object
+      properties:
+        date: { type: string, format: date }
+        new_members: { type: integer }
+        total_members: { type: integer }
+        members_active_7d: { type: integer, description: Members who vouched or redeemed in the last 7 days }
+        vouches: { type: integer }
+        places_added: { type: integer }
+        redemptions_used: { type: integer }
+        points_earned: { type: integer }
+        points_redeemed: { type: integer }
+        quest_steps_completed: { type: integer }
+        volunteer_hours: { type: number }
+        donations_usd: { type: integer }
+        events_held: { type: integer }
+    PartnerMonth:
+      type: object
+      properties:
+        place_id: { type: string }
+        place_name: { type: string }
+        month: { type: string, example: 2026-11 }
+        redemptions_used: { type: integer, nullable: true }
+        check_ins: { type: integer, nullable: true }
+        points_redeemed: { type: integer, nullable: true }
+        active_rewards: { type: integer }
+        suppressed_fields: { type: string, description: Semicolon-separated names of withheld fields }
+    Sponsor:
+      type: object
+      description: A sponsor's public record. Contact details aren't served by the impact endpoints.
+      properties:
+        sponsor_id: { type: string }
+        name: { type: string }
+        sponsor_type: { type: string }
+        tier: { type: string, enum: [Founding, City, Neighborhood, Community] }
+        annual_amount_usd: { type: integer }
+        start_date: { type: string, format: date }
+        renewal_date: { type: string, format: date }
+        status: { type: string, enum: [active, pending_renewal, lapsed] }
+        perks: { type: string }
+    SponsorMonth:
+      type: object
+      properties:
+        sponsor_id: { type: string }
+        month: { type: string }
+        newsletter_sends_with_mention: { type: integer }
+        newsletter_opens: { type: integer }
+        newsletter_clicks_to_sponsor: { type: integer }
+        website_sponsor_page_views: { type: integer }
+        sponsored_events: { type: integer }
+        sponsored_event_headcount: { type: integer }
+        funded_rewards_redeemed: { type: integer, nullable: true }
+        suppressed_fields: { type: string }
+    Event:
+      type: object
+      properties:
+        event_id: { type: string }
+        date: { type: string, format: date }
+        type: { type: string, enum: [community meetup, volunteer day, research night, partner pop-up, Pride booth] }
+        neighborhood: { type: string }
+        headcount: { type: integer }
+        volunteers: { type: integer }
+        sponsor_ids: { type: array, items: { type: string }, description: Sponsors with a table at the event }
+        partner_place_id: { type: string, nullable: true }
+    Redemption:
+      type: object
+      properties:
+        id: { type: string }
+        reward_id: { type: string }
+        place_id: { type: string }
+        code: { type: string, example: QW-7F3K }
+        check_in: { type: boolean }
+        status: { type: string, enum: [active, used, expired, cancelled] }
+        created_at: { type: string, format: date-time }
+        expires_at: { type: string, format: date-time }
+        used_at: { type: string, format: date-time, nullable: true }
+        rewards: { $ref: "#/components/schemas/Reward" }
+    StaffView:
+      type: object
+      description: Everything the counter sees. There is no member field.
+      properties:
+        code: { type: string }
+        status: { type: string, enum: [active, used, expired, cancelled] }
+        reward_title: { type: string }
+        reward_description: { type: string }
+        expires_at: { type: string, format: date-time }
+        used_at: { type: string, format: date-time, nullable: true }

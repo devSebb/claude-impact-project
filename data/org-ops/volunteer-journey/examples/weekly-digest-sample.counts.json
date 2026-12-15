@@ -1,0 +1,24 @@
+{
+  "as_of": "2026-11-15",
+  "people": 60,
+  "website_signups": 55,
+  "joined_another_way": 5,
+  "active": 7,
+  "inactive": 1,
+  "never_activated": 49,
+  "paused": 1,
+  "withdrawn": 2,
+  "never_no_reply": 15,
+  "never_replied_no_offer": 22,
+  "never_offered_not_done": 12,
+  "no_reply_over_21_days": 6,
+  "agreements_unsigned_over_10_days": 8,
+  "week": {
+    "new_signups": 7,
+    "first_replies": 5,
+    "agreements_signed": 6,
+    "first_tasks_offered": 7,
+    "first_tasks_done": 3,
+    "contributions": 3
+  }
+}

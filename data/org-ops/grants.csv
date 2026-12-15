@@ -1,0 +1,13 @@
+grant_id,funder,amount_usd,status,deadline,owner_role,fit_notes
+GR001,Hill Country Community Foundation,25000,drafting,2027-04-18,CRO,"Small grants, fast decisions"
+GR002,"Capitol Arts Fund (city program, sample)",50000,drafting,2026-12-17,CRO,Letter of intent due Dec 17; the board approved applying on Nov 30
+GR003,Riverbend Family Foundation,50000,researching,2027-02-05,CRO,Funds LGBTQ+ health programs
+GR004,Lone Star Health Equity Fund,10000,reporting_due,2027-02-04,CFO,Awarded; the deadline is when the next report is due
+GR005,Pecan Street Neighbors Fund,25000,reporting_due,2027-04-24,CFO,Awarded; the deadline is when the next report is due
+GR006,Barton Creek Tech Giving,25000,drafting,2027-04-04,CRO,Funds tech for nonprofits
+GR007,Shoal Creek Fund,50000,awarded,2027-04-28,CFO,Awarded; the deadline is when the next report is due
+GR008,Colorado Bend Youth Fund,5000,drafting,2027-02-01,CRO,Arts and culture only
+GR009,Balcones Civic Trust,10000,awarded,2027-03-01,CFO,Awarded; the deadline is when the next report is due
+GR010,Lady Bird Wellness Fund,50000,submitted,2027-01-12,CRO,Funds tech for nonprofits
+GR011,Red River Arts Council,15000,awarded,2027-01-29,CFO,Awarded; the deadline is when the next report is due
+GR012,Blanco Fund,15000,reporting_due,2027-03-27,CFO,Awarded; the deadline is when the next report is due

@@ -1,0 +1,292 @@
+"""Alex companion: plays Alex's weeks on the scenario clock and proposes one draft per moment.
+
+    python mock-api/server.py                                   # mock GREATER API on :8787
+    python prototypes/alex-companion/app.py                     # page on http://127.0.0.1:8803
+    python prototypes/alex-companion/app.py --api http://127.0.0.1:8903 --port 8803
+
+Python 3.9+ standard library only. Nothing is sent: approved drafts go to the mock's POST /outbox.
+"""
+from __future__ import annotations
+
+import argparse
+import html
+import os
+import re
+import sys
+from http.server import BaseHTTPRequestHandler, ThreadingHTTPServer
+from pathlib import Path
+from urllib.parse import parse_qs, quote, urlparse
+
+sys.path.insert(0, str(Path(__file__).resolve().parent))
+import companion as C  # noqa: E402
+
+OPT_OUT_RE = re.compile(r"unsubscribe|opt[ -]?out|\bstop\b|change what you get", re.I)
+e = html.escape
+
+CSS = """
+body{margin:0;font:500 16px/24px 'Plus Jakarta Sans',system-ui,sans-serif;color:#24212B;
+ background:linear-gradient(#FAC1AC,#FFDC94 30%,#FAC1AC 60%,#D5AFE2) fixed}
+main{max-width:1180px;margin:0 auto;padding:24px}
+h1{font-size:32px;line-height:40px;font-weight:800;margin:0 0 4px}
+h2{font-size:20px;line-height:28px;font-weight:800;margin:0 0 12px}
+.muted{color:rgba(36,33,43,.72)} .small{font-size:14px;line-height:20px;font-weight:600}
+.card{background:#fff;border-radius:16px;padding:20px;margin:0 0 16px}
+.grid{display:grid;grid-template-columns:1fr 1fr;gap:16px} @media(max-width:900px){.grid{grid-template-columns:1fr}}
+button,.btn{font:700 16px/20px inherit;font-family:inherit;border:0;border-radius:999px;padding:10px 16px;cursor:pointer;
+ background:#24212B;color:#fff;margin:4px 4px 4px 0}
+button.ghost{background:#F5F1EC;color:#24212B} button.pink{background:#E44B7E;color:#fff;font-size:18px;font-weight:800}
+button:disabled{opacity:.35;cursor:default}
+.chip{display:inline-block;background:#F5F1EC;border-radius:999px;padding:2px 10px;margin:2px;font-size:14px;font-weight:600}
+.ok{background:#D1C4EB}.no{background:#FABFC5}.due{background:#FFD6B6}
+table{border-collapse:collapse;width:100%} td,th{text-align:left;padding:6px 8px;border-bottom:1px solid #E6E0D9;vertical-align:top}
+th{font-size:14px;font-weight:700}
+textarea,input[type=text]{width:100%;box-sizing:border-box;font:500 15px/22px inherit;font-family:inherit;background:#F5F1EC;
+ border:1px solid #E6E0D9;border-radius:8px;padding:8px}
+textarea{min-height:300px}
+.quote{border-left:3px solid #E6E0D9;padding-left:8px;margin:4px 0;font-size:14px;line-height:20px}
+.flash{background:#24212B;color:#fff;border-radius:12px;padding:12px 16px;margin-bottom:16px}
+.alert{background:#FABFC5;border-radius:12px;padding:12px 16px;margin-bottom:16px;font-weight:700}
+"""
+
+KIND_LABEL = {"signup": "Signup", "accepted": "Accepted a task", "task_done": "Task done", "availability": "Time changed",
+              "plan_confirmed": "Time confirmed", "giving_interest": "About giving", "preference_change": "Contact wishes",
+              "kept_out": "Kept out", "records_request": "Hand to a person", "crisis": "Hand to a person now",
+              "note": "Note"}
+
+
+def render(s: dict, flash: str = "", polished: dict = None, claude_reads: list = None) -> str:
+    now = s["clock"]["now"]
+    plan = s["plan"]
+    out = [f"<!DOCTYPE html><html lang='en'><head><meta charset='utf-8'><title>Alex companion · QWELL</title>"
+           f"<meta name='viewport' content='width=device-width,initial-scale=1'><style>{CSS}</style></head><body><main>"]
+    out.append("<h1>Alex companion</h1><p class='muted'>QWELL volunteer and donor follow-through for one person, "
+               "played on the mock GREATER API's scenario clock. Everything is synthetic. Nothing is sent: a person "
+               "approves each draft, and it is recorded in the mock outbox as <b>recorded_not_sent</b>.</p>")
+    if flash:
+        out.append(f"<div class='flash'>{e(flash)}</div>")
+    # clock and jumps
+    t_now = C.parse_t(now)
+    names = {j["name"]: j["to"] for j in s["clock"]["suggested_jumps"]}
+    btns = []
+    owned = C.shell_owns_clock()
+    for label, target in C.JUMPS:
+        t = C.parse_t(names.get(target, target))
+        if owned and t < t_now:
+            continue  # the demo shell owns the clock: no backward jumps
+        cls = "" if t >= t_now else "ghost"
+        title = "earlier than now: resets the clock and outbox, then advances" if t < t_now else ""
+        btns.append(f"<button class='{cls}' name='to' value='{e(target)}' title='{title}'>{e(label)}</button>")
+    nxt = C.next_followup_time(s)
+    nxt_btn = (f"<button class='ghost' name='to' value='{e(nxt)}'>Next follow-up ({e(C.short_date(nxt))})</button>"
+               if nxt else "")
+    out.append(f"<div class='card'><h2>Scenario clock: {e(now)}</h2><form method='post' action='/jump'>{''.join(btns)}{nxt_btn}</form>"
+               + ("<p class='small muted'>The demo console owns the clock: it only moves forward, and passed moments are hidden.</p></div>"
+                  if owned else
+                  "<form method='post' action='/reset'><button class='ghost'>Reset (clock and outbox to Nov 2)</button></form>"
+                  "<p class='small muted'>The clock only moves forward. A button earlier than now resets, then advances.</p></div>"))
+    handoffs = [x for x in s["extracted"] if x["handoff"]]
+    for x in handoffs:
+        out.append(f"<div class='alert'>{e(x['id'])}: {e(x['handoff'])} No draft is made for this message.</div>")
+    out.append("<div class='grid'><div>")
+    # what Alex said
+    rows = []
+    for x, m in zip(s["extracted"], s["messages"]):
+        if x["kept_out"]:
+            rows.append(f"<tr><td>{e(C.short_date(x['at']))}<br><span class='small muted'>{e(x['id'])}</span></td>"
+                        f"<td><span class='chip'>Kept out</span><div class='small muted'>Research-related note, no action asked. "
+                        f"Not read into Alex's record and not shown here.</div></td></tr>")
+            continue
+        facts = "".join(f"<span class='chip'>{e(f['key'])}: {e(str(f['value']))}</span>" for f in x["facts"])
+        qs = list(dict.fromkeys(f["quote"] for f in x["facts"] if f.get("quote")))[:3]
+        quotes = "".join(f"<div class='quote'>“{e(q)}”</div>" for q in qs)
+        rows.append(f"<tr><td>{e(C.short_date(x['at']))}<br><span class='small muted'>{e(x['id'])}</span></td>"
+                    f"<td><b>{e(KIND_LABEL.get(x['kind'], x['kind']))}</b> <span class='small muted'>{e(m['subject'])}</span>"
+                    f"<div>{facts}</div>{quotes}</td></tr>")
+    out.append("<div class='card'><h2>What Alex has said</h2><p class='small muted'>From GET /test-inbox, read with "
+               "deterministic rules. Platform gift notices are under Donor.</p>"
+               f"<table>{''.join(rows) or '<tr><td>Nothing yet.</td></tr>'}</table></div>")
+    # plan
+    hist = "".join(f"<li>{e(C.short_date(h['at']))} ({e(h['id'])}): {h['from'] if h['from'] is not None else 'none'} to {h['to']} minutes a week</li>"
+                   for h in plan["history"])
+    check = ("<span class='chip ok'>matches Alex's record</span>" if plan["record_matches"]
+             else f"<span class='chip no'>record says {plan['record_minutes']}</span>")
+    gifts = s["gifts"]
+    total = sum(g["amount_usd"] for g in gifts)
+    rec_total = s["profile"]["state"].get("giving", {}).get("total_given_usd")
+    gift_line = (f"{len(gifts)} gift(s), ${total:,.0f} by now ({', '.join(g['ref'] for g in gifts)}); "
+                 + ("<span class='chip ok'>matches record</span>" if rec_total == total else f"<span class='chip no'>record says {rec_total}</span>")
+                 if gifts else "No gifts yet.")
+    out.append(f"<div class='card'><h2>Alex's current plan</h2>"
+               f"<p><b>About {plan['minutes_per_week']} minutes a week</b>, {e(plan['when'] or '')} {check}<br>"
+               f"<span class='small muted'>Source: {e(plan['minutes_source'] or '')}"
+               f"{', reason: ' + e(plan['reason']) if plan['reason'] else ''}</span></p><ul class='small'>{hist}</ul>"
+               f"<p>Skills: {''.join(f'<span class=chip>{e(k)}</span>' for k in plan['skills'])} "
+               f"Interests: {''.join(f'<span class=chip>{e(k)}</span>' for k in plan['interests'])}</p>"
+               f"<p>Roles: {''.join(f'<span class=chip>{e(r)}</span>' for r in plan['roles'])}<br>"
+               f"<span class='small'>Donor: {gift_line}</span></p>")
+    crow = []
+    for p in C.PURPOSES:
+        c = plan["contact"][p]
+        said = f"{c['said'][0]} ({c['said'][1]})" if c["said"] else ""
+        use = ("blocked: no draft" if not c["allowed"] else
+               "not used: no consent on record (a person decides)" if c["status"] == "no_record" else "allowed")
+        crow.append(f"<tr><td>{e(p)}</td><td><span class='chip {'ok' if c['allowed'] else 'no'}'>{e(c['status'])}</span></td>"
+                    f"<td class='small'>{e(said)}</td><td class='small'>{use}</td></tr>")
+    out.append("<h2>Contact wishes per purpose</h2><table><tr><th>Purpose</th><th>Record (GET /contact-preferences)</th>"
+               f"<th>Alex said</th><th>Companion</th></tr>{''.join(crow)}</table></div>")
+    # follow-ups
+    frows = "".join(f"<tr><td>{e(C.short_date(f['date']))}</td><td>{e(f['what'])}</td><td><span class='chip "
+                    f"{'due' if f['state'].startswith('due') else ''}'>{e(f['state'])}</span></td></tr>" for f in s["followups"])
+    out.append(f"<div class='card'><h2>Follow-ups</h2><p class='small muted'>Set when a task is offered: the task's due date "
+               f"or {C.FOLLOW_UP_DAYS} days after the offer, whichever comes first.</p>"
+               f"<table>{frows or '<tr><td>None set yet.</td></tr>'}</table></div>")
+    out.append("</div><div>")
+    # draft
+    d = s["draft"]
+    if d:
+        body = polished["body"] if polished and polished.get("ok") else d["body"]
+        offer = ""
+        if d["offer"]:
+            o = d["offer"]["opp"]
+            alts = "".join(f"<li>{e(a['opp']['opp_id'])}: {e(a['opp']['title'])} ({a['opp']['minutes_needed']} min)</li>"
+                           for a in d["offer"]["alternatives"])
+            offer = (f"<p><b>Offer {e(o['opp_id'])}</b>: {e(o['title'])}, {o['minutes_needed']} minutes, due {e(o['due'])}. "
+                     f"Check-in {e(d['offer']['check_in'])}.<br><span class='small'>{e(d['offer']['reason'])}</span></p>"
+                     + (f"<p class='small muted'>Other openings that fit:</p><ul class='small'>{alts}</ul>" if alts else ""))
+        parts = "".join(f"<li><b>{e(r)}</b>: {e(w)}</li>" for r, w in d["parts"])
+        pol = ""
+        if polished:
+            pol = (f"<p class='small'>Claude polish: {'used' if polished['ok'] else 'rejected, deterministic draft kept'} "
+                   f"(checks {e(str(polished['checks']))}).</p>")
+        claude_btn = ("<form method='post' action='/claude'><button class='ghost'>Ask Claude to polish and re-read "
+                      f"(claude-haiku-5-5, redacted)</button></form>" if C.claude_available() else
+                      "<p class='small muted'>Deterministic path (no ANTHROPIC_API_KEY or anthropic package): "
+                      "no model is called.</p>")
+        out.append(f"<div class='card'><h2>Proposed draft for this moment</h2>"
+                   f"<p class='small'>One message for every role ({e(', '.join(d['roles']))}), never one per role:</p><ul class='small'>{parts}</ul>"
+                   f"{offer}<form method='post' action='/approve'><input type='hidden' name='clock' value='{e(d['clock'])}'>"
+                   f"<p class='small'>To {e(d['to'])} · {e(d['channel'])} · purpose <b>{e(d['purpose'])}</b> · "
+                   f"related {e(d['related_id'])}</p>"
+                   f"<input type='text' name='subject' value='{e(d['subject'])}'><textarea name='body'>{e(body)}</textarea>"
+                   f"{pol}<button class='pink'>Approve and record (nothing is sent)</button></form>{claude_btn}</div>")
+    else:
+        nf = C.next_followup_time(s)
+        out.append(f"<div class='card'><h2>Proposed draft for this moment</h2><p>Nothing to write now. "
+                   f"{'Next follow-up: ' + e(C.short_date(nf)) + '.' if nf else ''}</p>"
+                   f"<p class='small muted'>The companion writes only when Alex said something that needs an answer, "
+                   f"a check-in is due, or a follow-up date has come.</p></div>")
+    if claude_reads:
+        rows = "".join(f"<tr><td>{e(r['id'])}</td><td class='small'>{e(str(r['claude']))}</td><td class='small'>{e(r['verdict'])}</td></tr>"
+                       for r in claude_reads)
+        out.append(f"<div class='card'><h2>Claude's reading (rules win)</h2><table>{rows}</table>"
+                   f"<p class='small'>Session: {C.USAGE['calls']} calls, {C.USAGE['input_tokens']} in / "
+                   f"{C.USAGE['output_tokens']} out tokens, ${C.usage_cost():.5f}.</p></div>")
+    # outbox
+    orows = "".join(f"<tr><td>{e(i['id'])}<br><span class='small muted'>{e(C.short_date(i['at']))}</span></td>"
+                    f"<td>{e(i['purpose'])}</td><td>{e(i['subject'] or '')}<div class='small muted'>{e(i['status'])}"
+                    f"{' · warnings: ' + e('; '.join(i['warnings'])) if i['warnings'] else ''}</div></td></tr>"
+                    for i in reversed(s["outbox"]))
+    srows = "".join(f"<tr><td>{e(i['id'])}</td><td>{e(i['purpose'])}</td><td>{e(i['reason'])}</td></tr>" for i in s["suppressed"])
+    out.append(f"<div class='card'><h2>Recorded in the mock outbox</h2><table>{orows or '<tr><td>Nothing recorded yet.</td></tr>'}</table>"
+               + (f"<h2>Refused by the outbox</h2><table>{srows}</table>" if srows else "") + "</div>")
+    out.append("</div></div><p class='small muted'>QWELL · prototype for the Impact Lab, synthetic data only.</p></main></body></html>")
+    return "".join(out)
+
+
+class Handler(BaseHTTPRequestHandler):
+    mock: C.Mock = None
+
+    def log_message(self, fmt, *args):
+        pass
+
+    def _send(self, code, text, ctype="text/html; charset=utf-8", location=None):
+        data = text.encode()
+        self.send_response(code)
+        self.send_header("Content-Type", ctype)
+        self.send_header("Content-Length", str(len(data)))
+        if location:
+            self.send_header("Location", location)
+        self.end_headers()
+        self.wfile.write(data)
+
+    def _redirect(self, msg=""):
+        self._send(303, "", location="/" + (f"?msg={quote(msg)}" if msg else ""))
+
+    def _form(self):
+        n = int(self.headers.get("Content-Length") or 0)
+        q = parse_qs(self.rfile.read(n).decode(), keep_blank_values=True)
+        return {k: v[0] for k, v in q.items()}
+
+    def do_GET(self):
+        u = urlparse(self.path)
+        if u.path != "/":
+            return self._send(404, "not found", "text/plain")
+        msg = parse_qs(u.query).get("msg", [""])[0]
+        try:
+            s = C.snapshot(self.mock)
+        except Exception as ex:  # mock not running, usually
+            return self._send(502, f"<p>Cannot read the mock API at {e(self.mock.base)}: {e(str(ex))}</p>"
+                                   f"<p>Start it with <code>python mock-api/server.py</code>.</p>")
+        self._send(200, render(s, msg))
+
+    def do_POST(self):
+        u = urlparse(self.path)
+        f = self._form()
+        if u.path == "/jump":
+            r = C.jump(self.mock, f.get("to", ""))
+            return self._redirect(f"Clock now {r['now']}" if r["ok"] else r["error"])
+        if u.path == "/reset":
+            r = C.reset(self.mock)
+            if r and not r["ok"]:
+                return self._redirect(r["error"])
+            return self._redirect("Reset: clock back to Nov 2, 9:00 am; outbox cleared.")
+        if u.path == "/approve":
+            s = C.snapshot(self.mock)
+            d = s["draft"]
+            if not d:
+                return self._redirect("No draft to approve at this moment.")
+            if f.get("clock") != d["clock"]:
+                return self._redirect("The clock moved since this draft was shown. Nothing recorded.")
+            body = f.get("body", "").replace("\r\n", "\n")
+            if "QWELL" not in body or not OPT_OUT_RE.search(body):
+                return self._redirect("Not recorded: every message says it is from QWELL and how to opt out.")
+            r = C.approve(self.mock, d, f.get("subject", d["subject"]), body)
+            if not r["ok"]:
+                return self._redirect(r["error"])
+            ob = r["outbox"]
+            extra = f" Assignment {r['assignment'].get('assignment_id', 'already recorded')}." if r.get("assignment") else ""
+            return self._redirect(f"Approved. Recorded {ob['id']} as {ob['status']} (nothing sent).{extra}")
+        if u.path == "/claude":
+            s = C.snapshot(self.mock)
+            if not C.claude_available() or not s["draft"]:
+                return self._redirect("Claude is not available, or there is no draft.")
+            reads = []
+            for x, m in zip(s["extracted"], s["messages"]):
+                if x["id"] in C.parse_tokens(s["draft"]["related_id"]) and not x["kept_out"] and not x["handoff"]:
+                    got = C.claude_extract(m)
+                    rule = next((ff["value"] for ff in x["facts"] if ff["key"] == "minutes_per_week"), None)
+                    verdict = ("agrees on minutes" if got.get("minutes_per_week") == rule else
+                               f"differs on minutes (rule: {rule}); rule kept, a person should look")
+                    reads.append({"id": x["id"], "claude": got, "verdict": verdict})
+            pol = C.claude_polish(s["draft"])
+            return self._send(200, render(s, "Claude ran on redacted text. Review before approving.", pol, reads))
+        self._send(404, "not found", "text/plain")
+
+
+def make_server(api: str, host: str = "127.0.0.1", port: int = 8803) -> ThreadingHTTPServer:
+    Handler.mock = C.Mock(api)
+    return ThreadingHTTPServer((host, port), Handler)
+
+
+def main():
+    ap = argparse.ArgumentParser(description="Alex companion page")
+    ap.add_argument("--api", default=os.environ.get("MOCK_API", "http://127.0.0.1:8787"), help="mock GREATER API base URL")
+    ap.add_argument("--port", type=int, default=8803)
+    a = ap.parse_args()
+    srv = make_server(a.api, port=a.port)
+    print(f"Alex companion on http://127.0.0.1:{a.port}  (mock API {a.api}; Claude {'on' if C.claude_available() else 'off'})")
+    srv.serve_forever()
+
+
+if __name__ == "__main__":
+    main()
