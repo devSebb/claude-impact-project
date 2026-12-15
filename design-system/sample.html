@@ -37,6 +37,7 @@
       <div class="q-row" style="margin-top:var(--q-s5)">
         <button class="q-btn q-btn--primary" id="approve">Approve record</button>
         <button class="q-btn q-btn--quiet">Flag for review</button>
+        <button class="q-btn q-btn--dark" id="send-ops">Send to Operations</button>
       </div>
     </div>
     <aside class="q-source" aria-label="Source notice">
@@ -151,6 +152,23 @@ document.getElementById('add-day').onclick = (e) => {
   const n = document.getElementById('num'); n.textContent = '72%'; n.classList.remove('is-updated'); void n.offsetWidth; n.classList.add('is-updated');
   document.getElementById('of').textContent = '18 of 25'; document.getElementById('bar').style.width = '72%';
   document.getElementById('stamp').textContent = 'Dec 7 to Dec 9, 2026 · latest Dec 9'; e.target.disabled = true;
+};
+</script>
+<script>
+/* "Send to Operations": queue the record on screen for the OPERATIONS role. The ops cockpit server
+   (prototypes/ops-cockpit/server.py) receives it; the chief_of_staff writes an `assignment` row for
+   role=operations in the gestalt DB (audited). Works when this page is opened from the cockpit:
+   http://127.0.0.1:8810/design-system/sample.html . Nothing is sent outside the local DB. */
+document.getElementById('send-ops').onclick = async () => {
+  const v = (id) => document.getElementById(id).value;
+  const body = { record_key: 'gift:' + v('f-ref'), view: 'design-system sample: gift record',
+                 context: `${v('f-date')} ${v('f-donor')} ${v('f-amt')} for ${v('f-purpose')}` };
+  try {
+    const r = await fetch('/api/send-to-operations', { method: 'POST', headers: { 'Content-Type': 'application/json' },
+                                                       body: JSON.stringify(body) });
+    const j = await r.json();
+    toast(r.ok ? `Sent to Operations (assignment #${j.assignment_id})` : `Not sent: ${j.error || r.status}`);
+  } catch (e) { toast('Open this page from the ops cockpit (port 8810) to send it'); }
 };
 </script>
 </body>

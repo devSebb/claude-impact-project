@@ -20,9 +20,24 @@ All data is fictional. Nothing here sends anything: drafts are DB rows with `met
   - That script merged monthly gifts as duplicates (it read no BetterUnite date). It reported 21–44 groups; the real count is 2 duplicate rows ($45).
   - It labelled an A/A split as a treatment. Here the arms are reported as an A/A baseline.
 
-## Not built yet
+## Cockpit UI + inter-agent messages
 
-The two-pane web UI (chat + live figures), the HTTP server, the hourly scheduler, and the "Send to Operations" button in `design-system/sample.html`. The functions they would call exist (`ChiefOfStaff.handle`, `ChiefOfStaff.send_to_operations`, `curator.run`).
+- `python3 prototypes/ops-cockpit/server.py` serves http://127.0.0.1:8810.
+  - **Start discussion with Chief of Staff** opens a new thread (an `agent_message` from the ops lead to chief_of_staff), and the Chief of Staff replies with a brief.
+  - Each request is delegated: chief_of_staff → role ("Assignment #N"), then role → chief_of_staff ("done ..."). The redteam flags failed checks to the checked role in the `redteam-findings` thread.
+  - The right pane shows the four roles (the one that wrote most recently is highlighted), inter-agent messages, the work queue, findings and the audit trail.
+- `agent_message` (from_role, to_role, body, ts, thread_id) is RLS-protected: a role can post only as itself, only chief_of_staff can record the ops lead's words, nothing is ever edited, and every row is audited.
+- **Send to Operations** in `design-system/sample.html`: open http://127.0.0.1:8810/design-system/sample.html and click it. The chief_of_staff queues an `assignment` for role=operations with the record key and a short context (audited).
+- Hourly curation: the server runs `curator.run()` as operations every `OPS_CURATE_EVERY` seconds (default 3600; set it to 0 to turn it off).
+- `ops_workflow.py --approver "<person>"`: operations runs the gift-notice minimum demo (plus Alex's inbox notices and the ActBlue duplicate check) and Alex's weeks (OPP-101 with its reason, follow-up, completion thanked, plan adjusted to 15 min after AX-08 with OPP-203) against the live :8800 stack. It records each step as an audited operations artifact and restores a clean start. Verified: 31 PASS, 0 FAIL.
+- **Agentic Alex journey** (`alex_agent.py`; the cockpit button **Run Alex's journey (agentic)**). The operations agent runs the whole journey with no per-step approval:
+  - the first offer, OPP-101, with its reason
+  - the follow-up at the agreed time
+  - completion thanked with a next step
+  - the plan adjusting to 15 min after AX-08, with OPP-203
+
+  It escalates to a person only through the chief_of_staff, on two triggers: a **FRAUD ALERT** (duplicate or mismatched gift or signup, or an anomaly; here, Alex's Dec 1 receipt AB44484415 listed twice) and a **FINAL APPROVAL** summary before the run is finalized. Both appear under "Needs a person" with Approve and Reject buttons. Messages are queued only through POST /outbox (recorded_not_sent). Every step and decision is audited, and the run restores a clean clock at the end.
+- Not yet: figures are stored as specs in `artifact.meta.spec` but are not drawn as charts in this page yet.
 
 ## Run
 

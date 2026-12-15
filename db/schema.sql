@@ -130,6 +130,15 @@ CREATE TABLE IF NOT EXISTS cohort (
   id bigserial PRIMARY KEY, person_id text UNIQUE, arm text, treatment text,
   assigned_at timestamptz DEFAULT now(), outcome text, created_by_role text DEFAULT current_user);
 
+-- ---------- inter-agent messages (role -> role; the ops lead's words are recorded by chief_of_staff) ----------
+-- Nothing here is ever delivered outside the DB: a message is a row the other role reads.
+CREATE TABLE IF NOT EXISTS agent_message (
+  id bigserial PRIMARY KEY, ts timestamptz DEFAULT now(), thread_id text NOT NULL,
+  from_role text NOT NULL CHECK (from_role IN ('ops_lead','chief_of_staff','finance','operations','redteam')),
+  to_role   text NOT NULL CHECK (to_role   IN ('ops_lead','chief_of_staff','finance','operations','redteam')),
+  body text NOT NULL, meta jsonb DEFAULT '{}'::jsonb, created_by_role text DEFAULT current_user);
+CREATE INDEX IF NOT EXISTS agent_message_thread ON agent_message(thread_id, id);
+
 -- widen the kind check on an existing DB (the VM table was created with dup|insight|ab only)
 ALTER TABLE curation_finding DROP CONSTRAINT IF EXISTS curation_finding_kind_check;
 ALTER TABLE curation_finding ADD CONSTRAINT curation_finding_kind_check
@@ -166,7 +175,7 @@ DO $$
 DECLARE t text;
 BEGIN
   FOREACH t IN ARRAY ARRAY['campaign','want','requirement','component','spec','trace_link',
-                           'node','edge','assignment','finding','artifact'] LOOP
+                           'node','edge','assignment','finding','artifact','agent_message'] LOOP
     EXECUTE format('DROP TRIGGER IF EXISTS audit_%1$s ON %1$s', t);
     EXECUTE format('CREATE TRIGGER audit_%1$s AFTER INSERT OR UPDATE ON %1$s
                     FOR EACH ROW EXECUTE FUNCTION audit_write()', t);
@@ -199,6 +208,7 @@ GRANT INSERT, UPDATE ON artifact, finding TO finance, operations;
 GRANT UPDATE (status, meta) ON assignment TO finance, operations;   -- mark own work done, nothing else
 GRANT INSERT ON curation_run, curation_finding, cohort TO operations;  -- the hourly ops curation
 GRANT INSERT ON finding, curation_finding TO redteam;                 -- redteam writes findings only
+GRANT INSERT ON agent_message TO chief_of_staff, finance, operations, redteam;  -- inter-agent messages
 -- audit_log: read only for every role (rows arrive only via the SECURITY DEFINER trigger).
 -- MUST come after the broad GRANT above, or a re-run would hand INSERT/UPDATE on audit_log back
 -- and any role could forge or rewrite audit rows.
@@ -212,7 +222,7 @@ DECLARE t text;
 BEGIN
   FOREACH t IN ARRAY ARRAY['campaign','want','requirement','component','spec','trace_link',
                            'node','edge','assignment','finding','artifact','metadata_registry',
-                           'curation_run','curation_finding','cohort'] LOOP
+                           'curation_run','curation_finding','cohort','agent_message'] LOOP
     EXECUTE format('ALTER TABLE %I ENABLE ROW LEVEL SECURITY', t);
     EXECUTE format('DROP POLICY IF EXISTS p_director ON %I', t);
     EXECUTE format('CREATE POLICY p_director ON %I FOR ALL TO director USING (true) WITH CHECK (true)', t);
@@ -289,6 +299,14 @@ DROP POLICY IF EXISTS p_redteam_review ON curation_finding;
 CREATE POLICY p_redteam_review ON curation_finding FOR INSERT TO redteam
   WITH CHECK (kind = 'review' AND created_by_role = current_user);
 
+-- agent_message: every QWELL role may post, but only AS ITSELF (from_role = login role).
+-- chief_of_staff alone may also record the ops lead's words (from_role = 'ops_lead').
+-- No UPDATE policy: messages are never edited (the audit trigger also keeps a copy).
+DROP POLICY IF EXISTS p_msg_insert ON agent_message;
+CREATE POLICY p_msg_insert ON agent_message FOR INSERT TO chief_of_staff, finance, operations, redteam
+  WITH CHECK (created_by_role = current_user
+              AND (from_role = current_user OR (current_user = 'chief_of_staff' AND from_role = 'ops_lead')));
+
 -- ---------- metadata registry entries for what the ops cockpit stores ----------
 INSERT INTO metadata_registry (table_name, field, semantics, example) VALUES
   ('artifact', 'kind=figure', 'a workspace figure: meta.spec is the chart (data, source, as_of, definition, denominator)', '{"spec":{"kind":"hbar"}}'),
@@ -298,6 +316,7 @@ INSERT INTO metadata_registry (table_name, field, semantics, example) VALUES
   ('artifact', 'kind=digest', 'chief_of_staff: the one short digest for Clayton', '{"as_of":"2026-12-13"}'),
   ('artifact', 'kind=escalation', 'chief_of_staff: a decision that needs a person, with owner', '{"owner":"Clayton Gibson"}'),
   ('assignment', 'meta.request', 'the ops lead''s words that made the chief_of_staff delegate this task', '{"request":"..."}'),
+  ('agent_message', 'row', 'a message between roles (or the ops lead via chief_of_staff); never leaves the DB', '{"thread_id":"T-..."}'),
   ('curation_finding', 'kind=review', 'redteam: an adversarial check of another role''s output; detail.verdict pass|fail, detail.checked_role', '{"verdict":"fail"}'),
   ('_model', 'qwell_roles', 'chief_of_staff plans + delegates; finance owns gift rows; operations owns volunteer rows + runs curation; redteam reads all, writes findings only', 'chief_of_staff|finance|operations|redteam')
 ON CONFLICT (table_name, field) DO UPDATE SET semantics = EXCLUDED.semantics, example = EXCLUDED.example;
