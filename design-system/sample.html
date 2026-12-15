@@ -1,0 +1,157 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>QWELL Impact Lab design system</title>
+<link rel="stylesheet" href="tokens.css">
+</head>
+<body class="q-app q-site">
+<header class="q-header">
+  <div class="q-header__inner">
+    <span class="q-wordmark"><span class="q-wordmark__dot" aria-hidden="true"></span>QWELL</span>
+    <span class="q-header__role">Gift records · Volunteer desk</span>
+    <span class="q-fictional">Fictional data</span>
+  </div>
+</header>
+
+<main class="q-main">
+  <section class="q-hero q-hero--ink">
+    <p class="q-eyebrow" style="color:var(--q-sun)">Volunteer desk · Monday</p>
+    <h1 class="q-display">Check it, approve it, <span class="q-hl">then it counts.</span></h1>
+    <p>Every record sits beside its source. A person approves every draft. Hidden numbers say they're hidden, so nobody reads them as zero.</p>
+    <div class="q-row" style="margin-top:var(--q-s5)"><a class="q-btn q-btn--primary" href="#verify">Review 1 new gift &rarr;</a></div>
+  </section>
+
+  <div class="q-section-head"><span class="q-eyebrow">01</span><h2 class="q-title">Record beside its source</h2></div>
+  <section id="verify" class="q-verify" aria-label="Gift record and its source">
+    <div>
+      <div class="q-card__head"><h3 class="q-title" style="font-size:1.125rem">Gift DEMO-017</h3><span class="q-flag q-flag--claude">Pulled by Claude</span></div>
+      <dl class="q-fields">
+        <label for="f-date">Date</label><dd><input id="f-date" class="q-input" value="2026-12-10"></dd>
+        <label for="f-donor">Donor label</label><dd><input id="f-donor" class="q-input" value="Juniper Circle"></dd>
+        <label for="f-amt">Amount</label><dd><input id="f-amt" class="q-input q-input--num" value="$250.00"></dd>
+        <label for="f-purpose">Stated purpose</label><dd><input id="f-purpose" class="q-input" value="volunteer training"></dd>
+        <label for="f-ref">Source ref</label><dd><input id="f-ref" class="q-input" value="DEMO-017"></dd>
+      </dl>
+      <div class="q-row" style="margin-top:var(--q-s5)">
+        <button class="q-btn q-btn--primary" id="approve">Approve record</button>
+        <button class="q-btn q-btn--quiet">Flag for review</button>
+      </div>
+    </div>
+    <aside class="q-source" aria-label="Source notice">
+      <span class="q-eyebrow">Source, as pasted</span>
+<p class="q-source__text"><mark data-for="date">Dec 10, 2026</mark>. <mark data-for="donor">Juniper Circle</mark> gave <mark data-for="amount">$250</mark> for <mark data-for="purpose">volunteer training</mark>. Gift reference <mark data-for="ref">DEMO-017</mark>.</p>
+    </aside>
+  </section>
+
+  <div class="q-section-head"><span class="q-eyebrow">02</span><h2 class="q-title">Records table with a duplicate flag</h2></div>
+  <div class="q-table-wrap">
+    <table class="q-table">
+      <thead><tr><th>Date</th><th>Donor</th><th>Purpose</th><th>Ref</th><th class="q-num">Amount</th><th>Status</th></tr></thead>
+      <tbody>
+        <tr><td style="font-variant-numeric:tabular-nums">2026-12-10</td><td>Juniper Circle</td><td>volunteer training</td><td>DEMO-017</td><td class="q-num">$250.00</td><td><span class="q-flag q-flag--ok">Approved</span></td></tr>
+        <tr class="is-duplicate"><td style="font-variant-numeric:tabular-nums">2026-12-10</td><td>Juniper Circle</td><td>volunteer training</td><td>DEMO-017</td><td class="q-num">—</td><td><span class="q-flag q-flag--warn">Duplicate of row 1</span></td></tr>
+      </tbody>
+      <tfoot><tr><td colspan="4">Export total, 1 gift</td><td class="q-num">$250.00</td><td></td></tr></tfoot>
+    </table>
+  </div>
+
+  <div class="q-section-head"><span class="q-eyebrow">03</span><h2 class="q-title">Draft waiting for a person</h2></div>
+  <div class="q-grid-2">
+    <article class="q-draft" id="draft" data-state="draft">
+      <dl class="q-draft__meta">
+        <dt>To</dt><dd>juniper.circle@example.org</dd>
+        <dt>Purpose</dt><dd>direct_reply · email</dd>
+        <dt>Status</dt><dd><span class="q-flag q-flag--draft" id="draft-flag">Draft, not sent</span></dd>
+      </dl>
+      <div class="q-draft__body">
+        <label for="msg" class="q-eyebrow">Thank-you, editable</label>
+        <textarea id="msg" class="q-input" style="margin-top:var(--q-s2)">Thank you, Juniper Circle. Your $250 gift will go to volunteer training, so new volunteers can start helping sooner. We'll tell you how it went.
+
+From the team at QWELL</textarea>
+        <p class="q-draft__optout">From QWELL Community Foundation. Reply "stop" and we won't email you about giving again.</p>
+      </div>
+      <div class="q-draft__foot">
+        <span class="q-muted">A person approves before it's recorded. Nothing is delivered.</span>
+        <button class="q-btn q-btn--quiet">Edit later</button>
+        <button class="q-btn q-btn--primary" id="approve-draft">Approve draft</button>
+      </div>
+    </article>
+    <article class="q-draft" data-state="blocked">
+      <dl class="q-draft__meta">
+        <dt>To</dt><dd>alex.reyes@example.org</dd>
+        <dt>Purpose</dt><dd>fundraising_appeals · email</dd>
+        <dt>Status</dt><dd><span class="q-flag q-flag--stop">Paused by Alex on Dec 8</span></dd>
+      </dl>
+      <div class="q-draft__body">
+        <p style="margin:0">Alex asked us to pause giving appeals and keep program updates. This draft won't go to the outbox.</p>
+      </div>
+      <div class="q-draft__foot">
+        <span class="q-muted">Program updates still allowed.</span>
+        <button class="q-btn q-btn--dark">Switch to program update</button>
+      </div>
+    </article>
+  </div>
+
+  <div class="q-section-head"><span class="q-eyebrow">04</span><h2 class="q-title">Stat tiles: number, denominator, definition, date</h2></div>
+  <div class="q-tiles">
+    <div class="q-tile">
+      <span class="q-eyebrow">Requests fulfilled</span>
+      <div><span class="q-tile__num" id="num">75%</span> <span class="q-tile__of q-num" id="of">15 of 20</span></div>
+      <div class="q-bar" aria-hidden="true"><span id="bar" style="width:75%"></span></div>
+      <p class="q-tile__def">Fulfilled ÷ received, resource referral program.</p>
+      <span class="q-tile__stamp q-num" id="stamp">Dec 7 to Dec 8, 2026 · as of this morning</span>
+    </div>
+    <div class="q-tile q-tile--exception">
+      <span class="q-eyebrow">Volunteers activated</span>
+      <div><span class="q-tile__num">41%</span> <span class="q-tile__of">goal 60%</span></div>
+      <div class="q-bar" aria-hidden="true"><span style="width:41%"></span></div>
+      <p class="q-tile__def"><span class="q-flag q-flag--warn">Below goal</span> First task done within 14 days of signup.</p>
+      <span class="q-tile__stamp">Week of Nov 30, 2026 · shift log ends Nov 30</span>
+    </div>
+    <div class="q-tile">
+      <span class="q-eyebrow">Southeast, housing</span>
+      <div><span class="q-hidden">Hidden to protect people</span></div>
+      <p class="q-tile__def">Fewer than 10 answers. Area totals are hidden too, so it can't be worked out.</p>
+      <span class="q-tile__stamp">FY2026 Q1 · survey</span>
+    </div>
+  </div>
+  <div class="q-row" style="margin-top:var(--q-s4)"><button class="q-btn q-btn--quiet" id="add-day">Add Dec 9 data</button></div>
+
+  <div class="q-section-head"><span class="q-eyebrow">05</span><h2 class="q-title">Monday digest</h2></div>
+  <article class="q-digest">
+    <p class="q-eyebrow">For Clayton · week of Dec 14</p>
+    <h2 class="q-title">Two decisions need you this week.</h2>
+    <h3><span class="q-flag q-flag--person">You decide</span></h3>
+    <ol>
+      <li class="q-decide">Juniper Co-op asked for a sponsorship overview by Friday, Dec 18. Draft is ready to review.</li>
+      <li>Alex Reyes offered more time. A second editing task is drafted for your OK.</li>
+    </ol>
+    <h3><span class="q-flag q-flag--claude">Handled, for your info</span></h3>
+    <ol><li>6 new signups got a first reply within 2 days.</li></ol>
+  </article>
+
+  <div class="q-section-head"><span class="q-eyebrow">06</span><h2 class="q-title">Hand-off to a person</h2></div>
+  <div class="q-handoff" role="alert">
+    <span class="q-flag q-flag--stop">Needs a person now</span>
+    <div><strong>This message may come from someone in crisis.</strong> The agent stopped. A team member should reply. Share: 988 (call or text), The Trevor Project 1-866-488-7386 or text START to 678-678, Trans Lifeline 877-565-8860, 911 in immediate danger.</div>
+  </div>
+</main>
+<div class="q-toast" id="toast" role="status" aria-live="polite"></div>
+<script>
+const toast = (t) => { const el = document.getElementById('toast'); el.textContent = t; el.classList.add('is-on'); setTimeout(() => el.classList.remove('is-on'), 1800); };
+document.getElementById('approve').onclick = () => toast('Record approved');
+document.getElementById('approve-draft').onclick = () => {
+  const d = document.getElementById('draft'); d.dataset.state = 'approved';
+  const f = document.getElementById('draft-flag'); f.className = 'q-flag q-flag--ok'; f.textContent = 'Approved, recorded not sent';
+  toast('Draft approved and recorded in the outbox');
+};
+document.getElementById('add-day').onclick = (e) => {
+  const n = document.getElementById('num'); n.textContent = '72%'; n.classList.remove('is-updated'); void n.offsetWidth; n.classList.add('is-updated');
+  document.getElementById('of').textContent = '18 of 25'; document.getElementById('bar').style.width = '72%';
+  document.getElementById('stamp').textContent = 'Dec 7 to Dec 9, 2026 · latest Dec 9'; e.target.disabled = true;
+};
+</script>
+</body>
+</html>
