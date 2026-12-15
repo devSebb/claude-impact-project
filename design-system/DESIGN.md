@@ -61,7 +61,7 @@ Numbers always use `font-variant-numeric: tabular-nums` (`.q-num`).
 
 | Component | Classes | When |
 |---|---|---|
-| Header with wordmark | `.q-header`, `.q-wordmark`, `.q-header__role` | Every screen. Sticky, with the glow band. Wordmark outweighs everything else in it |
+| Header with wordmark | `.q-header`, `.q-wordmark`, `.q-header__role`; logo mark via `.q-wordmark__logo` (`logo/qwell-mark.png`), full logo via `.q-logo` (`logo/qwell-logo-stacked.png`) | Every screen. Sticky, with the glow band. Wordmark outweighs everything else in it |
 | Fictional data label | `.q-fictional` | **Every screen that shows pack data**, in the header. Required by track 3; good practice everywhere |
 | Buttons | `.q-btn` + `--primary` (one per view: Approve, Export), `--dark`, `--quiet`, `--danger` | 44 px min height. Sentence case verbs: "Approve draft", not "Submit" |
 | Record beside source | `.q-verify` > fields + `.q-source` with `<mark data-for="amount">` | Track 1 gift notice, track 2 evidence quotes ("show the exact words"), track 4 case inputs. Stacks on mobile |
