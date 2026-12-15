@@ -1,0 +1,223 @@
+interaction_id,entity_type,entity_id,date,channel,direction,owner_role,summary,outcome
+I00213,donor,D0166,2026-01-18,email,out,CEO,Thank-you call after their gift,warm
+I00218,donor,D0317,2026-01-19,email,out,CEO,Thank-you call after their gift,warm
+I00217,donor,D0304,2026-02-01,in_person,out,CEO,Thank-you call after their gift,warm
+I00219,donor,D0335,2026-02-05,in_person,out,CEO,Thank-you call after their gift,warm
+I00214,donor,D0189,2026-02-27,call,out,CEO,Thank-you call after their gift,warm
+I00096,business,B0102,2026-03-02,email,out,CRO,Intro email,no reply
+I00075,business,B0070,2026-03-04,email,out,volunteer,Intro email from a member's suggestion,replied
+I00012,business,B0013,2026-03-09,email,out,CRO,Sent partner one-pager and reward examples,interested
+I00001,business,B0001,2026-03-10,email,out,volunteer,Intro email,no reply
+I00069,business,B0066,2026-03-14,email,out,CRO,Intro email,replied
+I00114,business,B0132,2026-03-14,email,out,CRO,Sent partner one-pager and reward examples,interested
+I00097,business,B0102,2026-03-16,email,out,CRO,Follow-up after two weeks,no reply
+I00080,business,B0080,2026-03-17,email,out,CRO,Intro email from a member's suggestion,replied
+I00210,donor,D0120,2026-03-17,in_person,out,CEO,Thank-you call after their gift,warm
+I00076,business,B0070,2026-03-20,call,out,volunteer,Walked through how rewards work,wants to ask their manager
+I00070,business,B0066,2026-03-23,call,out,CRO,Explained the reward program,declined: too busy this year
+I00002,business,B0001,2026-03-24,email,out,volunteer,Follow-up after two weeks,no reply
+I00016,business,B0014,2026-03-25,email,out,volunteer,Sent partner one-pager and reward examples,interested
+I00081,business,B0080,2026-03-31,call,out,CRO,Walked through how rewards work,wants to ask their manager
+I00208,donor,D0095,2026-03-31,call,out,CEO,Thank-you call after their gift,warm
+I00215,donor,D0245,2026-04-05,email,out,CEO,Thank-you call after their gift,warm
+I00115,business,B0132,2026-04-06,in_person,out,volunteer,Dropped by with a volunteer; met the owner,agreed to partner
+I00128,business,B0141,2026-04-06,email,out,volunteer,Sent partner one-pager and reward examples,interested
+I00013,business,B0013,2026-04-08,in_person,out,volunteer,Dropped by with a volunteer; met the owner,agreed to partner
+I00052,business,B0052,2026-04-09,email,out,volunteer,Intro email,no reply
+I00129,business,B0141,2026-04-12,in_person,out,CRO,Dropped by with a volunteer; met the owner,agreed to partner
+I00038,business,B0035,2026-04-15,email,out,CRO,Sent partner one-pager and reward examples,interested
+I00082,business,B0080,2026-04-18,instagram_dm,in,volunteer,Asked whether partners pay anything,answered: partnering is free
+I00111,business,B0125,2026-04-18,email,out,CRO,Sent partner one-pager and reward examples,interested
+I00164,business,B0160,2026-04-18,email,out,CRO,Sent partner one-pager and reward examples,interested
+I00025,business,B0023,2026-04-20,email,out,CRO,Sent partner one-pager and reward examples,interested
+I00100,business,B0111,2026-04-20,email,out,CRO,Sent partner one-pager and reward examples,interested
+I00104,business,B0114,2026-04-21,email,out,CRO,Intro email,replied
+I00014,business,B0013,2026-04-25,email,in,CRO,Owner sent their reward choice and logo,onboarded
+I00035,business,B0033,2026-04-25,email,out,volunteer,Intro email from a member's suggestion,replied
+I00116,business,B0132,2026-04-25,email,in,volunteer,Owner sent their reward choice and logo,onboarded
+I00165,business,B0160,2026-04-25,in_person,out,volunteer,Dropped by with a volunteer; met the owner,agreed to partner
+I00146,business,B0152,2026-04-26,email,out,CRO,Intro email,replied
+I00130,business,B0141,2026-04-28,email,in,CRO,Owner sent their reward choice and logo,onboarded
+I00019,business,B0016,2026-04-29,email,out,CRO,Intro email,no reply
+I00119,business,B0134,2026-04-30,email,out,CRO,Intro email,no reply
+I00015,business,B0013,2026-05-01,call,out,volunteer,Monthly check-in; asked how redemptions are going at the counter,"fine, wants signage"
+I00112,business,B0125,2026-05-01,in_person,out,CRO,Dropped by with a volunteer; met the owner,agreed to partner
+I00221,donor,D0411,2026-05-01,call,out,CEO,Thank-you call after their gift,warm
+I00026,business,B0023,2026-05-05,in_person,out,CRO,Dropped by with a volunteer; met the owner,agreed to partner
+I00078,business,B0077,2026-05-07,email,out,volunteer,Intro email,replied
+I00147,business,B0152,2026-05-07,call,out,CRO,Explained the reward program,declined: too busy this year
+I00194,sponsor,S016,2026-05-07,call,out,CRO,Renewal conversation,wants numbers on what members did
+I00166,business,B0160,2026-05-10,email,in,CRO,Owner sent their reward choice and logo,onboarded
+I00086,business,B0089,2026-05-11,email,out,volunteer,Intro email,no reply
+I00180,sponsor,S007,2026-05-13,in_person,out,CRO,Renewal conversation,wants numbers on what members did
+I00195,sponsor,S017,2026-05-13,call,out,CEO,Sent sponsor impact recap for the quarter,thanked us
+I00117,business,B0132,2026-05-14,call,out,CRO,Monthly check-in; asked how redemptions are going at the counter,"fine, wants signage"
+I00131,business,B0141,2026-05-15,call,out,CRO,Monthly check-in; asked how redemptions are going at the counter,"fine, wants signage"
+I00036,business,B0033,2026-05-17,call,out,CRO,Walked through how rewards work,wants to ask their manager
+I00101,business,B0111,2026-05-18,in_person,out,volunteer,Dropped by with a volunteer; met the owner,agreed to partner
+I00125,business,B0140,2026-05-18,email,out,CRO,Intro email from a member's suggestion,replied
+I00067,business,B0065,2026-05-19,email,out,CRO,Intro email,no reply
+I00192,sponsor,S015,2026-05-19,in_person,out,CRO,Sent sponsor impact recap for the quarter,thanked us
+I00020,business,B0016,2026-05-20,email,out,volunteer,Follow-up after two weeks,no reply
+I00024,business,B0022,2026-05-20,email,out,CRO,Intro email,no reply
+I00021,business,B0018,2026-05-21,email,out,volunteer,Intro email,no reply
+I00047,business,B0047,2026-05-21,email,out,CRO,Intro email,replied
+I00079,business,B0077,2026-05-21,call,out,CRO,Explained the reward program,declined: too busy this year
+I00105,business,B0119,2026-05-23,email,out,CRO,Sent partner one-pager and reward examples,interested
+I00068,business,B0065,2026-05-26,email,out,CRO,Follow-up after two weeks,no reply
+I00120,business,B0134,2026-05-26,email,out,CRO,Follow-up after two weeks,no reply
+I00126,business,B0140,2026-05-26,call,out,CRO,Walked through how rewards work,wants to ask their manager
+I00168,sponsor,S001,2026-05-27,call,out,CRO,Sent sponsor impact recap for the quarter,thanked us
+I00142,business,B0148,2026-05-28,email,out,volunteer,Sent partner one-pager and reward examples,interested
+I00072,business,B0068,2026-05-29,email,out,volunteer,Sent partner one-pager and reward examples,interested
+I00113,business,B0125,2026-05-30,email,in,volunteer,Owner sent their reward choice and logo,onboarded
+I00132,business,B0142,2026-05-30,email,out,CRO,Intro email from a member's suggestion,replied
+I00127,business,B0140,2026-06-01,instagram_dm,in,volunteer,Asked whether partners pay anything,answered: partnering is free
+I00167,business,B0160,2026-06-03,call,out,CRO,Monthly check-in; asked how redemptions are going at the counter,"fine, wants signage"
+I00121,business,B0137,2026-06-05,email,out,CRO,Sent partner one-pager and reward examples,interested
+I00042,business,B0043,2026-06-07,email,out,CRO,Sent partner one-pager and reward examples,interested
+I00087,business,B0089,2026-06-08,email,out,CRO,Follow-up after two weeks,no reply
+I00102,business,B0113,2026-06-08,email,out,volunteer,Sent partner one-pager and reward examples,interested
+I00133,business,B0142,2026-06-08,call,out,CRO,Walked through how rewards work,wants to ask their manager
+I00140,business,B0147,2026-06-11,email,out,CRO,Sent partner one-pager and reward examples,interested
+I00030,business,B0028,2026-06-12,email,out,volunteer,Sent partner one-pager and reward examples,interested
+I00063,business,B0061,2026-06-13,email,out,CRO,Intro email,replied
+I00085,business,B0084,2026-06-13,email,out,CRO,Sent partner one-pager and reward examples,interested
+I00091,business,B0098,2026-06-13,email,out,volunteer,Intro email from a member's suggestion,replied
+I00203,sponsor,S022,2026-06-13,in_person,out,CRO,Sent sponsor impact recap for the quarter,thanked us
+I00083,business,B0082,2026-06-14,email,out,CRO,Sent partner one-pager and reward examples,interested
+I00148,business,B0153,2026-06-16,email,out,CRO,Sent partner one-pager and reward examples,interested
+I00073,business,B0068,2026-06-18,in_person,out,CRO,Dropped by with a volunteer; met the owner,agreed to partner
+I00187,sponsor,S012,2026-06-19,call,out,CEO,Renewal conversation,wants numbers on what members did
+I00043,business,B0043,2026-06-20,in_person,out,CRO,Dropped by with a volunteer; met the owner,agreed to partner
+I00123,business,B0139,2026-06-22,email,out,CRO,Sent partner one-pager and reward examples,interested
+I00134,business,B0142,2026-06-22,instagram_dm,in,volunteer,Asked whether partners pay anything,answered: partnering is free
+I00060,business,B0058,2026-06-23,email,out,CRO,Sent partner one-pager and reward examples,interested
+I00149,business,B0153,2026-06-23,in_person,out,CRO,Dropped by with a volunteer; met the owner,agreed to partner
+I00122,business,B0137,2026-06-24,in_person,out,volunteer,Dropped by with a volunteer; met the owner,agreed to partner
+I00061,business,B0058,2026-07-02,in_person,out,volunteer,Dropped by with a volunteer; met the owner,agreed to partner
+I00106,business,B0120,2026-07-02,email,out,CRO,Intro email from a member's suggestion,replied
+I00212,donor,D0128,2026-07-02,in_person,out,CEO,Thank-you call after their gift,warm
+I00049,business,B0051,2026-07-04,email,out,volunteer,Sent partner one-pager and reward examples,interested
+I00103,business,B0113,2026-07-07,in_person,out,volunteer,Dropped by with a volunteer; met the owner,agreed to partner
+I00173,sponsor,S003,2026-07-08,in_person,out,CRO,Renewal conversation,wants numbers on what members did
+I00141,business,B0147,2026-07-09,in_person,out,CRO,Dropped by with a volunteer; met the owner,agreed to partner
+I00064,business,B0061,2026-07-10,call,out,volunteer,Explained the reward program,declined: too busy this year
+I00084,business,B0082,2026-07-13,in_person,out,CRO,Dropped by with a volunteer; met the owner,agreed to partner
+I00191,sponsor,S014,2026-07-14,in_person,out,CRO,Renewal conversation,wants numbers on what members did
+I00152,business,B0154,2026-07-15,email,out,volunteer,Intro email from a member's suggestion,replied
+I00062,business,B0058,2026-07-16,email,in,volunteer,Owner sent their reward choice and logo,onboarded
+I00074,business,B0068,2026-07-17,email,in,CRO,Owner sent their reward choice and logo,onboarded
+I00169,sponsor,S001,2026-07-19,in_person,out,CRO,Renewal conversation,wants numbers on what members did
+I00202,sponsor,S021,2026-07-19,call,out,CRO,Renewal conversation,wants numbers on what members did
+I00039,business,B0037,2026-07-20,email,out,volunteer,Intro email,no reply
+I00124,business,B0139,2026-07-20,in_person,out,CRO,Dropped by with a volunteer; met the owner,agreed to partner
+I00040,business,B0038,2026-07-22,email,out,volunteer,Intro email,no reply
+I00150,business,B0153,2026-07-22,email,in,CRO,Owner sent their reward choice and logo,onboarded
+I00197,sponsor,S018,2026-07-22,email,out,CEO,Sent sponsor impact recap for the quarter,thanked us
+I00196,sponsor,S017,2026-07-24,in_person,out,CEO,Renewal conversation,wants numbers on what members did
+I00153,business,B0154,2026-07-26,call,out,volunteer,Walked through how rewards work,wants to ask their manager
+I00107,business,B0120,2026-07-28,call,out,CRO,Walked through how rewards work,wants to ask their manager
+I00118,business,B0133,2026-07-29,email,out,CRO,Intro email from a member's suggestion,replied
+I00201,sponsor,S021,2026-08-01,in_person,out,CRO,Sent sponsor impact recap for the quarter,thanked us
+I00032,business,B0031,2026-08-02,email,out,CRO,Sent partner one-pager and reward examples,interested
+I00050,business,B0051,2026-08-02,in_person,out,CRO,Dropped by with a volunteer; met the owner,agreed to partner
+I00175,sponsor,S004,2026-08-02,in_person,out,CEO,Renewal conversation,wants numbers on what members did
+I00157,business,B0156,2026-08-04,email,out,CRO,Sent partner one-pager and reward examples,interested
+I00170,sponsor,S002,2026-08-05,call,out,CRO,Sent sponsor impact recap for the quarter,thanked us
+I00007,business,B0006,2026-08-09,email,out,CRO,Sent partner one-pager and reward examples,interested
+I00017,business,B0015,2026-08-10,email,out,CRO,Sent partner one-pager and reward examples,interested
+I00154,business,B0154,2026-08-11,instagram_dm,in,CRO,Asked whether partners pay anything,answered: partnering is free
+I00031,business,B0029,2026-08-13,email,out,CRO,Intro email,no reply
+I00037,business,B0034,2026-08-13,email,out,CRO,Intro email,no reply
+I00151,business,B0153,2026-08-13,call,out,volunteer,Monthly check-in; asked how redemptions are going at the counter,"fine, wants signage"
+I00065,business,B0063,2026-08-14,email,out,CRO,Intro email,no reply
+I00158,business,B0156,2026-08-15,in_person,out,CRO,Dropped by with a volunteer; met the owner,agreed to partner
+I00160,business,B0157,2026-08-16,email,out,CRO,Sent partner one-pager and reward examples,interested
+I00046,business,B0046,2026-08-17,email,out,CRO,Sent partner one-pager and reward examples,interested
+I00108,business,B0120,2026-08-17,instagram_dm,in,CRO,Asked whether partners pay anything,answered: partnering is free
+I00041,business,B0038,2026-08-21,email,out,volunteer,Follow-up after two weeks,no reply
+I00159,business,B0156,2026-08-21,email,in,CRO,Owner sent their reward choice and logo,onboarded
+I00011,business,B0012,2026-08-22,email,out,CRO,Sent partner one-pager and reward examples,interested
+I00033,business,B0031,2026-08-23,in_person,out,CRO,Dropped by with a volunteer; met the owner,agreed to partner
+I00179,sponsor,S007,2026-08-25,email,out,CRO,Sent sponsor impact recap for the quarter,thanked us
+I00188,sponsor,S013,2026-08-25,in_person,out,CRO,Sent sponsor impact recap for the quarter,thanked us
+I00211,donor,D0126,2026-08-25,email,out,CEO,Thank-you call after their gift,warm
+I00077,business,B0076,2026-08-27,email,out,volunteer,Intro email,replied
+I00066,business,B0063,2026-08-28,email,out,volunteer,Follow-up after two weeks,no reply
+I00098,business,B0108,2026-08-28,email,out,volunteer,Intro email,no reply
+I00143,business,B0150,2026-08-28,email,out,CRO,Sent partner one-pager and reward examples,interested
+I00209,donor,D0114,2026-08-28,in_person,out,CEO,Thank-you call after their gift,warm
+I00051,business,B0051,2026-08-29,email,in,volunteer,Owner sent their reward choice and logo,onboarded
+I00092,business,B0101,2026-08-30,email,out,CRO,Sent partner one-pager and reward examples,interested
+I00162,business,B0159,2026-08-31,email,out,CRO,Intro email,replied
+I00185,sponsor,S011,2026-08-31,email,out,CEO,Sent sponsor impact recap for the quarter,thanked us
+I00186,sponsor,S012,2026-09-01,in_person,out,CEO,Sent sponsor impact recap for the quarter,thanked us
+I00199,sponsor,S019,2026-09-01,call,out,CRO,Renewal conversation,wants numbers on what members did
+I00034,business,B0031,2026-09-03,email,in,CRO,Owner sent their reward choice and logo,onboarded
+I00181,sponsor,S008,2026-09-03,email,out,CRO,Sent sponsor impact recap for the quarter,thanked us
+I00027,business,B0025,2026-09-04,email,out,CRO,Intro email from a member's suggestion,replied
+I00088,business,B0097,2026-09-04,email,out,CRO,Intro email from a member's suggestion,replied
+I00003,business,B0002,2026-09-06,email,out,volunteer,Sent partner one-pager and reward examples,interested
+I00056,business,B0054,2026-09-06,email,out,CRO,Sent partner one-pager and reward examples,interested
+I00009,business,B0011,2026-09-07,email,out,volunteer,Intro email,no reply
+I00161,business,B0157,2026-09-07,in_person,out,CRO,Dropped by with a volunteer; met the owner,agreed to partner
+I00182,sponsor,S008,2026-09-07,call,out,CRO,Renewal conversation,wants numbers on what members did
+I00018,business,B0015,2026-09-08,in_person,out,volunteer,Dropped by with a volunteer; met the owner,agreed to partner
+I00099,business,B0108,2026-09-08,email,out,CRO,Follow-up after two weeks,no reply
+I00163,business,B0159,2026-09-08,call,out,CRO,Explained the reward program,declined: too busy this year
+I00022,business,B0021,2026-09-09,email,out,CRO,Sent partner one-pager and reward examples,interested
+I00135,business,B0145,2026-09-12,email,out,CRO,Sent partner one-pager and reward examples,interested
+I00008,business,B0010,2026-09-13,email,out,CRO,Intro email,no reply
+I00093,business,B0101,2026-09-13,in_person,out,volunteer,Dropped by with a volunteer; met the owner,agreed to partner
+I00057,business,B0054,2026-09-15,in_person,out,volunteer,Dropped by with a volunteer; met the owner,agreed to partner
+I00144,business,B0150,2026-09-16,in_person,out,CRO,Dropped by with a volunteer; met the owner,agreed to partner
+I00044,business,B0044,2026-09-17,email,out,volunteer,Intro email from a member's suggestion,replied
+I00089,business,B0097,2026-09-18,call,out,volunteer,Walked through how rewards work,wants to ask their manager
+I00183,sponsor,S009,2026-09-18,in_person,out,CRO,Sent sponsor impact recap for the quarter,thanked us
+I00023,business,B0021,2026-09-19,in_person,out,volunteer,Dropped by with a volunteer; met the owner,agreed to partner
+I00059,business,B0056,2026-09-19,email,out,CRO,Sent partner one-pager and reward examples,interested
+I00004,business,B0002,2026-09-21,in_person,out,CRO,Dropped by with a volunteer; met the owner,agreed to partner
+I00138,business,B0146,2026-09-21,email,out,CRO,Sent partner one-pager and reward examples,interested
+I00045,business,B0044,2026-09-22,call,out,CRO,Walked through how rewards work,wants to ask their manager
+I00204,sponsor,S023,2026-09-22,call,out,CRO,Sent sponsor impact recap for the quarter,thanked us
+I00145,business,B0150,2026-09-24,email,in,CRO,Owner sent their reward choice and logo,onboarded
+I00028,business,B0025,2026-09-26,call,out,volunteer,Walked through how rewards work,wants to ask their manager
+I00178,sponsor,S006,2026-09-26,call,out,CRO,Renewal conversation,wants numbers on what members did
+I00071,business,B0067,2026-09-27,email,out,CRO,Intro email,no reply
+I00155,business,B0155,2026-09-27,email,out,CRO,Intro email,no reply
+I00058,business,B0054,2026-09-28,email,in,CRO,Owner sent their reward choice and logo,onboarded
+I00048,business,B0050,2026-10-01,email,out,CRO,Intro email,no reply
+I00053,business,B0053,2026-10-01,email,out,CRO,Sent partner one-pager and reward examples,interested
+I00109,business,B0122,2026-10-01,email,out,volunteer,Sent partner one-pager and reward examples,interested
+I00156,business,B0155,2026-10-02,email,out,CRO,Follow-up after two weeks,no reply
+I00010,business,B0011,2026-10-05,email,out,volunteer,Follow-up after two weeks,no reply
+I00207,donor,D0077,2026-10-05,in_person,out,CEO,Thank-you call after their gift,warm
+I00005,business,B0002,2026-10-07,email,in,CRO,Owner sent their reward choice and logo,onboarded
+I00029,business,B0025,2026-10-07,instagram_dm,in,CRO,Asked whether partners pay anything,answered: partnering is free
+I00094,business,B0101,2026-10-08,email,in,volunteer,Owner sent their reward choice and logo,onboarded
+I00200,sponsor,S020,2026-10-08,email,out,CRO,Sent sponsor impact recap for the quarter,thanked us
+I00136,business,B0145,2026-10-09,in_person,out,volunteer,Dropped by with a volunteer; met the owner,agreed to partner
+I00222,donor,D0417,2026-10-09,call,out,CEO,Thank-you call after their gift,warm
+I00139,business,B0146,2026-10-12,in_person,out,volunteer,Dropped by with a volunteer; met the owner,agreed to partner
+I00220,donor,D0370,2026-10-12,email,out,CEO,Thank-you call after their gift,warm
+I00095,business,B0101,2026-10-13,call,out,CRO,Monthly check-in; asked how redemptions are going at the counter,"fine, wants signage"
+I00090,business,B0097,2026-10-14,instagram_dm,in,volunteer,Asked whether partners pay anything,answered: partnering is free
+I00205,sponsor,S024,2026-10-16,in_person,out,CRO,Sent sponsor impact recap for the quarter,thanked us
+I00137,business,B0145,2026-10-19,email,in,CRO,Owner sent their reward choice and logo,onboarded
+I00054,business,B0053,2026-10-22,in_person,out,CRO,Dropped by with a volunteer; met the owner,agreed to partner
+I00110,business,B0122,2026-10-27,in_person,out,CRO,Dropped by with a volunteer; met the owner,agreed to partner
+I00055,business,B0053,2026-10-29,email,in,CRO,Owner sent their reward choice and logo,onboarded
+I00184,sponsor,S010,2026-10-29,email,out,CEO,Sent sponsor impact recap for the quarter,thanked us
+I00193,sponsor,S016,2026-11-02,in_person,out,CRO,Sent sponsor impact recap for the quarter,thanked us
+I00216,donor,D0278,2026-11-05,email,out,CEO,Thank-you call after their gift,warm
+I00006,business,B0002,2026-11-06,call,out,volunteer,Monthly check-in; asked how redemptions are going at the counter,"fine, wants signage"
+I00172,sponsor,S003,2026-11-16,call,out,CRO,Sent sponsor impact recap for the quarter,thanked us
+I00198,sponsor,S019,2026-11-16,in_person,out,CRO,Sent sponsor impact recap for the quarter,thanked us
+I00177,sponsor,S006,2026-11-23,in_person,out,CRO,Sent sponsor impact recap for the quarter,thanked us
+I00189,sponsor,S013,2026-11-24,call,out,CRO,Renewal conversation,wants numbers on what members did
+I00190,sponsor,S014,2026-11-28,email,out,CRO,Sent sponsor impact recap for the quarter,thanked us
+I00206,donor,D0062,2026-11-28,call,out,CEO,Thank-you call after their gift,warm
+I00174,sponsor,S004,2026-11-30,call,out,CEO,Sent sponsor impact recap for the quarter,thanked us
+I00171,sponsor,S002,2026-12-01,call,out,CRO,Renewal conversation,wants numbers on what members did
+I00176,sponsor,S005,2026-12-03,in_person,out,CRO,Sent sponsor impact recap for the quarter,thanked us

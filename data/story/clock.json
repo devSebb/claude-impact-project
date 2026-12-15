@@ -1,0 +1,49 @@
+{
+  "timezone": "America/Chicago (all scenario times are -06:00, standard time)",
+  "start": "2026-11-02T09:00:00-06:00",
+  "event_day": "2026-12-14T09:00:00-06:00",
+  "end": "2027-01-15T23:59:00-06:00",
+  "notes": "The mock API starts at `start`. POST /clock/advance moves it forward and never past `end`. POST /clock/reset goes back to `start`.",
+  "suggested_jumps": [
+    {
+      "name": "start",
+      "to": "2026-11-02T09:00:00-06:00",
+      "what_you_see": "Alex's web signup arrived at 8:40 and nobody has replied yet."
+    },
+    {
+      "name": "first_task_done",
+      "to": "2026-11-18T10:00:00-06:00",
+      "what_you_see": "Alex has finished the newsletter proofread and been thanked."
+    },
+    {
+      "name": "availability_drop",
+      "to": "2026-11-25T09:00:00-06:00",
+      "what_you_see": "Alex's time has dropped to about 15 minutes a week. No one has answered."
+    },
+    {
+      "name": "appeals_paused",
+      "to": "2026-12-08T09:00:00-06:00",
+      "what_you_see": "Alex has asked to pause fundraising appeals and keep program updates."
+    },
+    {
+      "name": "event_day",
+      "to": "2026-12-14T09:00:00-06:00",
+      "what_you_see": "Monday of the Impact Lab. Alex also mentioned the survey on Dec 10."
+    },
+    {
+      "name": "third_gift",
+      "to": "2027-01-03T09:00:00-06:00",
+      "what_you_see": "The third $25 monthly gift has come in."
+    },
+    {
+      "name": "tax_summary_request",
+      "to": "2027-01-13T09:00:00-06:00",
+      "what_you_see": "Alex replied to the January update and asked for a 2026 gift summary."
+    },
+    {
+      "name": "end",
+      "to": "2027-01-15T23:59:00-06:00",
+      "what_you_see": "The last moment of the scenario."
+    }
+  ]
+}

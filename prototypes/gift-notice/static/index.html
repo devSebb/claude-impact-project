@@ -1,0 +1,107 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>QWELL gift notice to record</title>
+<style>
+  :root { --ink:#24212B; --muted:rgba(36,33,43,.72); --pink:#E44B7E; --surface:#F5F1EC; --track:#E6E0D9; }
+  * { box-sizing: border-box; }
+  body { margin:0; font:500 16px/24px "Plus Jakarta Sans", system-ui, sans-serif; color:var(--ink);
+         background:linear-gradient(#FAC1AC, #FFDC94 30%, #FAC1AC 60%, #D5AFE2) fixed; }
+  main { max-width:1100px; margin:0 auto; padding:24px 16px 48px; }
+  h1 { font-size:32px; line-height:40px; font-weight:800; margin:0 0 4px; }
+  h2 { font-size:20px; line-height:28px; font-weight:800; margin:0 0 12px; }
+  .sub { color:var(--muted); margin:0 0 24px; }
+  .card { background:#fff; border-radius:16px; padding:20px; margin-bottom:16px; }
+  .grid { display:grid; grid-template-columns:1fr 1fr; gap:16px; }
+  @media (max-width:800px) { .grid { grid-template-columns:1fr; } }
+  textarea, input { width:100%; font:inherit; color:var(--ink); background:var(--surface); border:1px solid var(--track);
+                    border-radius:8px; padding:8px 12px; }
+  textarea { min-height:96px; resize:vertical; }
+  label { display:block; font:600 14px/20px inherit; margin:8px 0 4px; }
+  button { font:700 16px/20px inherit; border:0; border-radius:999px; padding:10px 20px; cursor:pointer;
+           background:var(--ink); color:#fff; margin:8px 8px 0 0; }
+  button.primary { background:var(--pink); color:var(--ink); }
+  button.quiet { background:var(--surface); color:var(--ink); border:1px solid var(--track); }
+  pre.source { white-space:pre-wrap; background:var(--surface); border-radius:8px; padding:12px; margin:0; font:inherit; }
+  .note { border-radius:8px; padding:8px 12px; margin:8px 0; font-weight:600; }
+  .warn { background:#FABFC5; } .ok { background:#D1C4EB; }
+  table { width:100%; border-collapse:collapse; font-size:14px; line-height:20px; }
+  th, td { text-align:left; border-bottom:1px solid var(--track); padding:6px 8px; vertical-align:top; }
+  .total { font-size:20px; font-weight:800; }
+  .hidden { display:none; }
+  .muted { color:var(--muted); font-size:14px; }
+</style>
+</head>
+<body>
+<main>
+  <h1>Gift notice to record</h1>
+  <p class="sub">Paste a gift notice. Check the row against the notice, approve it, then edit the thank-you.
+    Nothing is sent from this page: a person reviews every draft.</p>
+
+  <section class="card">
+    <h2>1. Paste a notice</h2>
+    <textarea id="notice" placeholder="Dec 10, 2026. Juniper Circle gave $250 for volunteer training. Gift reference DEMO-017."></textarea>
+    <button class="primary" id="parse">Read the notice</button>
+    <button class="quiet" id="sample">Use the test notice</button>
+    <details style="margin-top:12px"><summary class="muted">Or load platform notices from the mock API's test inbox</summary>
+      <label for="mock">Mock API address (local only)</label>
+      <input id="mock" value="http://127.0.0.1:8787">
+      <button class="quiet" id="inbox">Load gift notices</button>
+      <div id="inboxList"></div>
+    </details>
+  </section>
+
+  <section class="card hidden" id="review">
+    <h2>2. Check and approve</h2>
+    <div id="dupNote"></div>
+    <div class="grid">
+      <div>
+        <label>Original notice</label>
+        <pre class="source" id="source"></pre>
+      </div>
+      <div>
+        <label for="f-date">Date (YYYY-MM-DD)</label><input id="f-date">
+        <label for="f-donor">Donor</label><input id="f-donor">
+        <label for="f-amount">Amount (USD)</label><input id="f-amount">
+        <label for="f-purpose">Stated purpose</label><input id="f-purpose">
+        <label for="f-reference">Reference</label><input id="f-reference">
+        <div id="missing"></div>
+      </div>
+    </div>
+    <label for="f-thanks">Thank-you draft (edit freely; it is saved with the record)</label>
+    <textarea id="f-thanks" style="min-height:180px"></textarea>
+    <button class="quiet hidden" id="polish">Polish with Claude</button>
+    <span class="muted" id="polishInfo"></span><br>
+    <button class="primary" id="approve">Approve and save</button>
+    <div id="approveNote"></div>
+  </section>
+
+  <section class="card">
+    <h2>3. Approved gifts</h2>
+    <p>Total approved: <span class="total" id="total">$0.00</span></p>
+    <table><thead><tr><th>ID</th><th>Date</th><th>Donor</th><th>Amount</th><th>Purpose</th><th>Reference</th></tr></thead>
+      <tbody id="gifts"></tbody></table>
+    <a href="/api/export.csv"><button>Export CSV</button></a>
+    <button class="quiet" id="reset">Reset all</button>
+    <h2 style="margin-top:20px">Thank-you drafts</h2>
+    <div id="drafts"><p class="muted">None yet.</p></div>
+  </section>
+
+  <section class="card">
+    <h2>Flagged for review</h2>
+    <p class="muted">Repeats are not added. A person decides whether a flagged notice is really a second gift.</p>
+    <div id="flags"><p class="muted">Nothing flagged.</p></div>
+  </section>
+
+  <section class="card">
+    <h2>Check a platform export (optional)</h2>
+    <p class="muted">Reads an ActBlue-style CSV and lists repeated gifts. It saves nothing.</p>
+    <button class="quiet" id="checkPack">Check the pack's ActBlue export</button>
+    <div id="csvResult"></div>
+  </section>
+</main>
+<script src="/app.js"></script>
+</body>
+</html>

@@ -1,0 +1,421 @@
+donor_id,first_name,last_name,email,zip,donor_type,first_gift_date,last_gift_date,gift_count,total_given_usd,largest_gift_usd,recurring_monthly_usd,preferred_channel,email_opt_in,do_not_contact,also_volunteers,source,notes
+D0001,Darnell,Watson,darnell.watson@example.org,78723,one_time,2025-07-22,2026-12-01,2,150,110,,email,True,False,False,event,
+D0002,Elena,Baker,elena.baker@example.net,78702,one_time,2025-12-12,2025-12-12,1,35,35,,email,False,False,False,peer fundraiser,Gave in memory of a friend.
+D0003,Jamie,Allen,jamie.allen@example.net,78704,one_time,2025-02-13,2025-02-13,1,70,70,,email,False,False,False,website,
+D0004,Elena,Williams,elena.williams@example.net,78613,occasional,2025-10-05,2025-11-08,2,170,160,,email,True,False,False,website,Asked for a year-end tax summary in 2025.
+D0005,Jae,Alvarado,jae.alvarado@example.net,78703,one_time,2026-01-13,2026-01-13,1,25,25,,email,True,False,False,website,Gave in memory of a friend.
+D0006,Wei,Begay,wei.begay@example.net,78748,occasional,2024-06-10,2025-10-17,6,255,75,,text,True,False,False,website,
+D0007,Joaquin,Clark,joaquin.clark@example.org,78757,one_time,2026-03-29,2026-03-29,1,60,60,,text,True,False,False,friend or family,
+D0008,Ola,Davis,ola.davis@example.net,78751,one_time,2023-06-12,2023-06-12,1,45,45,,text,True,False,True,friend or family,
+D0009,Emerson,Martinez,emerson.martinez@example.org,78702,one_time,2023-02-20,2026-12-01,2,90,85,,none,True,False,False,website,Prefers no phone calls.
+D0010,Avery,Scott,avery.scott@example.net,78702,occasional,2023-04-28,2026-05-23,4,225,90,,mail,True,False,True,friend or family,
+D0011,Carmen,Cooper,carmen.cooper@example.org,78702,occasional,2024-07-16,2026-07-14,3,325,215,,email,True,False,False,Pride booth,
+D0012,Kenji,Nelson,kenji.nelson@example.net,78704,occasional,2026-05-03,2026-09-06,4,205,100,,none,True,False,False,event,
+D0013,Wren,Cooper,wren.cooper@example.org,78722,one_time,2024-10-19,2024-10-19,1,45,45,,none,True,False,False,Pride booth,Asked for a year-end tax summary in 2025.
+D0014,Harper,Tanaka,harper.tanaka@example.org,78759,one_time,2026-06-18,2026-06-18,1,25,25,,email,True,False,False,friend or family,Prefers no phone calls.
+D0015,Marlowe,Turner,marlowe.turner@example.org,78748,occasional,2024-02-27,2026-01-10,3,185,75,,email,True,False,False,website,
+D0016,Ingrid,Cook,ingrid.cook@example.net,78660,one_time,2025-04-24,2026-12-01,2,75,55,,email,False,False,False,website,Prefers no phone calls.
+D0017,Leilani,Bennett,leilani.bennett@example.net,78751,monthly,2024-11-11,2026-11-11,25,250,10,10,email,True,False,False,website,
+D0018,Wren,Sanders,wren.sanders@example.org,78741,one_time,2024-09-29,2024-09-29,1,60,60,,email,True,False,False,event,
+D0019,Yael,Rogers,yael.rogers@example.org,78741,occasional,2025-06-22,2026-11-25,3,290,120,,email,True,False,False,website,Gave in memory of a friend.
+D0020,Yusuf,Lindqvist,yusuf.lindqvist@example.org,78703,occasional,2024-05-04,2026-12-01,4,130,65,,email,True,False,False,friend or family,Gave in memory of a friend.
+D0021,Sven,Collins,sven.collins@example.org,78757,one_time,2023-08-10,2023-08-10,1,50,50,,text,True,False,False,Pride booth,
+D0022,Logan,Okafor,logan.okafor@example.net,78751,one_time,2023-03-26,2023-03-26,1,95,95,,email,True,False,False,peer fundraiser,Met at the 2025 Pride booth.
+D0023,Riley,Gray,riley.gray@example.org,78702,occasional,2024-01-24,2026-03-03,5,365,125,,email,False,False,False,event,Asked for a year-end tax summary in 2025.
+D0024,Quinn,Scott,quinn.scott@example.org,78745,occasional,2025-11-22,2026-02-28,3,115,40,,email,False,False,False,website,Gave in memory of a friend.
+D0025,Taylor,Patil,taylor.patil@example.net,78702,one_time,2023-01-15,2023-01-15,1,35,35,,none,False,False,False,Pride booth,
+D0026,Mei,Brooks,mei.brooks@example.org,78756,one_time,2023-04-19,2023-04-19,1,60,60,,none,True,False,False,friend or family,Gave in memory of a friend.
+D0027,Tariq,Moore,tariq.moore@example.net,78745,one_time,2026-09-21,2026-09-21,1,50,50,,none,True,False,False,Pride booth,Met at the 2025 Pride booth.
+D0028,Kwame,Chen,kwame.chen@example.org,78745,one_time,2025-10-05,2025-10-05,1,145,145,,email,True,False,False,peer fundraiser,
+D0029,Priya,Bennett,priya.bennett@example.net,78757,one_time,2024-03-06,2024-03-06,1,15,15,,none,True,False,False,Pride booth,Employer matches gifts (sample company).
+D0030,Ayasha,Reyes,ayasha.reyes@example.org,78741,occasional,2026-09-28,2026-11-20,4,180,80,,none,False,False,False,friend or family,Gave in memory of a friend.
+D0031,Marlowe,Morales,marlowe.morales@example.net,78745,one_time,2024-02-08,2024-02-08,1,80,80,,email,True,False,True,friend or family,Met at the 2025 Pride booth.
+D0032,Sage,Morgan,sage.morgan@example.org,78722,one_time,2023-08-28,2023-08-28,1,10,10,,email,True,False,False,website,Gave in memory of a friend.
+D0033,Robin,Begay,robin.begay@example.net,78757,occasional,2023-07-14,2024-10-20,2,190,165,,text,True,False,False,friend or family,
+D0034,Lucia,Gutierrez,lucia.gutierrez@example.net,78748,one_time,2026-02-26,2026-02-26,1,50,50,,email,True,False,False,peer fundraiser,
+D0035,Malik,Harris,malik.harris@example.org,78660,one_time,2026-07-17,2026-07-17,1,140,140,,email,True,False,False,Pride booth,Gave in memory of a friend.
+D0036,Jamie,Howard,jamie.howard@example.net,78723,one_time,2025-10-19,2025-10-19,1,120,120,,text,True,False,False,Pride booth,Employer matches gifts (sample company).
+D0037,Luis,Nguyen,luis.nguyen@example.org,78660,occasional,2023-12-27,2026-04-11,5,315,130,,email,True,False,True,website,Employer matches gifts (sample company).
+D0038,Jamie,Parker,jamie.parker@example.org,78748,one_time,2025-03-17,2025-03-17,1,120,120,,email,True,False,False,event,
+D0039,Yusuf,Martinez,yusuf.martinez@example.net,78751,occasional,2024-12-16,2025-05-18,3,490,375,,email,True,False,False,website,
+D0040,Reese,Hall,reese.hall@example.org,78741,one_time,2025-09-17,2025-09-17,1,40,40,,email,True,False,False,website,
+D0041,Marlowe,Morris,marlowe.morris@example.net,78704,occasional,2023-11-29,2023-12-24,2,325,255,,email,True,False,False,Pride booth,
+D0042,Drew,Lewis,drew.lewis@example.net,78741,one_time,2023-03-15,2023-03-15,1,25,25,,mail,True,False,False,Pride booth,Gave in memory of a friend.
+D0043,Diego,Nguyen,diego.nguyen@example.net,78741,one_time,2023-04-13,2026-12-01,2,90,50,,text,True,False,False,event,Asked for a year-end tax summary in 2025.
+D0044,Jamie,Wilson,jamie.wilson@example.org,78723,one_time,2023-02-09,2023-02-09,1,100,100,,text,False,False,False,website,Asked for a year-end tax summary in 2025.
+D0045,Omar,Castillo,omar.castillo@example.net,78702,one_time,2023-02-11,2023-02-11,1,115,115,,none,True,False,False,Pride booth,
+D0046,Priya,Rogers,priya.rogers@example.net,78704,one_time,2023-01-17,2023-01-17,1,40,40,,text,True,False,False,event,Met at the 2025 Pride booth.
+D0047,Drew,Wood,drew.wood@example.org,78703,occasional,2023-06-06,2026-01-11,5,185,45,,email,True,False,False,friend or family,Asked for a year-end tax summary in 2025.
+D0048,Luis,Chavez,luis.chavez@example.net,78751,one_time,2025-08-17,2026-12-01,2,155,135,,mail,True,False,False,friend or family,Asked for a year-end tax summary in 2025.
+D0049,Robin,Alvarado,robin.alvarado@example.net,78751,one_time,2025-09-12,2026-12-01,2,110,65,,email,True,False,False,event,
+D0050,Arjun,Wood,arjun.wood@example.net,78723,occasional,2025-09-14,2026-12-01,4,130,40,,email,False,False,False,website,
+D0051,Zion,Morris,zion.morris@example.org,78660,one_time,2026-03-05,2026-03-05,1,40,40,,none,True,False,False,friend or family,
+D0052,Avery,Young,avery.young@example.net,78613,occasional,2025-02-20,2026-02-10,3,135,60,,email,False,True,False,friend or family,Asked for a year-end tax summary in 2025.
+D0053,Taylor,Carter,taylor.carter@example.org,78752,occasional,2023-06-14,2026-10-01,5,230,120,,text,True,False,True,website,
+D0054,Wren,Lewis,wren.lewis@example.org,78660,occasional,2024-09-29,2026-10-13,4,115,35,,email,True,False,False,website,Met at the 2025 Pride booth.
+D0055,Hana,Cooper,hana.cooper@example.net,78701,one_time,2026-05-23,2026-05-23,1,100,100,,none,True,False,False,friend or family,Employer matches gifts (sample company).
+D0056,Marisol,Ward,marisol.ward@example.org,78702,one_time,2026-03-14,2026-12-01,2,295,170,,email,True,False,False,peer fundraiser,Asked for a year-end tax summary in 2025.
+D0057,Yusuf,Kowalski,yusuf.kowalski@example.net,78702,one_time,2026-01-30,2026-01-30,1,60,60,,email,True,False,True,event,Prefers no phone calls.
+D0058,Jae,Brown,jae.brown@example.net,78751,occasional,2024-09-18,2025-04-16,3,305,240,,email,True,False,False,website,Met at the 2025 Pride booth.
+D0059,Hayden,Phillips,hayden.phillips@example.org,78741,occasional,2023-11-03,2026-08-26,6,265,100,,text,True,False,False,peer fundraiser,
+D0060,Darnell,Collins,darnell.collins@example.net,78701,one_time,2026-10-09,2026-10-09,1,20,20,,email,True,False,False,Pride booth,Employer matches gifts (sample company).
+D0061,Andres,Reyes,andres.reyes@example.net,78741,monthly,2026-01-05,2026-11-05,11,165,15,15,email,True,False,False,event,Employer matches gifts (sample company).
+D0062,Yael,Parker,yael.parker@example.net,78704,major,2026-07-28,2026-07-28,1,1000,1000,,email,True,False,False,website,Gave in memory of a friend.
+D0063,Quinn,Tanaka,quinn.tanaka@example.org,78751,one_time,2025-09-12,2025-09-12,1,150,150,,text,True,False,False,website,
+D0064,Leilani,Cook,leilani.cook@example.net,78757,one_time,2026-10-11,2026-12-01,2,135,75,,email,False,True,False,website,Gave in memory of a friend.
+D0065,Mei,Young,mei.young@example.net,78722,occasional,2023-08-02,2025-09-09,4,200,110,,email,False,False,True,friend or family,Gave in memory of a friend.
+D0066,Nia,Tsosie,nia.tsosie@example.net,78704,occasional,2024-02-26,2026-11-12,6,410,190,,email,True,False,False,website,
+D0067,Aaliyah,Hill,aaliyah.hill@example.org,78752,one_time,2025-03-26,2025-03-26,1,90,90,,mail,True,False,False,Pride booth,Gave in memory of a friend.
+D0068,Viktor,Allen,viktor.allen@example.org,78759,one_time,2023-07-19,2023-07-19,1,145,145,,mail,True,False,False,Pride booth,Employer matches gifts (sample company).
+D0069,Omar,Peterson,omar.peterson@example.net,78704,one_time,2025-08-05,2025-08-05,1,20,20,,mail,True,False,False,website,
+D0070,Noa,White,noa.white@example.net,78757,monthly,2024-06-03,2026-11-03,30,1500,50,50,email,True,False,True,website,Asked for a year-end tax summary in 2025.
+D0071,Ravi,Alvarez,ravi.alvarez@example.net,78723,one_time,2026-08-17,2026-08-17,1,95,95,,email,True,False,False,event,
+D0072,Hayden,Torres,hayden.torres@example.org,78741,monthly,2024-12-12,2026-11-12,24,600,25,25,none,True,False,False,event,Gave in memory of a friend.
+D0073,Ayasha,Mendoza,ayasha.mendoza@example.net,78757,occasional,2025-06-02,2026-02-23,2,75,40,,email,True,False,False,website,Gave in memory of a friend.
+D0074,Robin,Jackson,robin.jackson@example.net,78745,monthly,2023-07-12,2026-12-01,25,1275,75,50,email,False,False,False,website,Employer matches gifts (sample company).
+D0075,Tomasz,Wright,tomasz.wright@example.net,78704,one_time,2023-04-24,2023-04-24,1,20,20,,email,True,False,False,friend or family,Met at the 2025 Pride booth.
+D0076,Ana,Adams,ana.adams@example.org,78701,monthly,2024-03-18,2026-11-18,33,660,20,20,email,True,False,False,event,Prefers no phone calls.
+D0077,Jordan,Sato,jordan.sato@example.org,78723,major,2024-11-03,2026-12-01,5,16000,10000,,text,True,False,False,peer fundraiser,
+D0078,Luis,Kowalski,luis.kowalski@example.net,78722,one_time,2023-09-24,2026-12-01,2,120,65,,email,True,False,False,event,
+D0079,Aaliyah,Davis,aaliyah.davis@example.org,78752,occasional,2026-03-22,2026-12-01,5,470,180,,email,True,False,False,event,
+D0080,Kai,Wood,kai.wood@example.net,78741,one_time,2024-12-01,2026-12-01,2,180,115,,email,False,False,True,friend or family,
+D0081,Luis,Scott,luis.scott@example.org,78702,monthly,2025-01-27,2025-11-27,11,550,50,,email,True,False,False,event,
+D0082,Emerson,Wright,emerson.wright@example.org,78751,occasional,2025-10-13,2026-03-01,2,115,95,,email,True,False,False,friend or family,
+D0083,Desmond,Mensah,desmond.mensah@example.net,78757,one_time,2024-02-03,2024-02-03,1,30,30,,email,True,False,False,event,Gave in memory of a friend.
+D0084,Leilani,Alvarez,leilani.alvarez@example.org,78748,one_time,2024-08-04,2024-08-04,1,95,95,,email,False,False,False,friend or family,Asked for a year-end tax summary in 2025.
+D0085,Aaliyah,Cox,aaliyah.cox@example.net,78703,one_time,2026-01-02,2026-01-02,1,15,15,,none,True,False,False,website,
+D0086,Riley,Brown,riley.brown@example.net,78748,occasional,2023-06-02,2026-12-01,5,280,95,,email,True,False,False,friend or family,Asked for a year-end tax summary in 2025.
+D0087,Joaquin,Gray,joaquin.gray@example.org,78757,one_time,2023-05-17,2023-05-17,1,45,45,,email,False,False,False,website,
+D0088,Oakley,Hughes,oakley.hughes@example.net,78704,monthly,2024-01-07,2026-11-07,35,700,20,20,email,True,False,False,event,Prefers no phone calls.
+D0089,Avery,Ward,avery.ward@example.net,78613,occasional,2023-03-31,2025-03-07,3,140,60,,mail,True,False,True,website,
+D0090,Minh,Howard,minh.howard@example.net,78759,one_time,2026-06-29,2026-12-01,2,320,215,,email,True,False,True,website,Asked for a year-end tax summary in 2025.
+D0091,Declan,Cruz,declan.cruz@example.org,78751,occasional,2025-01-19,2025-04-27,2,120,70,,email,False,False,False,friend or family,
+D0092,Tariq,Ward,tariq.ward@example.org,78759,one_time,2023-03-14,2023-03-14,1,40,40,,text,True,False,True,event,Employer matches gifts (sample company).
+D0093,Keisha,Ruiz,keisha.ruiz@example.org,78759,one_time,2026-08-19,2026-08-19,1,30,30,,none,False,False,True,Pride booth,
+D0094,Robin,Sanders,robin.sanders@example.net,78723,one_time,2025-07-10,2025-07-10,1,130,130,,none,True,False,False,website,
+D0095,Yusuf,Bailey,yusuf.bailey@example.net,78748,major,2023-07-29,2026-12-01,4,15500,10000,,email,True,False,False,Pride booth,
+D0096,Ingrid,Anderson,ingrid.anderson@example.net,78751,occasional,2026-08-23,2026-11-25,5,175,65,,email,True,False,True,event,
+D0097,Keisha,White,keisha.white@example.org,78748,occasional,2024-10-02,2026-12-01,5,385,140,,text,True,False,False,friend or family,
+D0098,Riley,Gutierrez,riley.gutierrez@example.net,78751,one_time,2025-10-19,2025-10-19,1,75,75,,email,True,False,True,event,Prefers no phone calls.
+D0099,Kiona,Martinez,kiona.martinez@example.net,78756,one_time,2023-05-03,2023-05-03,1,25,25,,none,True,False,False,website,Gave in memory of a friend.
+D0100,Arjun,Peterson,arjun.peterson@example.org,78703,one_time,2025-10-13,2025-10-13,1,35,35,,mail,True,False,False,peer fundraiser,Gave in memory of a friend.
+D0101,Zainab,Wilson,zainab.wilson@example.org,78751,occasional,2025-01-02,2026-07-14,6,410,155,,mail,False,False,False,peer fundraiser,Prefers no phone calls.
+D0102,Ola,Watson,ola.watson@example.net,78757,one_time,2026-04-27,2026-04-27,1,60,60,,email,True,False,False,event,Met at the 2025 Pride booth.
+D0103,Skyler,Jackson,skyler.jackson@example.net,78741,monthly,2023-08-26,2026-11-26,40,2000,50,50,text,False,False,False,Pride booth,Gave in memory of a friend.
+D0104,Arjun,Carter,arjun.carter@example.org,78757,one_time,2025-07-31,2025-07-31,1,75,75,,email,True,False,True,friend or family,Employer matches gifts (sample company).
+D0105,Avery,Hughes,avery.hughes@example.org,78757,one_time,2024-12-14,2026-12-01,2,145,85,,mail,True,False,False,event,
+D0106,Imani,Hall,imani.hall@example.net,78757,occasional,2026-06-09,2026-06-16,2,55,30,,email,True,False,True,website,Met at the 2025 Pride booth.
+D0107,Priya,Chavez,priya.chavez@example.net,78745,occasional,2024-11-17,2026-10-11,4,220,100,,email,True,False,False,friend or family,Met at the 2025 Pride booth.
+D0108,Ingrid,Peterson,ingrid.peterson@example.org,78723,one_time,2026-03-03,2026-03-03,1,35,35,,email,True,False,True,website,Employer matches gifts (sample company).
+D0109,Wei,Brooks,wei.brooks@example.net,78752,occasional,2023-09-06,2026-08-21,5,220,60,,email,True,False,False,website,
+D0110,Carmen,Clark,carmen.clark@example.org,78722,one_time,2024-10-09,2024-10-09,1,10,10,,email,True,False,False,website,
+D0111,Mateo,Walker,mateo.walker@example.net,78741,one_time,2024-01-10,2024-01-10,1,25,25,,mail,True,False,False,friend or family,
+D0112,Tala,Hill,tala.hill@example.net,78757,one_time,2023-07-14,2026-12-01,2,50,40,,email,True,False,False,website,
+D0113,Maeve,Scott,maeve.scott@example.org,78660,one_time,2024-03-12,2024-03-12,1,220,220,,email,True,False,False,Pride booth,
+D0114,Ana,Chavez,ana.chavez@example.org,78752,major,2024-02-19,2024-02-19,1,1500,1500,,text,True,False,False,event,Asked for a year-end tax summary in 2025.
+D0115,Mai,Morris,mai.morris@example.net,78757,one_time,2023-12-16,2023-12-16,1,70,70,,email,True,False,False,website,Asked for a year-end tax summary in 2025.
+D0116,Desmond,Brooks,desmond.brooks@example.org,78704,occasional,2025-11-26,2026-10-19,3,290,240,,email,True,False,False,event,Employer matches gifts (sample company).
+D0117,Meera,Ortiz,meera.ortiz@example.org,78752,one_time,2024-03-06,2024-03-06,1,40,40,,text,True,False,True,website,Gave in memory of a friend.
+D0118,Ola,Mendoza,ola.mendoza@example.net,78613,one_time,2024-05-22,2024-05-22,1,50,50,,email,True,False,True,website,
+D0119,Ximena,Chen,ximena.chen@example.org,78701,occasional,2023-07-25,2026-09-24,3,65,35,,mail,True,False,True,peer fundraiser,Prefers no phone calls.
+D0120,Alex,Stewart,alex.stewart@example.net,78723,major,2025-01-12,2026-12-01,4,30000,10000,,text,False,False,False,friend or family,
+D0121,Desmond,Peterson,desmond.peterson@example.org,78756,monthly,2023-02-25,2023-08-25,7,105,15,,email,True,False,False,website,
+D0122,Luis,Adams,luis.adams@example.org,78704,one_time,2025-01-20,2025-01-20,1,25,25,,email,True,False,False,website,
+D0123,Wren,Nelson,wren.nelson@example.org,78752,one_time,2023-12-02,2026-12-01,2,215,165,,email,True,False,False,friend or family,Asked for a year-end tax summary in 2025.
+D0124,Oakley,Torres,oakley.torres@example.org,78757,occasional,2025-02-13,2026-08-09,4,150,75,,email,False,False,True,website,Employer matches gifts (sample company).
+D0125,Kiona,Jackson,kiona.jackson@example.org,78704,monthly,2023-08-06,2026-11-06,40,600,15,15,email,False,True,False,Pride booth,Employer matches gifts (sample company).
+D0126,Hana,Baker,hana.baker@example.org,78723,major,2026-05-25,2026-11-26,4,8500,5000,,none,True,False,False,friend or family,Met at the 2025 Pride booth.
+D0127,Maeve,Phillips,maeve.phillips@example.org,78704,occasional,2024-02-07,2026-11-02,6,345,130,,none,True,False,False,peer fundraiser,
+D0128,Omar,Patil,omar.patil@example.net,78756,major,2025-04-17,2026-10-16,4,9500,5000,,email,True,False,False,Pride booth,Prefers no phone calls.
+D0129,Arjun,Patil,arjun.patil@example.net,78704,occasional,2023-11-15,2026-12-01,4,320,245,,email,False,False,True,friend or family,Met at the 2025 Pride booth.
+D0130,Logan,Jackson,logan.jackson@example.org,78613,monthly,2025-02-05,2026-11-05,22,440,20,20,text,True,False,False,Pride booth,Met at the 2025 Pride booth.
+D0131,Malik,White,malik.white@example.net,78704,one_time,2023-05-29,2023-05-29,1,95,95,,email,True,False,False,Pride booth,
+D0132,Zion,Morales,zion.morales@example.net,78757,one_time,2023-04-10,2023-04-10,1,150,150,,email,True,False,True,event,
+D0133,Skyler,Morris,skyler.morris@example.org,78752,one_time,2025-12-08,2025-12-08,1,220,220,,mail,True,False,False,event,Prefers no phone calls.
+D0134,Leilani,Morris,leilani.morris@example.org,78757,monthly,2024-11-15,2026-12-01,26,470,95,15,email,True,False,False,website,
+D0135,Marlowe,Garcia,marlowe.garcia@example.net,78704,monthly,2026-02-17,2026-11-17,10,100,10,10,email,False,False,False,website,
+D0136,Marlowe,Torres,marlowe.torres@example.org,78751,one_time,2024-02-22,2024-02-22,1,20,20,,text,True,False,False,website,Prefers no phone calls.
+D0137,Hayden,Turner,hayden.turner@example.net,78757,one_time,2024-05-02,2024-05-02,1,25,25,,text,False,False,False,event,
+D0138,Mei,Okafor,mei.okafor@example.net,78702,occasional,2025-04-02,2026-04-28,2,110,90,,email,True,False,False,event,
+D0139,Hana,Robinson,hana.robinson@example.org,78704,one_time,2023-01-16,2023-01-16,1,25,25,,text,True,False,False,website,Met at the 2025 Pride booth.
+D0140,Marisol,Rogers,marisol.rogers@example.net,78752,occasional,2024-04-30,2024-08-19,2,75,45,,none,True,False,False,friend or family,Asked for a year-end tax summary in 2025.
+D0141,Elena,Morris,elena.morris@example.net,78759,one_time,2024-08-19,2026-12-01,2,65,45,,mail,True,False,False,website,Employer matches gifts (sample company).
+D0142,Ingrid,Cruz,ingrid.cruz@example.org,78741,one_time,2025-07-24,2025-07-24,1,15,15,,email,True,False,False,Pride booth,
+D0143,Noa,Carter,noa.carter@example.net,78723,monthly,2024-04-03,2026-11-03,32,1600,50,50,none,True,False,True,Pride booth,
+D0144,Morgan,Hill,morgan.hill@example.net,78722,one_time,2024-09-18,2024-09-18,1,105,105,,email,False,False,False,website,Asked for a year-end tax summary in 2025.
+D0145,Ana,Garcia,ana.garcia@example.net,78752,one_time,2026-06-04,2026-06-04,1,40,40,,text,True,False,False,website,Prefers no phone calls.
+D0146,Desmond,Haddad,desmond.haddad@example.net,78751,one_time,2023-09-14,2023-09-14,1,50,50,,email,True,False,False,website,Prefers no phone calls.
+D0147,Maeve,Flores,maeve.flores@example.org,78722,one_time,2023-06-19,2023-06-19,1,110,110,,none,True,False,False,Pride booth,
+D0148,Marlowe,Murphy,marlowe.murphy@example.org,78722,occasional,2023-09-13,2025-10-25,2,100,70,,email,True,False,True,website,Gave in memory of a friend.
+D0149,Ximena,Lindqvist,ximena.lindqvist@example.net,78751,one_time,2026-02-13,2026-02-13,1,85,85,,email,True,False,False,Pride booth,
+D0150,Desmond,Nguyen,desmond.nguyen@example.org,78723,one_time,2024-04-27,2024-04-27,1,75,75,,email,True,False,False,peer fundraiser,Gave in memory of a friend.
+D0151,Kai,Rivera,kai.rivera@example.org,78723,one_time,2024-11-19,2024-11-19,1,45,45,,text,True,False,False,website,Prefers no phone calls.
+D0152,Esperanza,Young,esperanza.young@example.net,78702,one_time,2026-02-01,2026-02-01,1,45,45,,email,True,False,False,friend or family,Gave in memory of a friend.
+D0153,Noa,Flores,noa.flores@example.org,78748,monthly,2026-04-02,2026-11-02,8,160,20,20,text,True,False,False,Pride booth,
+D0154,Jesse,Lopez,jesse.lopez@example.org,78741,occasional,2023-12-21,2026-04-29,3,215,120,,email,True,False,False,peer fundraiser,Asked for a year-end tax summary in 2025.
+D0155,Remy,Wood,remy.wood@example.net,78752,one_time,2026-05-06,2026-05-06,1,55,55,,mail,True,False,False,Pride booth,Employer matches gifts (sample company).
+D0156,Ravi,Gutierrez,ravi.gutierrez@example.org,78751,occasional,2026-09-15,2026-09-28,2,125,115,,email,True,False,False,website,Met at the 2025 Pride booth.
+D0157,Andres,Evans,andres.evans@example.net,78745,one_time,2026-06-04,2026-06-04,1,30,30,,email,True,False,False,website,Gave in memory of a friend.
+D0158,Sam,Nguyen,sam.nguyen@example.net,78752,one_time,2025-05-01,2026-12-01,2,70,55,,email,True,False,False,website,Met at the 2025 Pride booth.
+D0159,Marisol,Phillips,marisol.phillips@example.net,78704,one_time,2023-07-15,2023-07-15,1,20,20,,text,True,False,False,Pride booth,
+D0160,Reese,Rogers,reese.rogers@example.org,78745,occasional,2024-02-16,2026-03-30,3,220,80,,text,True,False,False,Pride booth,Asked for a year-end tax summary in 2025.
+D0161,Aaliyah,Walker,aaliyah.walker@example.org,78757,occasional,2024-02-06,2026-08-28,6,300,110,,email,True,False,True,Pride booth,Met at the 2025 Pride booth.
+D0162,Yael,Williams,yael.williams@example.net,78751,one_time,2026-11-17,2026-11-17,1,55,55,,email,True,False,False,Pride booth,Met at the 2025 Pride booth.
+D0163,Yael,Morgan,yael.morgan@example.net,78704,one_time,2023-05-23,2023-05-23,1,20,20,,email,True,False,False,Pride booth,Employer matches gifts (sample company).
+D0164,Ayasha,White,ayasha.white@example.net,78759,one_time,2023-08-26,2023-08-26,1,140,140,,email,True,False,False,event,
+D0165,Malik,Moore,malik.moore@example.org,78704,occasional,2025-05-05,2026-07-14,5,295,130,,email,False,False,False,Pride booth,
+D0166,Riley,Hill,riley.hill@example.org,78759,major,2023-12-18,2023-12-18,1,1000,1000,,email,True,False,True,website,Employer matches gifts (sample company).
+D0167,Oakley,Thompson,oakley.thompson@example.org,78751,occasional,2024-12-19,2026-02-09,3,210,135,,email,True,False,False,website,
+D0168,Mai,Hall,mai.hall@example.net,78660,one_time,2023-08-01,2023-08-01,1,55,55,,email,False,False,False,website,Prefers no phone calls.
+D0169,Mai,Moore,mai.moore@example.net,78757,one_time,2023-09-22,2023-09-22,1,70,70,,text,False,False,True,friend or family,
+D0170,Emerson,Nguyen,emerson.nguyen@example.net,78704,one_time,2025-12-18,2025-12-18,1,30,30,,text,True,False,False,website,
+D0171,Arjun,Campbell,arjun.campbell@example.org,78702,occasional,2023-06-02,2025-10-08,4,215,80,,email,False,False,False,website,Gave in memory of a friend.
+D0172,Anika,Cox,anika.cox@example.org,78704,one_time,2026-06-02,2026-06-02,1,30,30,,email,True,False,False,website,
+D0173,Andres,Murphy,andres.murphy@example.org,78613,occasional,2023-10-26,2024-08-23,2,110,60,,none,False,True,False,website,Asked for a year-end tax summary in 2025.
+D0174,Soo-ah,Wood,sooah.wood@example.org,78722,monthly,2024-10-26,2026-11-26,26,390,15,15,none,False,True,True,Pride booth,Gave in memory of a friend.
+D0175,Morgan,Morgan,morgan.morgan@example.net,78748,one_time,2023-08-25,2023-08-25,1,50,50,,email,False,False,False,website,Employer matches gifts (sample company).
+D0176,Sam,Wright,sam.wright@example.org,78759,one_time,2026-08-05,2026-08-05,1,65,65,,none,True,False,False,peer fundraiser,
+D0177,Tremaine,Gray,tremaine.gray@example.net,78702,one_time,2026-01-23,2026-01-23,1,70,70,,email,True,False,False,event,
+D0178,Taylor,Watson,taylor.watson@example.org,78704,monthly,2023-12-26,2026-11-26,36,360,10,10,none,True,False,False,website,Gave in memory of a friend.
+D0179,Skyler,Martinez,skyler.martinez@example.net,78741,occasional,2024-05-04,2026-02-02,6,330,75,,email,True,False,True,peer fundraiser,Asked for a year-end tax summary in 2025.
+D0180,Rafael,Gutierrez,rafael.gutierrez@example.org,78702,monthly,2025-01-31,2026-11-28,23,575,25,25,email,True,False,False,website,Employer matches gifts (sample company).
+D0181,Arjun,Roberts,arjun.roberts@example.net,78660,one_time,2025-07-09,2026-12-01,2,120,100,,email,True,False,False,peer fundraiser,
+D0182,Rafael,Thompson,rafael.thompson@example.net,78722,occasional,2024-10-09,2026-03-17,3,125,65,,email,True,False,False,website,Met at the 2025 Pride booth.
+D0183,Ravi,Harris,ravi.harris@example.org,78759,occasional,2023-09-12,2025-10-19,6,345,185,,email,True,False,True,friend or family,Asked for a year-end tax summary in 2025.
+D0184,Casey,Clark,casey.clark@example.net,78703,one_time,2024-10-31,2024-10-31,1,20,20,,email,True,False,False,website,
+D0185,Jordan,Moore,jordan.moore@example.org,78757,one_time,2026-03-05,2026-03-05,1,50,50,,email,True,False,True,Pride booth,Prefers no phone calls.
+D0186,Ximena,Price,ximena.price@example.org,78613,one_time,2026-09-01,2026-09-01,1,30,30,,email,True,False,False,Pride booth,Prefers no phone calls.
+D0187,Keisha,Murphy,keisha.murphy@example.org,78722,one_time,2024-09-02,2024-09-02,1,35,35,,email,False,False,False,Pride booth,Met at the 2025 Pride booth.
+D0188,Omar,Hughes,omar.hughes@example.org,78704,monthly,2023-07-20,2026-11-20,41,410,10,10,email,True,False,False,friend or family,
+D0189,Quinn,Robinson,quinn.robinson@example.net,78702,major,2024-11-09,2025-12-11,2,3500,2500,,none,True,False,False,website,Prefers no phone calls.
+D0190,Marisol,Thompson,marisol.thompson@example.net,78704,monthly,2026-06-21,2026-11-21,6,150,25,25,mail,True,False,False,Pride booth,
+D0191,Ayasha,Hill,ayasha.hill@example.net,78748,one_time,2026-08-17,2026-08-17,1,110,110,,email,False,False,False,friend or family,Met at the 2025 Pride booth.
+D0192,Sam,Cox,sam.cox@example.net,78756,occasional,2025-07-29,2025-11-04,2,180,135,,email,True,False,False,friend or family,
+D0193,Casey,Kahale,casey.kahale@example.org,78723,one_time,2025-10-26,2025-10-26,1,20,20,,email,False,False,False,friend or family,
+D0194,Oakley,Walker,oakley.walker@example.org,78745,one_time,2024-07-09,2024-07-09,1,70,70,,email,True,False,False,friend or family,
+D0195,Soo-ah,Morgan,sooah.morgan@example.net,78745,monthly,2023-10-12,2026-12-01,17,415,25,25,text,True,False,True,peer fundraiser,Employer matches gifts (sample company).
+D0196,Noa,Davis,noa.davis@example.net,78757,monthly,2023-08-16,2026-11-16,40,1000,25,25,mail,True,False,False,website,
+D0197,Ayasha,Nguyen,ayasha.nguyen@example.net,78748,one_time,2025-04-07,2025-04-07,1,25,25,,text,True,False,False,friend or family,Prefers no phone calls.
+D0198,Wei,Walker,wei.walker@example.net,78759,one_time,2024-12-22,2024-12-22,1,65,65,,none,True,False,False,website,Employer matches gifts (sample company).
+D0199,Ximena,Lopez,ximena.lopez@example.net,78704,one_time,2026-01-01,2026-01-01,1,125,125,,email,False,False,False,website,Met at the 2025 Pride booth.
+D0200,Siobhan,James,siobhan.james@example.org,78757,one_time,2023-06-12,2023-06-12,1,35,35,,email,True,False,False,peer fundraiser,Gave in memory of a friend.
+D0201,Kwame,Ruiz,kwame.ruiz@example.org,78702,one_time,2026-02-04,2026-02-04,1,80,80,,mail,True,False,False,event,Prefers no phone calls.
+D0202,Kenji,Campbell,kenji.campbell@example.net,78757,monthly,2026-11-02,2026-12-01,2,135,110,25,text,True,False,False,peer fundraiser,
+D0203,Zion,Walker,zion.walker@example.org,78701,occasional,2024-05-28,2026-08-05,5,380,100,,email,True,False,False,peer fundraiser,Employer matches gifts (sample company).
+D0204,Alex,Kowalski,alex.kowalski@example.org,78704,one_time,2025-09-01,2025-09-01,1,65,65,,email,True,False,False,website,
+D0205,Sage,Mensah,sage.mensah@example.net,78757,one_time,2023-09-10,2023-09-10,1,40,40,,email,True,False,False,peer fundraiser,Met at the 2025 Pride booth.
+D0206,Arjun,Chen,arjun.chen@example.net,78757,occasional,2025-01-17,2026-06-02,5,185,50,,email,True,False,False,Pride booth,Employer matches gifts (sample company).
+D0207,Ola,Tanaka,ola.tanaka@example.net,78704,occasional,2025-11-02,2026-09-07,5,250,80,,email,True,False,False,website,Gave in memory of a friend.
+D0208,Zainab,White,zainab.white@example.net,78759,one_time,2023-12-23,2023-12-23,1,115,115,,email,True,False,False,website,Employer matches gifts (sample company).
+D0209,Alex,Scott,alex.scott@example.org,78741,one_time,2024-03-27,2024-03-27,1,45,45,,email,True,False,False,event,Met at the 2025 Pride booth.
+D0210,Tatum,Kowalski,tatum.kowalski@example.org,78613,occasional,2025-03-06,2026-12-01,5,435,150,,email,False,False,False,peer fundraiser,
+D0211,Tremaine,Price,tremaine.price@example.net,78752,one_time,2026-03-19,2026-03-19,1,35,35,,none,True,False,True,Pride booth,Employer matches gifts (sample company).
+D0212,Diego,Wright,diego.wright@example.org,78745,monthly,2025-07-26,2026-01-26,7,175,25,,email,True,False,False,peer fundraiser,Gave in memory of a friend.
+D0213,Logan,Turner,logan.turner@example.org,78723,monthly,2023-08-12,2026-11-12,40,2000,50,50,mail,True,False,False,event,Employer matches gifts (sample company).
+D0214,Priya,Howard,priya.howard@example.net,78751,one_time,2023-05-29,2023-05-29,1,35,35,,none,False,True,False,event,Met at the 2025 Pride booth.
+D0215,Esperanza,Reyes,esperanza.reyes@example.net,78757,monthly,2024-10-29,2025-06-28,9,225,25,,none,False,False,False,website,
+D0216,Parker,Reyes,parker.reyes@example.org,78748,one_time,2025-09-19,2025-09-19,1,30,30,,email,True,False,False,event,
+D0217,Riley,Ward,riley.ward@example.org,78723,one_time,2026-03-24,2026-03-24,1,30,30,,text,True,False,False,event,
+D0218,Zion,Richardson,zion.richardson@example.org,78757,one_time,2025-01-31,2026-12-01,2,150,100,,none,False,True,False,friend or family,Asked for a year-end tax summary in 2025.
+D0219,Hayden,Jackson,hayden.jackson@example.org,78702,monthly,2023-05-24,2026-11-24,43,430,10,10,none,True,False,False,website,Asked for a year-end tax summary in 2025.
+D0220,Arjun,Moore,arjun.moore@example.net,78703,one_time,2026-09-21,2026-09-21,1,90,90,,email,True,False,False,website,
+D0221,Logan,Phillips,logan.phillips@example.net,78752,one_time,2026-09-25,2026-09-25,1,20,20,,email,True,False,False,website,Gave in memory of a friend.
+D0222,Morgan,Nguyen,morgan.nguyen@example.org,78702,occasional,2023-11-20,2025-10-06,2,165,110,,email,True,False,True,website,Employer matches gifts (sample company).
+D0223,Ingrid,Wilson,ingrid.wilson@example.org,78751,one_time,2023-07-09,2023-07-09,1,30,30,,none,True,False,True,website,Employer matches gifts (sample company).
+D0224,Aaliyah,Tanaka,aaliyah.tanaka@example.net,78702,occasional,2024-09-22,2026-10-20,5,185,50,,email,True,False,True,website,
+D0225,Meera,Chen,meera.chen@example.net,78748,one_time,2026-02-12,2026-02-12,1,40,40,,mail,True,False,False,peer fundraiser,Gave in memory of a friend.
+D0226,Viktor,Mitchell,viktor.mitchell@example.org,78751,one_time,2025-03-26,2026-12-01,2,335,280,,email,False,True,False,website,Met at the 2025 Pride booth.
+D0227,Tala,Howard,tala.howard@example.org,78748,one_time,2024-07-23,2024-07-23,1,20,20,,email,True,False,False,Pride booth,Met at the 2025 Pride booth.
+D0228,Parker,Young,parker.young@example.org,78702,one_time,2025-05-25,2025-05-25,1,85,85,,email,True,False,False,friend or family,Asked for a year-end tax summary in 2025.
+D0229,Keisha,Rivera,keisha.rivera@example.org,78613,one_time,2023-10-04,2023-10-04,1,10,10,,email,True,False,False,peer fundraiser,Asked for a year-end tax summary in 2025.
+D0230,Sam,Price,sam.price@example.net,78759,occasional,2026-08-09,2026-09-27,4,205,115,,email,True,False,False,friend or family,
+D0231,Rafael,Anderson,rafael.anderson@example.org,78704,occasional,2026-08-16,2026-12-01,6,405,160,,mail,True,False,False,website,Met at the 2025 Pride booth.
+D0232,Wren,Collins,wren.collins@example.org,78756,monthly,2023-01-19,2026-11-19,47,1175,25,25,email,True,False,False,friend or family,Prefers no phone calls.
+D0233,Tremaine,Turner,tremaine.turner@example.org,78757,one_time,2025-03-23,2025-03-23,1,25,25,,email,True,False,True,friend or family,
+D0234,Yael,Tsosie,yael.tsosie@example.net,78702,monthly,2025-11-07,2026-11-07,13,130,10,10,email,True,False,True,website,
+D0235,Logan,Cox,logan.cox@example.net,78741,one_time,2024-04-01,2024-04-01,1,20,20,,email,False,False,False,Pride booth,Employer matches gifts (sample company).
+D0236,Declan,Ruiz,declan.ruiz@example.org,78702,occasional,2024-09-08,2026-10-06,5,205,65,,email,True,False,False,Pride booth,
+D0237,Noor,Watson,noor.watson@example.org,78741,occasional,2026-01-31,2026-12-01,7,545,210,,email,True,False,True,Pride booth,
+D0238,Noa,Cook,noa.cook@example.net,78723,one_time,2026-07-12,2026-07-12,1,30,30,,text,True,False,False,Pride booth,Met at the 2025 Pride booth.
+D0239,Soo-ah,Thompson,sooah.thompson@example.org,78702,one_time,2026-08-13,2026-08-13,1,100,100,,email,True,False,False,event,
+D0240,Aaliyah,Okafor,aaliyah.okafor@example.org,78701,one_time,2026-03-18,2026-03-18,1,130,130,,email,False,False,False,website,Met at the 2025 Pride booth.
+D0241,Linh,Adams,linh.adams@example.org,78757,occasional,2024-04-22,2025-12-14,2,130,65,,email,True,False,True,website,Employer matches gifts (sample company).
+D0242,Tariq,White,tariq.white@example.org,78745,one_time,2026-03-16,2026-03-16,1,55,55,,none,True,False,True,website,Employer matches gifts (sample company).
+D0243,Imani,Brown,imani.brown@example.org,78702,one_time,2025-10-06,2025-10-06,1,35,35,,email,True,False,True,website,Prefers no phone calls.
+D0244,Zainab,Lewis,zainab.lewis@example.org,78704,one_time,2023-09-07,2023-09-07,1,285,285,,none,True,False,True,website,Met at the 2025 Pride booth.
+D0245,Jamie,Morgan,jamie.morgan@example.org,78757,major,2026-09-29,2026-11-25,2,11500,10000,,email,True,False,True,website,
+D0246,Viktor,Collins,viktor.collins@example.net,78756,occasional,2023-07-11,2024-07-11,2,145,125,,email,True,False,False,website,
+D0247,Layla,Ortiz,layla.ortiz@example.net,78704,occasional,2025-12-02,2026-11-07,4,200,85,,email,True,False,False,Pride booth,
+D0248,Quinn,Gutierrez,quinn.gutierrez@example.org,78704,one_time,2025-12-29,2025-12-29,1,55,55,,email,True,False,False,friend or family,
+D0249,Aaliyah,Nelson,aaliyah.nelson@example.org,78722,occasional,2024-07-06,2026-11-14,6,715,315,,mail,True,False,True,website,Prefers no phone calls.
+D0250,Harper,Ruiz,harper.ruiz@example.org,78748,monthly,2026-05-28,2026-08-28,4,60,15,,email,True,False,True,website,Asked for a year-end tax summary in 2025.
+D0251,Carmen,Rivera,carmen.rivera@example.net,78703,one_time,2025-12-05,2025-12-05,1,10,10,,email,True,False,True,website,
+D0252,Tomasz,Gray,tomasz.gray@example.org,78751,one_time,2023-06-03,2023-06-03,1,35,35,,email,False,False,False,Pride booth,Asked for a year-end tax summary in 2025.
+D0253,Diego,Stewart,diego.stewart@example.org,78757,monthly,2024-12-15,2026-11-15,24,1200,50,50,mail,True,False,False,website,
+D0254,Emerson,Rogers,emerson.rogers@example.org,78759,occasional,2024-07-23,2025-11-30,5,340,130,,text,True,False,True,website,Met at the 2025 Pride booth.
+D0255,Alex,Alvarez,alex.alvarez@example.org,78702,occasional,2026-07-17,2026-11-10,6,375,175,,mail,True,False,False,event,Gave in memory of a friend.
+D0256,Yusuf,Castillo,yusuf.castillo@example.org,78723,one_time,2023-01-09,2023-01-09,1,140,140,,email,True,False,False,website,
+D0257,Tariq,Okafor,tariq.okafor@example.org,78722,occasional,2024-04-13,2025-02-06,2,85,50,,email,True,False,False,peer fundraiser,
+D0258,Sven,Collins,sven.collins@example.net,78704,one_time,2023-09-02,2023-09-02,1,45,45,,none,True,False,False,friend or family,
+D0259,Wren,Sanders,wren.sanders@example.net,78701,one_time,2026-08-19,2026-12-01,2,130,100,,email,True,False,True,Pride booth,
+D0260,Mateo,Parker,mateo.parker@example.net,78757,occasional,2026-08-17,2026-11-28,3,110,45,,email,True,False,False,website,
+D0261,Amira,Begay,amira.begay@example.org,78722,one_time,2024-03-27,2024-03-27,1,360,360,,text,False,False,True,friend or family,
+D0262,Parker,James,parker.james@example.org,78704,monthly,2023-04-29,2026-11-28,44,2200,50,50,email,True,False,False,website,Prefers no phone calls.
+D0263,Yael,White,yael.white@example.net,78702,one_time,2024-10-14,2024-10-14,1,35,35,,email,True,False,False,peer fundraiser,Asked for a year-end tax summary in 2025.
+D0264,Imani,King,imani.king@example.org,78701,one_time,2025-10-15,2025-10-15,1,165,165,,none,True,False,False,event,
+D0265,Maeve,Rogers,maeve.rogers@example.net,78745,one_time,2023-12-11,2023-12-11,1,75,75,,email,True,False,False,website,
+D0266,Riley,Watson,riley.watson@example.org,78757,occasional,2026-06-24,2026-11-24,3,85,45,,mail,True,False,False,Pride booth,Prefers no phone calls.
+D0267,Jordan,Chen,jordan.chen@example.org,78702,one_time,2026-09-04,2026-09-04,1,85,85,,mail,False,False,False,event,
+D0268,Kiona,Lindqvist,kiona.lindqvist@example.net,78704,one_time,2026-06-08,2026-06-08,1,25,25,,mail,True,False,False,website,
+D0269,Ximena,Diaz,ximena.diaz@example.net,78751,monthly,2024-03-03,2026-11-03,33,825,25,25,text,True,False,True,website,Employer matches gifts (sample company).
+D0270,Yusuf,Morales,yusuf.morales@example.org,78723,one_time,2024-08-26,2024-08-26,1,35,35,,email,True,False,False,event,
+D0271,Meera,Bailey,meera.bailey@example.org,78703,monthly,2026-05-31,2026-12-01,8,260,85,25,email,False,True,False,Pride booth,
+D0272,Imani,Cox,imani.cox@example.net,78702,one_time,2026-07-10,2026-07-10,1,40,40,,none,True,False,False,website,
+D0273,Malik,Evans,malik.evans@example.org,78702,monthly,2025-07-29,2026-11-28,17,340,20,20,email,False,False,True,website,Gave in memory of a friend.
+D0274,Robin,Stewart,robin.stewart@example.net,78751,one_time,2023-08-29,2023-08-29,1,140,140,,email,True,False,False,event,Asked for a year-end tax summary in 2025.
+D0275,Rafael,Castillo,rafael.castillo@example.org,78702,one_time,2025-11-12,2026-12-01,2,220,180,,email,True,False,False,website,
+D0276,Jordan,Hill,jordan.hill@example.net,78723,one_time,2024-07-07,2024-07-07,1,125,125,,none,True,False,False,website,
+D0277,Kai,Tanaka,kai.tanaka@example.org,78751,one_time,2024-09-03,2024-09-03,1,70,70,,email,True,False,True,peer fundraiser,
+D0278,Alex,Haddad,alex.haddad@example.net,78752,major,2024-06-20,2026-12-01,2,5000,2500,,email,True,False,False,event,
+D0279,Ana,Edwards,ana.edwards@example.net,78757,one_time,2023-02-08,2023-02-08,1,15,15,,text,True,False,True,website,Asked for a year-end tax summary in 2025.
+D0280,Ola,Torres,ola.torres@example.net,78741,occasional,2023-11-08,2026-08-22,4,215,120,,none,True,False,False,Pride booth,
+D0281,Sage,Sanders,sage.sanders@example.net,78660,monthly,2026-07-06,2026-11-06,5,125,25,25,mail,True,False,True,website,Asked for a year-end tax summary in 2025.
+D0282,Harper,Carter,harper.carter@example.net,78660,one_time,2024-11-10,2024-11-10,1,50,50,,email,True,False,False,friend or family,
+D0283,Linh,Torres,linh.torres@example.net,78757,one_time,2026-02-09,2026-02-09,1,60,60,,email,True,False,False,event,
+D0284,Oakley,Johnson,oakley.johnson@example.org,78702,one_time,2026-04-27,2026-12-01,2,155,100,,email,True,False,False,peer fundraiser,
+D0285,Casey,Wright,casey.wright@example.org,78702,occasional,2024-10-08,2026-11-16,4,140,55,,none,True,False,True,Pride booth,Met at the 2025 Pride booth.
+D0286,Robin,Rogers,robin.rogers@example.net,78704,monthly,2025-02-11,2026-11-11,22,1100,50,50,email,True,False,True,friend or family,Met at the 2025 Pride booth.
+D0287,Jordan,Wilson,jordan.wilson@example.org,78757,one_time,2024-01-23,2024-01-23,1,20,20,,email,True,False,False,Pride booth,
+D0288,Hana,Nelson,hana.nelson@example.org,78702,one_time,2026-08-04,2026-08-04,1,60,60,,text,True,False,False,Pride booth,Prefers no phone calls.
+D0289,Casey,Patel,casey.patel@example.org,78723,one_time,2025-04-06,2025-04-06,1,85,85,,email,True,False,False,website,Met at the 2025 Pride booth.
+D0290,Amara,Campbell,amara.campbell@example.org,78702,one_time,2025-08-04,2026-12-01,2,170,160,,mail,True,False,False,peer fundraiser,
+D0291,Mateo,Walker,mateo.walker2@example.org,78752,occasional,2023-09-07,2026-12-01,7,340,75,,mail,False,False,True,event,Prefers no phone calls.
+D0292,Minh,Patel,minh.patel@example.net,78756,one_time,2026-03-16,2026-03-16,1,25,25,,email,True,False,True,website,
+D0293,Diego,Patel,diego.patel@example.net,78757,occasional,2025-04-07,2025-07-27,2,190,130,,none,True,False,False,friend or family,Gave in memory of a friend.
+D0294,Drew,Clark,drew.clark@example.net,78704,monthly,2026-06-18,2026-12-01,7,75,15,10,none,True,False,False,website,Employer matches gifts (sample company).
+D0295,Amira,Robinson,amira.robinson@example.net,78756,monthly,2024-10-25,2026-12-01,27,410,20,15,email,True,False,False,peer fundraiser,
+D0296,Yusuf,Morris,yusuf.morris@example.org,78757,one_time,2025-08-20,2025-08-20,1,90,90,,text,True,False,False,website,
+D0297,Luis,Ruiz,luis.ruiz@example.org,78751,one_time,2023-11-21,2023-11-21,1,35,35,,email,False,False,False,friend or family,
+D0298,Priya,Morgan,priya.morgan@example.org,78741,one_time,2024-05-11,2024-05-11,1,45,45,,email,True,False,False,Pride booth,Met at the 2025 Pride booth.
+D0299,Sven,James,sven.james@example.net,78752,one_time,2026-04-07,2026-04-07,1,65,65,,email,True,False,False,website,Employer matches gifts (sample company).
+D0300,Priya,Wood,priya.wood@example.org,78704,one_time,2023-04-19,2023-04-19,1,75,75,,email,True,False,True,event,
+D0301,Layla,Begay,layla.begay@example.org,78704,one_time,2026-01-25,2026-12-01,2,45,30,,none,True,False,True,website,
+D0302,Robin,Price,robin.price@example.org,78756,one_time,2026-11-15,2026-11-15,1,15,15,,email,True,False,True,website,Prefers no phone calls.
+D0303,Lucia,Jackson,lucia.jackson@example.net,78704,monthly,2026-10-21,2026-12-01,3,100,70,15,none,True,False,False,website,Asked for a year-end tax summary in 2025.
+D0304,Carmen,Thompson,carmen.thompson@example.net,78704,major,2023-10-24,2026-09-11,2,2000,1000,,none,True,False,False,peer fundraiser,
+D0305,Taylor,Cook,taylor.cook@example.org,78703,one_time,2026-03-04,2026-03-04,1,170,170,,email,False,False,False,website,Employer matches gifts (sample company).
+D0306,Reese,Morris,reese.morris@example.org,78704,monthly,2025-01-06,2026-11-06,23,460,20,20,email,True,False,False,website,Employer matches gifts (sample company).
+D0307,Joaquin,Baker,joaquin.baker@example.org,78741,occasional,2026-10-01,2026-12-01,3,70,30,,email,True,False,False,friend or family,Asked for a year-end tax summary in 2025.
+D0308,Yusuf,Evans,yusuf.evans@example.org,78703,occasional,2023-01-26,2026-02-01,2,130,105,,email,True,False,False,website,Prefers no phone calls.
+D0309,Logan,Martinez,logan.martinez@example.org,78723,one_time,2023-04-25,2023-04-25,1,65,65,,email,True,False,False,website,Asked for a year-end tax summary in 2025.
+D0310,Hana,Peterson,hana.peterson@example.net,78704,one_time,2023-03-27,2023-03-27,1,35,35,,none,True,False,False,Pride booth,Prefers no phone calls.
+D0311,Yusuf,Kelly,yusuf.kelly@example.net,78702,one_time,2026-05-20,2026-05-20,1,15,15,,none,True,False,False,website,Met at the 2025 Pride booth.
+D0312,Quinn,Williams,quinn.williams@example.org,78722,one_time,2025-01-28,2025-01-28,1,30,30,,email,True,False,False,website,Gave in memory of a friend.
+D0313,Zainab,Cruz,zainab.cruz@example.org,78660,one_time,2026-02-08,2026-02-08,1,20,20,,email,True,False,True,Pride booth,Gave in memory of a friend.
+D0314,Zainab,Robinson,zainab.robinson@example.org,78702,one_time,2026-11-09,2026-11-09,1,55,55,,email,False,True,False,peer fundraiser,
+D0315,Zion,Cooper,zion.cooper@example.net,78759,one_time,2026-04-13,2026-04-13,1,35,35,,mail,True,False,False,Pride booth,Gave in memory of a friend.
+D0316,Ayasha,Alvarez,ayasha.alvarez@example.org,78701,one_time,2023-12-17,2023-12-17,1,25,25,,text,True,False,False,website,
+D0317,Rafael,Kahale,rafael.kahale@example.org,78702,major,2023-07-14,2025-05-04,2,11500,10000,,email,True,False,False,website,
+D0318,Riley,Okafor,riley.okafor@example.org,78704,one_time,2026-06-28,2026-06-28,1,30,30,,none,True,False,False,Pride booth,Asked for a year-end tax summary in 2025.
+D0319,Alex,Hall,alex.hall@example.org,78757,one_time,2026-04-25,2026-12-01,2,135,70,,email,False,False,False,website,
+D0320,Minh,Turner,minh.turner@example.org,78701,monthly,2026-03-30,2026-11-28,9,225,25,25,none,True,False,False,friend or family,
+D0321,Oakley,Howard,oakley.howard@example.org,78723,occasional,2024-05-15,2026-09-26,5,150,55,,email,True,False,True,website,
+D0322,Declan,Kowalski,declan.kowalski@example.net,78757,one_time,2026-04-17,2026-04-17,1,35,35,,text,True,False,False,website,Employer matches gifts (sample company).
+D0323,Omar,Carter,omar.carter@example.org,78741,one_time,2024-06-06,2024-06-06,1,45,45,,email,True,False,False,friend or family,
+D0324,Rafael,Lopez,rafael.lopez@example.org,78660,one_time,2023-03-25,2026-12-01,2,80,50,,email,False,False,True,website,
+D0325,Desmond,Tsosie,desmond.tsosie@example.net,78703,occasional,2025-02-10,2026-06-05,4,360,120,,text,True,False,False,Pride booth,Met at the 2025 Pride booth.
+D0326,Noor,Watson,noor.watson2@example.org,78741,occasional,2026-04-17,2026-12-01,3,90,50,,email,True,False,False,website,
+D0327,Tomasz,Parker,tomasz.parker@example.org,78751,occasional,2025-05-26,2026-05-16,4,180,85,,none,True,False,False,website,
+D0328,Siobhan,Rogers,siobhan.rogers@example.org,78722,one_time,2025-07-23,2026-12-01,2,60,40,,email,True,False,True,Pride booth,Met at the 2025 Pride booth.
+D0329,Alex,King,alex.king@example.net,78757,one_time,2023-02-08,2023-02-08,1,40,40,,text,True,False,False,event,
+D0330,Aaliyah,Thompson,aaliyah.thompson@example.net,78741,occasional,2023-10-13,2026-11-21,4,435,160,,mail,True,False,False,website,Gave in memory of a friend.
+D0331,Yael,Rogers,yael.rogers@example.net,78704,one_time,2024-01-14,2024-01-14,1,120,120,,email,True,False,False,website,
+D0332,Robin,Allen,robin.allen@example.org,78704,monthly,2026-01-18,2026-11-18,11,550,50,50,email,True,False,True,website,
+D0333,Marlowe,Carter,marlowe.carter@example.net,78745,monthly,2024-02-07,2026-11-07,34,340,10,10,email,True,False,False,website,Met at the 2025 Pride booth.
+D0334,Declan,Morris,declan.morris@example.org,78752,occasional,2026-03-28,2026-08-26,3,140,65,,mail,True,False,False,website,Asked for a year-end tax summary in 2025.
+D0335,Mateo,Kim,mateo.kim@example.org,78660,major,2025-10-28,2025-10-28,1,10000,10000,,text,True,False,False,peer fundraiser,
+D0336,Reese,Nguyen,reese.nguyen@example.net,78704,occasional,2025-01-06,2026-03-16,3,230,155,,text,True,False,False,peer fundraiser,
+D0337,Anika,Ortiz,anika.ortiz@example.net,78701,one_time,2024-05-15,2024-05-15,1,20,20,,email,True,False,False,event,Employer matches gifts (sample company).
+D0338,Kwame,Wilson,kwame.wilson@example.org,78751,one_time,2026-06-02,2026-06-02,1,90,90,,none,False,False,True,Pride booth,
+D0339,Robin,Mitchell,robin.mitchell@example.org,78723,one_time,2023-11-25,2023-11-25,1,45,45,,text,False,False,False,event,Gave in memory of a friend.
+D0340,Ola,Sato,ola.sato@example.org,78702,one_time,2023-06-01,2026-12-01,2,350,340,,email,True,False,False,website,Employer matches gifts (sample company).
+D0341,Kwame,Wright,kwame.wright@example.net,78756,occasional,2023-09-01,2025-10-05,4,175,90,,email,True,False,False,event,
+D0342,Ana,Baker,ana.baker@example.net,78748,occasional,2024-01-17,2026-12-01,3,125,75,,email,False,False,False,website,Gave in memory of a friend.
+D0343,Siobhan,Reed,siobhan.reed@example.net,78741,monthly,2023-12-05,2026-11-05,36,720,20,20,email,True,False,False,Pride booth,Employer matches gifts (sample company).
+D0344,Noa,Collins,noa.collins@example.org,78723,one_time,2025-11-30,2025-11-30,1,60,60,,none,True,False,False,event,
+D0345,Ximena,Flores,ximena.flores@example.net,78757,monthly,2024-09-24,2026-11-24,27,540,20,20,email,True,False,True,website,
+D0346,Elena,Turner,elena.turner@example.org,78701,one_time,2024-06-25,2024-06-25,1,85,85,,email,True,False,False,friend or family,
+D0347,Hana,Roberts,hana.roberts@example.org,78757,one_time,2024-07-09,2026-12-01,2,90,55,,email,True,False,False,friend or family,
+D0348,Meera,Gutierrez,meera.gutierrez@example.net,78748,one_time,2025-01-13,2025-01-13,1,45,45,,text,False,True,False,Pride booth,Employer matches gifts (sample company).
+D0349,Quinn,Phillips,quinn.phillips@example.org,78759,occasional,2023-05-28,2026-11-21,3,105,50,,none,False,False,False,event,
+D0350,Jesse,Howard,jesse.howard@example.net,78704,occasional,2023-02-11,2023-12-11,2,80,50,,email,True,False,False,website,
+D0351,Layla,Kim,layla.kim@example.net,78701,occasional,2026-05-30,2026-11-27,6,540,125,,email,True,False,False,Pride booth,
+D0352,Drew,Lewis,drew.lewis2@example.net,78704,monthly,2026-04-12,2026-07-12,4,80,20,,email,True,False,False,website,Gave in memory of a friend.
+D0353,Mateo,Thompson,mateo.thompson@example.org,78756,one_time,2023-11-28,2023-11-28,1,20,20,,email,True,False,False,friend or family,Asked for a year-end tax summary in 2025.
+D0354,Mateo,Peterson,mateo.peterson@example.net,78660,one_time,2024-12-01,2024-12-01,1,40,40,,email,True,False,True,website,Asked for a year-end tax summary in 2025.
+D0355,Arjun,Wilson,arjun.wilson@example.org,78756,monthly,2026-09-19,2026-12-01,4,125,50,25,none,True,False,True,Pride booth,
+D0356,Logan,Chen,logan.chen@example.net,78757,monthly,2026-07-16,2026-08-16,2,20,10,,email,True,False,True,website,Gave in memory of a friend.
+D0357,Jordan,Campbell,jordan.campbell@example.net,78704,one_time,2024-05-17,2024-05-17,1,20,20,,email,True,False,False,peer fundraiser,Asked for a year-end tax summary in 2025.
+D0358,Wren,Okafor,wren.okafor@example.net,78702,occasional,2026-08-18,2026-11-26,6,420,160,,email,False,False,False,peer fundraiser,
+D0359,Zion,Sanders,zion.sanders@example.net,78723,one_time,2026-10-08,2026-10-08,1,40,40,,mail,True,False,True,peer fundraiser,
+D0360,Amira,James,amira.james@example.org,78745,occasional,2023-01-06,2026-12-01,5,305,130,,none,True,False,False,website,
+D0361,Diego,Parker,diego.parker@example.org,78702,one_time,2026-08-03,2026-12-01,2,155,90,,email,False,False,False,Pride booth,
+D0362,Tatum,Clark,tatum.clark@example.net,78752,occasional,2024-12-09,2026-11-26,6,460,135,,none,True,False,False,website,Employer matches gifts (sample company).
+D0363,Casey,Torres,casey.torres@example.org,78704,monthly,2026-04-19,2026-11-19,8,160,20,20,email,False,False,False,Pride booth,Prefers no phone calls.
+D0364,Sam,Anderson,sam.anderson@example.org,78751,occasional,2023-08-30,2026-10-14,6,210,75,,email,True,False,False,website,
+D0365,Rafael,Wright,rafael.wright@example.org,78660,one_time,2025-10-08,2025-10-08,1,40,40,,email,True,False,False,Pride booth,Met at the 2025 Pride booth.
+D0366,Kai,Torres,kai.torres@example.net,78704,one_time,2023-05-25,2023-05-25,1,25,25,,email,True,False,False,Pride booth,Prefers no phone calls.
+D0367,Hana,Johnson,hana.johnson@example.org,78702,monthly,2024-03-31,2026-11-28,33,1650,50,50,email,True,False,False,event,Asked for a year-end tax summary in 2025.
+D0368,Jae,Thompson,jae.thompson@example.net,78745,one_time,2026-11-14,2026-11-14,1,5,5,,email,False,True,False,event,Asked for a year-end tax summary in 2025.
+D0369,Robin,Bailey,robin.bailey@example.net,78722,one_time,2023-12-25,2023-12-25,1,60,60,,email,True,False,False,website,
+D0370,Avery,Evans,avery.evans@example.org,78701,major,2023-09-10,2023-12-05,2,6000,5000,,email,True,False,True,website,Employer matches gifts (sample company).
+D0371,Zion,Brown,zion.brown@example.net,78748,occasional,2024-07-29,2026-11-15,4,215,75,,email,True,False,False,Pride booth,Employer matches gifts (sample company).
+D0372,Esperanza,Castillo,esperanza.castillo@example.org,78751,occasional,2025-06-01,2026-08-01,2,135,115,,mail,True,False,False,peer fundraiser,
+D0373,Linh,Tanaka,linh.tanaka@example.net,78756,one_time,2024-01-29,2024-01-29,1,20,20,,email,True,False,False,website,
+D0374,Oakley,Phillips,oakley.phillips@example.org,78723,monthly,2026-07-25,2026-11-25,5,250,50,50,email,True,False,False,event,
+D0375,Ayasha,Lewis,ayasha.lewis@example.org,78745,one_time,2023-01-14,2023-01-14,1,25,25,,none,True,False,False,event,
+D0376,Maeve,Murphy,maeve.murphy@example.net,78723,one_time,2024-09-18,2024-09-18,1,50,50,,email,True,False,False,event,Met at the 2025 Pride booth.
+D0377,Luis,Ruiz,luis.ruiz2@example.net,78741,occasional,2025-02-22,2026-01-07,4,425,330,,email,True,False,False,website,
+D0378,Parker,Morris,parker.morris@example.net,78748,one_time,2025-04-24,2026-12-01,2,205,165,,email,True,False,False,event,
+D0379,Leilani,Kim,leilani.kim@example.org,78613,one_time,2026-04-07,2026-04-07,1,65,65,,text,True,False,True,website,Employer matches gifts (sample company).
+D0380,Noor,Cook,noor.cook@example.net,78757,occasional,2024-11-20,2026-07-29,5,250,130,,email,True,False,False,website,
+D0381,Remy,Brown,remy.brown@example.org,78660,one_time,2025-07-13,2026-12-01,2,55,35,,text,True,False,False,event,
+D0382,Jesse,Turner,jesse.turner@example.org,78722,one_time,2025-07-25,2025-07-25,1,80,80,,email,True,False,False,website,Prefers no phone calls.
+D0383,Priya,Kelly,priya.kelly@example.net,78751,one_time,2025-09-15,2025-09-15,1,90,90,,email,True,False,False,Pride booth,
+D0384,Avery,Scott,avery.scott@example.org,78751,one_time,2025-02-15,2025-02-15,1,115,115,,mail,True,False,False,website,
+D0385,Yael,Evans,yael.evans@example.net,78757,one_time,2024-12-01,2024-12-01,1,85,85,,email,False,False,True,peer fundraiser,
+D0386,Alex,Rogers,alex.rogers@example.org,78751,one_time,2026-08-28,2026-08-28,1,95,95,,email,True,False,False,website,Met at the 2025 Pride booth.
+D0387,Zainab,Collins,zainab.collins@example.org,78722,one_time,2023-07-21,2023-07-21,1,200,200,,email,True,False,False,friend or family,Employer matches gifts (sample company).
+D0388,Soo-ah,Johnson,sooah.johnson@example.org,78751,monthly,2024-09-12,2026-11-12,27,1350,50,50,email,True,False,False,friend or family,Asked for a year-end tax summary in 2025.
+D0389,Andres,Ward,andres.ward@example.org,78704,one_time,2024-02-15,2024-02-15,1,25,25,,email,True,False,True,friend or family,
+D0390,Elena,Harris,elena.harris@example.net,78702,one_time,2025-06-15,2026-12-01,2,140,85,,text,True,False,True,Pride booth,Gave in memory of a friend.
+D0391,Ana,Morgan,ana.morgan@example.org,78757,occasional,2024-10-25,2026-11-05,5,165,40,,none,True,False,False,Pride booth,Gave in memory of a friend.
+D0392,Skyler,Mitchell,skyler.mitchell@example.net,78702,occasional,2023-10-28,2024-01-06,2,90,50,,email,True,False,False,event,
+D0393,Wei,Wood,wei.wood@example.net,78741,one_time,2025-08-31,2025-08-31,1,20,20,,email,True,False,False,peer fundraiser,
+D0394,Aaliyah,Tsosie,aaliyah.tsosie@example.org,78701,occasional,2023-04-15,2025-06-07,5,255,75,,email,True,False,False,website,
+D0395,Desmond,Ramos,desmond.ramos@example.net,78748,one_time,2026-10-22,2026-10-22,1,10,10,,email,True,False,False,website,
+D0396,Ayasha,Parker,ayasha.parker@example.net,78759,occasional,2024-11-03,2026-07-04,2,85,45,,email,True,False,True,Pride booth,
+D0397,Linh,Sato,linh.sato@example.org,78757,occasional,2026-01-15,2026-12-01,3,80,45,,email,True,False,False,Pride booth,Met at the 2025 Pride booth.
+D0398,Meera,Castillo,meera.castillo@example.net,78757,occasional,2026-09-17,2026-11-24,5,395,130,,email,True,False,False,event,Employer matches gifts (sample company).
+D0399,Malik,Bailey,malik.bailey@example.net,78741,one_time,2024-07-09,2024-07-09,1,70,70,,none,True,False,False,event,
+D0400,Ana,Kowalski,ana.kowalski@example.org,78704,occasional,2023-05-09,2026-11-23,5,375,110,,email,True,False,False,Pride booth,Met at the 2025 Pride booth.
+D0401,Keisha,Chavez,keisha.chavez@example.org,78751,one_time,2023-07-30,2023-07-30,1,25,25,,email,True,False,False,event,Met at the 2025 Pride booth.
+D0402,Ximena,Yazzie,ximena.yazzie@example.org,78757,one_time,2025-03-19,2025-03-19,1,50,50,,email,False,True,False,event,Gave in memory of a friend.
+D0403,Meera,Lewis,meera.lewis@example.net,78704,occasional,2026-03-29,2026-12-01,6,290,100,,email,True,False,False,website,Asked for a year-end tax summary in 2025.
+D0404,Jamie,Rogers,jamie.rogers@example.net,78703,one_time,2023-11-29,2023-11-29,1,10,10,,mail,False,False,False,Pride booth,Prefers no phone calls.
+D0405,Nia,Williams,nia.williams@example.net,78757,one_time,2025-05-10,2025-05-10,1,30,30,,email,True,False,False,friend or family,Gave in memory of a friend.
+D0406,Ayasha,Walker,ayasha.walker@example.net,78751,occasional,2023-07-12,2026-12-01,6,515,270,,text,True,False,False,website,
+D0407,Quinn,Reed,quinn.reed@example.org,78741,one_time,2024-03-05,2024-03-05,1,275,275,,text,True,False,False,Pride booth,Gave in memory of a friend.
+D0408,Andres,Richardson,andres.richardson@example.org,78704,one_time,2026-07-09,2026-07-09,1,25,25,,email,False,False,True,website,
+D0409,Drew,Campbell,drew.campbell@example.net,78745,monthly,2026-10-04,2026-11-04,2,100,50,50,mail,True,False,False,friend or family,Met at the 2025 Pride booth.
+D0410,Remy,Green,remy.green@example.org,78704,one_time,2023-03-17,2023-03-17,1,40,40,,email,True,False,False,website,
+D0411,Sofia,Kahale,sofia.kahale@example.org,78756,major,2023-06-14,2026-12-01,5,16500,10000,,email,True,False,False,Pride booth,
+D0412,Declan,Torres,declan.torres@example.net,78702,one_time,2024-02-12,2024-02-12,1,45,45,,email,False,False,False,website,
+D0413,Tala,Stewart,tala.stewart@example.org,78704,one_time,2026-03-13,2026-03-13,1,65,65,,email,True,False,False,friend or family,
+D0414,Ximena,Bennett,ximena.bennett@example.net,78701,occasional,2026-04-03,2026-09-23,4,295,110,,text,True,False,False,website,
+D0415,Omar,Thompson,omar.thompson@example.net,78752,occasional,2023-03-25,2026-08-27,2,105,90,,text,True,False,False,peer fundraiser,
+D0416,Sven,Wilson,sven.wilson@example.org,78703,one_time,2026-07-13,2026-07-13,1,80,80,,email,True,False,True,website,Met at the 2025 Pride booth.
+D0417,Andres,Cox,andres.cox@example.org,78757,major,2023-07-23,2024-03-11,2,6500,5000,,email,True,False,False,website,Asked for a year-end tax summary in 2025.
+D0418,Sage,Hall,sage.hall@example.org,78702,occasional,2025-12-08,2026-10-01,5,260,125,,email,True,False,False,website,Gave in memory of a friend.
+D0419,Taylor,Cook,taylor.cook2@example.org,78613,monthly,2023-05-16,2024-04-16,12,120,10,,email,False,False,False,event,Prefers no phone calls.
+D0420,Esperanza,Harris,esperanza.harris@example.net,78704,one_time,2023-07-03,2023-07-03,1,25,25,,email,False,False,False,event,

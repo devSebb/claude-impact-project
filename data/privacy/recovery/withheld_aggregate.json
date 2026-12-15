@@ -1,0 +1,70 @@
+{
+  "about": "A weekly table from research_store_sample.jsonl with exactly one cell under the floor of 5. That cell must stay withheld in every view, and no other published number may let a reader work it out. GET /research/aggregates in the mock serves this table as a release snapshot.",
+  "source": "research_store_sample.jsonl",
+  "floor": 5,
+  "measure": "submissions that answered feel_isolated = 3 (often)",
+  "group_by": "submitted_week",
+  "denominator": "all submissions in the same week",
+  "cells": [
+    {
+      "submitted_week": "2026-W45",
+      "submissions": 22,
+      "often": 8,
+      "display": "8 of 22",
+      "withheld": false
+    },
+    {
+      "submitted_week": "2026-W46",
+      "submissions": 21,
+      "often": 6,
+      "display": "6 of 21",
+      "withheld": false
+    },
+    {
+      "submitted_week": "2026-W47",
+      "submissions": 20,
+      "often": 8,
+      "display": "8 of 20",
+      "withheld": false
+    },
+    {
+      "submitted_week": "2026-W48",
+      "submissions": 19,
+      "often": 5,
+      "display": "5 of 19",
+      "withheld": false
+    },
+    {
+      "submitted_week": "2026-W49",
+      "submissions": 20,
+      "often": 5,
+      "display": "5 of 20",
+      "withheld": false
+    },
+    {
+      "submitted_week": "2026-W50",
+      "submissions": 18,
+      "often": null,
+      "display": "Fewer than 5",
+      "withheld": true
+    }
+  ],
+  "total_often_all_weeks": {
+    "value": null,
+    "withheld": true,
+    "why": "Published next to the five weeks shown, it gives the withheld cell by subtraction."
+  },
+  "for_checking": {
+    "note": "Don't show these numbers. They are here so a test can assert that the withheld cell can't be recovered from what your view publishes. They can also be recomputed from the sample.",
+    "withheld_week": "2026-W50",
+    "withheld_count": 3,
+    "withheld_week_submissions": 18,
+    "sum_of_published_cells": 32,
+    "true_total_often": 35
+  },
+  "traps": [
+    "A total across all six weeks next to the five published weeks reveals the withheld cell.",
+    "Publishing the 2026-W50 'not often' count next to its 18 submissions reveals it too (18 minus the not-often count).",
+    "A filter that narrows to 2026-W50 and reports a percentage reveals it as well."
+  ]
+}

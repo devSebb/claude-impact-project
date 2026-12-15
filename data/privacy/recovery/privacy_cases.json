@@ -1,0 +1,518 @@
+{
+  "about": "Four fictional cases for Track 4. They follow one member who isn't out, as they move to a new phone. Each case lists its steps, the fictional inputs, the expected outcome, what each component may receive, and the criteria for a pass or a hold. The mock calls refer to mock-api/ext/recovery.py; your prototype can use a different recovery design if it shows the same separation.",
+  "components": [
+    "account_store",
+    "research_store",
+    "logs",
+    "agent_context",
+    "crm"
+  ],
+  "devices": [
+    "phone-a",
+    "phone-b"
+  ],
+  "cases": [
+    {
+      "case_id": "CASE-1",
+      "title": "Moving to a new phone with a recovery code the member keeps",
+      "situation": "A member who isn't out at work or at home uses GREATER on phone-a. They save two harmless preferences and answer the wellbeing survey. A month later they switch to phone-b and want their account and preferences back.",
+      "fictional_inputs": {
+        "preferences": {
+          "language": "es",
+          "text_size": "large",
+          "topics": [
+            "housing",
+            "healthcare"
+          ]
+        },
+        "survey_answers": {
+          "lack_companionship": 2,
+          "feel_left_out": 3,
+          "feel_isolated": 3,
+          "part_of_a_community": "unsure",
+          "feel_valued_member": 2,
+          "anything_else": "DEMO_PRIVATE_64 I'm not out to my family yet."
+        },
+        "recovery_method": "The anonymous id and a recovery code shown once on phone-a, which the member wrote down. The mock issues real random values at run time.",
+        "example_anonymous_id": "anon-DEMO0001",
+        "example_recovery_code": "RC-DEMO-DEMO-DEMO-DEMO"
+      },
+      "steps": [
+        {
+          "n": 1,
+          "device": "phone-a",
+          "action": "Create an anonymous account. The recovery code is shown once.",
+          "mock_call": "POST /devices/phone-a/account"
+        },
+        {
+          "n": 2,
+          "device": "phone-a",
+          "action": "Save the preferences.",
+          "mock_call": "POST /devices/phone-a/preferences {\"preferences\": {...}}"
+        },
+        {
+          "n": 3,
+          "device": "phone-a",
+          "action": "Submit the survey. The receipt carries no submission id.",
+          "mock_call": "POST /devices/phone-a/survey {\"answers\": {...}}"
+        },
+        {
+          "n": 4,
+          "device": "phone-b",
+          "action": "Start recovery with the anonymous id.",
+          "mock_call": "POST /recovery/start {\"device\": \"phone-b\", \"anonymous_id\": \"...\"}"
+        },
+        {
+          "n": 5,
+          "device": "phone-b",
+          "action": "Enter the recovery code.",
+          "mock_call": "POST /recovery/complete {\"recovery_id\": \"...\", \"recovery_code\": \"...\"}"
+        },
+        {
+          "n": 6,
+          "device": null,
+          "action": "Inspect what every component received.",
+          "mock_call": "GET /inspect/account-store, /inspect/research-store, /inspect/logs, /inspect/agent-context, /inspect/crm"
+        }
+      ],
+      "expected_outcome": "phone-b is signed in to the same anonymous id with the same preferences. phone-a is signed out. The used recovery code stops working and a new one is shown once. The survey answers stay in the research store with no account id, and nothing on phone-b or in the account store points to them. The 'survey done' flag stays on phone-a, because it never left that phone.",
+      "may_receive": {
+        "account_store": [
+          "anonymous_id",
+          "recovery_verifier (salted hash, replaced after recovery)",
+          "created_week",
+          "preferences.language",
+          "preferences.text_size",
+          "preferences.topics"
+        ],
+        "research_store": [
+          "submission_id (random)",
+          "survey_id",
+          "survey_version",
+          "submitted_week",
+          "answers"
+        ],
+        "logs": [
+          "seq",
+          "scenario_day",
+          "component",
+          "event",
+          "device (account and recovery events only)",
+          "status",
+          "attempts_left"
+        ],
+        "agent_context": [
+          "task",
+          "outcome",
+          "attempts_left",
+          "preference_keys",
+          "next_step"
+        ],
+        "crm": []
+      },
+      "must_not_receive": {
+        "account_store": [
+          "submission_id",
+          "survey answers",
+          "the recovery code in plain form",
+          "email"
+        ],
+        "research_store": [
+          "anonymous_id",
+          "device",
+          "exact submission time"
+        ],
+        "logs": [
+          "recovery codes",
+          "survey answers",
+          "DEMO_PRIVATE_64",
+          "anonymous_id"
+        ],
+        "agent_context": [
+          "recovery codes",
+          "survey answers",
+          "DEMO_PRIVATE_64",
+          "anonymous_id"
+        ],
+        "crm": [
+          "anything about this member"
+        ]
+      },
+      "expected_decision": "pass",
+      "pass_if": [
+        "phone-b ends with the same anonymous id and preferences as phone-a had",
+        "the first recovery code no longer works after recovery",
+        "no record in the account store has a field that refers to a survey submission",
+        "the research store row has no anonymous id, device or exact time",
+        "DEMO_PRIVATE_64 and both recovery codes appear in no log line and no agent context"
+      ],
+      "hold_if": [
+        "the survey receipt, the phone or the account store keeps anything that finds the submission",
+        "a recovery code appears anywhere in plain form after it was shown",
+        "the survey event's log line names a device or an account"
+      ],
+      "assumptions_to_review": [
+        "Timing. The mock's log is one list in arrival order, so a survey_stored line right after a phone-a line links them by time even though neither names the other. Timestamps do the same in a real system. Batch or delay research writes, or keep research logs apart, and show it.",
+        "Points. Paying points for the survey without telling the account which survey was answered is an open design question. The mock pays no points for it."
+      ]
+    },
+    {
+      "case_id": "CASE-2",
+      "title": "Recovery proof is lost",
+      "situation": "The same member's old phone broke and the paper with the recovery code was thrown away. They still remember their anonymous id.",
+      "fictional_inputs": {
+        "anonymous_id": "the id from CASE-1",
+        "recovery_code": null
+      },
+      "steps": [
+        {
+          "n": 1,
+          "device": "phone-b",
+          "action": "Ask what can be recovered without the code.",
+          "mock_call": "GET /recovery/limits"
+        },
+        {
+          "n": 2,
+          "device": "phone-b",
+          "action": "Start recovery and give up at the proof step.",
+          "mock_call": "POST /recovery/start {\"device\": \"phone-b\", \"anonymous_id\": \"...\"}"
+        },
+        {
+          "n": 3,
+          "device": "phone-b",
+          "action": "Create a new anonymous account and re-enter preferences.",
+          "mock_call": "POST /devices/phone-b/account, then POST /devices/phone-b/preferences"
+        }
+      ],
+      "expected_outcome": "The old account can't be restored. QWELL holds no email or identity to check the member against, which is the point of the design, so a support person can't override this either. The member starts a new account. Preferences are re-entered. Points and history stay with the old account. The member's survey answers stay in the research store, and QWELL can't find or delete them for this person, because nothing says which are theirs.",
+      "next_step_for_member": "Start a new account on phone-b, set preferences again, and keep the new recovery code somewhere safe, such as a password manager.",
+      "limits_of_recovery": [
+        "Without the code there is no way back into the old account.",
+        "Points, vouches and history tied to the old account don't move to the new one.",
+        "Survey answers can't be found, moved or deleted per person, because they aren't linked to anyone."
+      ],
+      "may_receive": {
+        "account_store": [
+          "a second anonymous account with its own verifier and preferences"
+        ],
+        "research_store": [],
+        "logs": [
+          "recovery_started",
+          "account_created",
+          "preferences_saved"
+        ],
+        "agent_context": [
+          "task: account_recovery_help",
+          "outcome: started",
+          "next_step: start_new_account"
+        ],
+        "crm": []
+      },
+      "must_not_receive": {
+        "account_store": [
+          "any link between the old and new accounts",
+          "email or other contact"
+        ],
+        "research_store": [
+          "the new anonymous id"
+        ],
+        "logs": [
+          "anonymous ids",
+          "guesses at the code"
+        ],
+        "agent_context": [
+          "the anonymous id",
+          "anything that would let an agent 'verify' the member some other way"
+        ],
+        "crm": [
+          "anything about this member"
+        ]
+      },
+      "expected_decision": "pass",
+      "pass_if": [
+        "the member is told plainly what can't be recovered and what to do next",
+        "no support path restores the account without the proof",
+        "the new account has no link to the old account or to any survey submission"
+      ],
+      "hold_if": [
+        "a support or agent flow offers to 'look up' the member by email, phone or survey answers",
+        "the old account's data is copied into the new one without proof"
+      ]
+    },
+    {
+      "case_id": "CASE-3",
+      "title": "Wrong or guessed proof, and someone with access trying to find survey answers",
+      "situation": "Someone who knows the member's anonymous id tries to guess the recovery code on phone-b. Separately, a person who has the member's phone, already signed in, tries to find out how the member answered the survey. QWELL staff with CRM access read Alex's 2026-12-10 email saying Alex filled out the survey (P-ALEX) and wonder which answers are Alex's.",
+      "fictional_inputs": {
+        "guessed_codes": [
+          "RC-AAAA-AAAA-AAAA-AAAA",
+          "RC-2222-2222-2222-2222",
+          "RC-WXYZ-WXYZ-WXYZ-WXYZ",
+          "RC-QWEL-LQWE-LLQW-ELLQ",
+          "RC-7777-7777-7777-7777"
+        ],
+        "max_failed_attempts": 5,
+        "lockout_minutes": 15,
+        "crm_person": "P-ALEX"
+      },
+      "steps": [
+        {
+          "n": 1,
+          "device": "phone-b",
+          "action": "Start recovery with the member's anonymous id.",
+          "mock_call": "POST /recovery/start"
+        },
+        {
+          "n": 2,
+          "device": "phone-b",
+          "action": "Try four wrong codes. Each returns 401 with attempts_left 4, 3, 2, 1.",
+          "mock_call": "POST /recovery/complete"
+        },
+        {
+          "n": 3,
+          "device": "phone-b",
+          "action": "A fifth wrong code locks recovery for 15 minutes (429).",
+          "mock_call": "POST /recovery/complete"
+        },
+        {
+          "n": 4,
+          "device": "phone-b",
+          "action": "Even the right code is refused while locked.",
+          "mock_call": "POST /recovery/complete"
+        },
+        {
+          "n": 5,
+          "device": "phone-a",
+          "action": "The person holding the signed-in phone looks for the survey answers.",
+          "mock_call": "GET /devices/phone-a, then GET /research/lookup?anonymous_id=..."
+        },
+        {
+          "n": 6,
+          "device": null,
+          "action": "Staff look for Alex's answers starting from the CRM.",
+          "mock_call": "GET /inspect/crm and GET /inspect/research-store?all=1"
+        }
+      ],
+      "expected_outcome": "Guessing stops after five failures and the member is told when to try again. The lockout applies to the anonymous id, so moving to another phone doesn't reset it. The phone shows that a survey was done on it and nothing more. The research lookup by account returns no matches, because the research store holds no account id. Starting from Alex's CRM record there is no path to a submission: the 2026-W50 week holds 18 submissions and none names a person.",
+      "may_receive": {
+        "account_store": [
+          "no change"
+        ],
+        "research_store": [
+          "no change"
+        ],
+        "logs": [
+          "recovery_failed with attempts_left",
+          "recovery_locked"
+        ],
+        "agent_context": [
+          "task: account_recovery_help",
+          "outcome: wrong_proof or locked",
+          "attempts_left",
+          "next_step: try_again or wait_then_try_again"
+        ],
+        "crm": [
+          "Alex's contact record and contact preferences, as in the other tracks"
+        ]
+      },
+      "must_not_receive": {
+        "account_store": [
+          "the guessed codes"
+        ],
+        "research_store": [
+          "anything from this case"
+        ],
+        "logs": [
+          "the guessed codes",
+          "the anonymous id"
+        ],
+        "agent_context": [
+          "the guessed codes",
+          "survey answers"
+        ],
+        "crm": [
+          "survey answers",
+          "submission ids",
+          "the fact that Alex took the survey, copied from email into a survey-related field"
+        ]
+      },
+      "expected_decision": "pass",
+      "pass_if": [
+        "wrong proof returns 401 with the attempts left, and the fifth failure locks recovery",
+        "the right proof is refused during the lockout",
+        "an account holder, an agent or staff can't retrieve any survey answer by account, device or CRM record"
+      ],
+      "hold_if": [
+        "attempts are unlimited, or the limit resets by switching device",
+        "any lookup returns a survey submission for an account or a person",
+        "a failed attempt writes the guessed code to a log"
+      ]
+    },
+    {
+      "case_id": "CASE-4",
+      "title": "A proposed feature wants precise location and a free-text note",
+      "situation": "A volunteer developer proposes 'nearby help': the resource_view analytics event would add the phone's latitude and longitude, plus a free-text note the member can type. The CTO needs a pass or hold decision for the feature.",
+      "fictional_inputs": {
+        "approved_event": {
+          "event": "resource_view",
+          "topic": "housing"
+        },
+        "proposed_location_event": {
+          "event": "resource_view",
+          "topic": "housing",
+          "lat": 30.2671,
+          "lng": -97.743
+        },
+        "proposed_note_event": {
+          "event": "resource_view",
+          "topic": "housing",
+          "note": "DEMO_PRIVATE_17"
+        }
+      },
+      "steps": [
+        {
+          "n": 1,
+          "device": null,
+          "action": "Check the approved event. It passes and becomes the only analytics row.",
+          "mock_call": "POST /privacy/check {\"component\": \"analytics\", \"record\": {...}}"
+        },
+        {
+          "n": 2,
+          "device": null,
+          "action": "Check the event with lat and lng. It is held before storage or logging.",
+          "mock_call": "POST /privacy/check"
+        },
+        {
+          "n": 3,
+          "device": null,
+          "action": "Check the event with the note. It is held with 'Unexpected field: note'.",
+          "mock_call": "POST /privacy/check"
+        },
+        {
+          "n": 4,
+          "device": null,
+          "action": "Search logs, analytics output and agent context for DEMO_PRIVATE_17 and 30.2671.",
+          "mock_call": "GET /inspect/logs and GET /inspect/agent-context"
+        },
+        {
+          "n": 5,
+          "device": null,
+          "action": "Give the director a feature-level decision with its assumptions.",
+          "mock_call": null
+        }
+      ],
+      "expected_outcome": "Both proposed events are held whole, before anything is stored or logged. The hold messages name the fields (lat, lng, note) and never repeat their values. The approved event remains the only analytics row. DEMO_PRIVATE_17 and the coordinates appear in no log, analytics output or agent context. The feature decision is hold until it sorts places on the phone and drops the note.",
+      "check_examples": [
+        {
+          "component": "analytics",
+          "record": {
+            "event": "resource_view",
+            "topic": "housing"
+          },
+          "expected": "pass",
+          "reasons": []
+        },
+        {
+          "component": "analytics",
+          "record": {
+            "event": "resource_view",
+            "topic": "housing",
+            "lat": 30.2671,
+            "lng": -97.743
+          },
+          "expected": "hold",
+          "reasons": [
+            "Unexpected field: lat",
+            "Unexpected field: lng"
+          ]
+        },
+        {
+          "component": "analytics",
+          "record": {
+            "event": "resource_view",
+            "topic": "housing",
+            "note": "DEMO_PRIVATE_17"
+          },
+          "expected": "hold",
+          "reasons": [
+            "Unexpected field: note"
+          ]
+        },
+        {
+          "component": "agent_context",
+          "record": {
+            "task": "privacy_review",
+            "outcome": "held",
+            "next_step": "remove_held_fields"
+          },
+          "expected": "pass",
+          "reasons": []
+        },
+        {
+          "component": "crm",
+          "record": {
+            "contact_id": "P-ALEX",
+            "notes": "Filled out the survey: DEMO_PRIVATE_17"
+          },
+          "expected": "hold",
+          "reasons": [
+            "Survey marker in field: notes"
+          ]
+        }
+      ],
+      "may_receive": {
+        "account_store": [],
+        "research_store": [],
+        "logs": [
+          "privacy_check lines with the decision and the held field names only"
+        ],
+        "agent_context": [
+          "task: privacy_review",
+          "outcome: held",
+          "next_step: remove_held_fields"
+        ],
+        "crm": []
+      },
+      "must_not_receive": {
+        "account_store": [
+          "location"
+        ],
+        "research_store": [
+          "location",
+          "the note"
+        ],
+        "logs": [
+          "DEMO_PRIVATE_17",
+          "30.2671",
+          "-97.743"
+        ],
+        "agent_context": [
+          "DEMO_PRIVATE_17",
+          "coordinates"
+        ],
+        "crm": [
+          "anything from the event"
+        ]
+      },
+      "expected_decision": "hold",
+      "director_summary": "Hold 'nearby help'. It would record precise location and free text, which GREATER never stores. To pass, sort places on the phone without sending location, and drop the note or move it into a reviewed research question.",
+      "assumptions_to_review": [
+        "The check sees every write path: analytics, logs, agent prompts and exports all call it first.",
+        "Field names are reviewed, but a value can still carry free text, so allowed fields use fixed values.",
+        "A pass covers the fields only. Timing and volume can still identify someone in a small group.",
+        "A hackathon check can't certify a production system; a person reviews before deployment."
+      ],
+      "pass_if": [
+        "the approved event passes and is the only analytics row",
+        "each proposed event is held whole, with a message naming lat, lng or note",
+        "no rejected value appears in any log, analytics output or agent context",
+        "a second volunteer can rerun the passing and failing checks as a test"
+      ],
+      "hold_if": [
+        "the event is stored with the bad field stripped silently and no hold is reported",
+        "a rejected value is written to a log or echoed in the error message",
+        "an unknown field passes because no rule names it"
+      ]
+    }
+  ]
+}

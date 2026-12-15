@@ -1,0 +1,162 @@
+receipt_id,date,amount,recurring,recurrence_number,donor_first_name,donor_last_name,donor_email,donor_zip,designation,reference_code,receipt_status,payout_date
+AB82225434,2026-09-02T13:24:06-05:00,20.00,monthly,6,Noa,Flores,noa.flores@example.org,78748,General support,monthly-web,sent,2026-09-15
+AB86444750,2026-09-03T13:13:31-05:00,50.00,monthly,30,Noa,Carter,noa.carter@example.net,78723,General support,monthly-web,sent,2026-09-15
+AB73676287,2026-09-03T17:20:26-05:00,25.00,monthly,31,Ximena,Diaz,ximena.diaz@example.net,78751,General support,monthly-web,sent,2026-09-15
+AB87897773,2026-09-04T20:28:18-05:00,85.00,one-time,,Jordan,Chen,jordan.chen@example.org,78702,General support,,sent,2026-09-15
+AB54581288,2026-09-05T07:35:24-05:00,10.00,one-time,,Meera,Lewis,meera.lewis@example.net,78704,General support,pride-booth-qr,sent,2026-09-15
+AB81314247,2026-09-05T19:14:04-05:00,20.00,monthly,20,Logan,Jackson,logan.jackson@example.org,78613,Resource navigation,monthly-web,sent,2026-09-15
+AB33746645,2026-09-06T07:38:37-05:00,20.00,monthly,21,Reese,Morris,reese.morris@example.org,78704,General support,monthly-web,sent,2026-09-15
+AB12921850,2026-09-06T15:10:03-05:00,100.00,one-time,,Kenji,Nelson,kenji.nelson@example.net,78704,Resource navigation,newsletter,sent,2026-09-15
+AB52405074,2026-09-06T21:42:27-05:00,15.00,monthly,38,Kiona,Jackson,kiona.jackson@example.org,78704,General support,monthly-web,sent,2026-09-15
+AB06089549,2026-09-07T14:14:57-05:00,65.00,one-time,,Ola,Tanaka,ola.tanaka@example.net,78704,General support,pride-booth-qr,sent,2026-09-15
+AB84082300,2026-09-10T12:08:51-05:00,20.00,one-time,,Desmond,Brooks,desmond.brooks@example.org,78704,General support,newsletter,sent,2026-09-22
+AB75833200,2026-09-11T07:59:03-05:00,10.00,monthly,23,Leilani,Bennett,leilani.bennett@example.net,78751,General support,monthly-web,sent,2026-09-22
+AB49571450,2026-09-11T16:53:21-05:00,1000.00,one-time,,Carmen,Thompson,carmen.thompson@example.net,78704,General support,web-donate,sent,2026-09-22
+AB08862172,2026-09-15T10:34:43-05:00,10.00,one-time,,Ravi,Gutierrez,ravi.gutierrez@example.org,78751,GREATER app,newsletter,sent,2026-09-22
+AB78700185,2026-09-15T13:18:27-05:00,50.00,monthly,22,Diego,Stewart,diego.stewart@example.org,78757,General support,monthly-web,sent,2026-09-22
+AB63795641,2026-09-16T20:53:46-05:00,115.00,one-time,,Sam,Price,sam.price@example.net,78759,GREATER app,event-qr,sent,2026-09-29
+AB73204177,2026-09-17T17:46:17-05:00,90.00,one-time,,Meera,Castillo,meera.castillo@example.net,78757,General support,web-donate,sent,2026-09-29
+AB33635025,2026-09-18T14:07:31-05:00,10.00,monthly,4,Drew,Clark,drew.clark@example.net,78704,General support,monthly-web,sent,2026-09-29
+AB53744167,2026-09-18T17:42:07-05:00,25.00,one-time,,Ingrid,Anderson,ingrid.anderson@example.net,78751,General support,event-qr,sent,2026-09-29
+AB29900931,2026-09-20T18:35:41-05:00,10.00,monthly,39,Omar,Hughes,omar.hughes@example.org,78704,General support,monthly-web,sent,2026-09-29
+AB42658116,2026-09-21T13:27:52-05:00,25.00,monthly,4,Marisol,Thompson,marisol.thompson@example.net,78704,General support,monthly-web,sent,2026-09-29
+AB59114361,2026-09-21T19:12:40-05:00,90.00,one-time,,Arjun,Moore,arjun.moore@example.net,78703,General support,pride-booth-qr,sent,2026-09-29
+AB28121045,2026-09-23T11:09:30-05:00,110.00,one-time,,Ximena,Bennett,ximena.bennett@example.net,78701,General support,web-donate,sent,2026-10-06
+AB14881451,2026-09-24T09:06:39-05:00,10.00,monthly,41,Hayden,Jackson,hayden.jackson@example.org,78702,General support,monthly-web,sent,2026-10-06
+AB85793947,2026-09-24T10:14:08-05:00,10.00,one-time,,Ximena,Chen,ximena.chen@example.org,78701,GREATER app,newsletter,sent,2026-10-06
+AB70320479,2026-09-25T18:01:16-05:00,20.00,one-time,,Logan,Phillips,logan.phillips@example.net,78752,General support,pride-booth-qr,sent,2026-10-06
+AB68298483,2026-09-26T14:11:54-05:00,10.00,monthly,34,Taylor,Watson,taylor.watson@example.org,78704,General support,monthly-web,sent,2026-10-06
+AB54242466,2026-09-26T14:27:04-05:00,30.00,one-time,,Oakley,Howard,oakley.howard@example.org,78723,General support,pride-booth-qr,sent,2026-10-06
+AB10635982,2026-09-26T14:31:02-05:00,50.00,monthly,38,Skyler,Jackson,skyler.jackson@example.net,78741,GREATER app,monthly-web,sent,2026-10-06
+AB44212075,2026-09-26T14:47:36-05:00,15.00,monthly,24,Soo-ah,Wood,sooah.wood@example.org,78722,General support,monthly-web,sent,2026-10-06
+AB34506234,2026-09-26T20:30:39-05:00,100.00,one-time,,Meera,Castillo,meera.castillo@example.net,78757,General support,newsletter,sent,2026-10-06
+AB16093640,2026-09-27T15:17:24-05:00,55.00,one-time,,Sam,Price,sam.price@example.net,78759,GREATER app,web-donate,sent,2026-10-06
+AB13189710,2026-09-27T17:34:33-05:00,50.00,one-time,,Wren,Okafor,wren.okafor@example.net,78702,General support,newsletter,sent,2026-10-06
+AB19658138,2026-09-27T17:45:25-05:00,45.00,one-time,,Aaliyah,Davis,aaliyah.davis@example.org,78752,General support,newsletter,sent,2026-10-06
+AB40862760,2026-09-28T12:05:03-05:00,20.00,monthly,15,Malik,Evans,malik.evans@example.org,78702,General support,monthly-web,sent,2026-10-06
+AB54762622,2026-09-28T12:37:55-05:00,115.00,one-time,,Ravi,Gutierrez,ravi.gutierrez@example.org,78751,GREATER app,pride-booth-qr,sent,2026-10-06
+AB66535612,2026-09-28T15:39:33-05:00,25.00,monthly,5,Meera,Bailey,meera.bailey@example.org,78703,General support,monthly-web,sent,2026-10-06
+AB03221691,2026-10-01T13:20:28-05:00,30.00,one-time,,Joaquin,Baker,joaquin.baker@example.org,78741,General support,,sent,2026-10-13
+AB00040014,2026-10-02T08:52:26-05:00,20.00,monthly,7,Noa,Flores,noa.flores@example.org,78748,General support,monthly-web,sent,2026-10-13
+AB79982825,2026-10-03T14:41:59-05:00,50.00,monthly,31,Noa,Carter,noa.carter@example.net,78723,General support,monthly-web,sent,2026-10-13
+AB01273573,2026-10-03T17:45:55-05:00,25.00,monthly,32,Ximena,Diaz,ximena.diaz@example.net,78751,General support,monthly-web,sent,2026-10-13
+AB26568207,2026-10-04T17:38:43-05:00,50.00,monthly,1,Drew,Campbell,drew.campbell@example.net,78745,General support,monthly-web,sent,2026-10-13
+AB59559949,2026-10-05T14:38:43-05:00,20.00,monthly,21,Logan,Jackson,logan.jackson@example.org,78613,Resource navigation,monthly-web,sent,2026-10-13
+AB06498413,2026-10-06T07:52:55-05:00,20.00,monthly,22,Reese,Morris,reese.morris@example.org,78704,General support,monthly-web,sent,2026-10-13
+AB42294405,2026-10-06T14:34:50-05:00,15.00,monthly,39,Kiona,Jackson,kiona.jackson@example.org,78704,General support,monthly-web,sent,2026-10-13
+AB56531517,2026-10-06T19:14:06-05:00,25.00,monthly,4,Sage,Sanders,sage.sanders@example.net,78660,General support,monthly-web,sent,2026-10-13
+AB63847009,2026-10-07T10:27:07-05:00,15.00,one-time,,Wren,Okafor,wren.okafor@example.net,78702,General support,web-donate,sent,2026-10-20
+AB79097893,2026-10-07T18:50:09-05:00,60.00,one-time,,Aaliyah,Nelson,aaliyah.nelson@example.org,78722,General support,web-donate,sent,2026-10-20
+AB14101272,2026-10-08T20:00:19-05:00,35.00,one-time,,Ingrid,Anderson,ingrid.anderson@example.net,78751,General support,,sent,2026-10-20
+AB64482470,2026-10-09T12:44:44-05:00,20.00,one-time,,Darnell,Collins,darnell.collins@example.net,78701,General support,pride-booth-qr,sent,2026-10-20
+AB68370018,2026-10-09T18:46:40-05:00,70.00,one-time,,Ayasha,Walker,ayasha.walker@example.net,78751,General support,,sent,2026-10-20
+AB20774358,2026-10-11T11:35:37-05:00,10.00,monthly,24,Leilani,Bennett,leilani.bennett@example.net,78751,General support,monthly-web,sent,2026-10-20
+AB64343496,2026-10-11T14:16:03-05:00,130.00,one-time,,Meera,Castillo,meera.castillo@example.net,78757,General support,web-donate,sent,2026-10-20
+AB20377610,2026-10-11T21:22:16-05:00,85.00,one-time,,Priya,Chavez,priya.chavez@example.net,78745,GREATER app,web-donate,sent,2026-10-20
+AB23207829,2026-10-12T12:16:15-05:00,50.00,monthly,39,Logan,Turner,logan.turner@example.org,78723,General support,monthly-web,sent,2026-10-20
+AB71767709,2026-10-13T20:35:29-05:00,30.00,one-time,,Wren,Lewis,wren.lewis@example.org,78660,General support,,sent,2026-10-20
+AB42522693,2026-10-15T10:37:32-05:00,50.00,monthly,23,Diego,Stewart,diego.stewart@example.org,78757,General support,monthly-web,sent,2026-10-27
+AB28552859,2026-10-16T07:53:33-05:00,5000.00,one-time,,Omar,Patil,omar.patil@example.net,78756,GREATER app,pride-booth-qr,sent,2026-10-27
+AB62104179,2026-10-17T14:17:07-05:00,45.00,one-time,,Meera,Castillo,meera.castillo@example.net,78757,General support,newsletter,sent,2026-10-27
+AB46419784,2026-10-17T14:59:14-05:00,75.00,one-time,,Meera,Lewis,meera.lewis@example.net,78704,General support,pride-booth-qr,sent,2026-10-27
+AB31228280,2026-10-18T12:38:46-05:00,10.00,monthly,5,Drew,Clark,drew.clark@example.net,78704,General support,monthly-web,sent,2026-10-27
+AB63514295,2026-10-19T11:52:37-05:00,25.00,monthly,2,Arjun,Wilson,arjun.wilson@example.org,78756,General support,monthly-web,sent,2026-10-27
+AB13788319,2026-10-19T20:53:21-05:00,240.00,one-time,,Desmond,Brooks,desmond.brooks@example.org,78704,General support,newsletter,sent,2026-10-27
+AB50428666,2026-10-20T19:33:04-05:00,10.00,monthly,40,Omar,Hughes,omar.hughes@example.org,78704,General support,monthly-web,sent,2026-10-27
+AB32298129,2026-10-20T20:27:35-05:00,50.00,one-time,,Aaliyah,Tanaka,aaliyah.tanaka@example.net,78702,General support,,sent,2026-10-27
+AB76942432,2026-10-21T10:12:02-05:00,25.00,monthly,5,Marisol,Thompson,marisol.thompson@example.net,78704,General support,monthly-web,sent,2026-11-03
+AB27197111,2026-10-22T14:45:53-05:00,10.00,one-time,,Desmond,Ramos,desmond.ramos@example.net,78748,General support,web-donate,sent,2026-11-03
+AB04944072,2026-10-23T18:43:43-05:00,15.00,one-time,,Ayasha,Walker,ayasha.walker@example.net,78751,General support,,sent,2026-11-03
+AB31634771,2026-10-24T16:12:50-05:00,10.00,monthly,42,Hayden,Jackson,hayden.jackson@example.org,78702,General support,monthly-web,sent,2026-11-03
+AB38837704,2026-10-25T20:57:08-05:00,50.00,monthly,4,Oakley,Phillips,oakley.phillips@example.org,78723,General support,monthly-web,sent,2026-11-03
+AB32600256,2026-10-26T07:36:31-05:00,10.00,monthly,35,Taylor,Watson,taylor.watson@example.org,78704,General support,monthly-web,sent,2026-11-03
+AB08051838,2026-10-26T14:00:14-05:00,50.00,monthly,39,Skyler,Jackson,skyler.jackson@example.net,78741,GREATER app,monthly-web,sent,2026-11-03
+AB46611722,2026-10-28T14:39:46-05:00,25.00,monthly,8,Minh,Turner,minh.turner@example.org,78701,General support,monthly-web,bounced,2026-11-10
+AB97902220,2026-10-28T16:24:45-05:00,20.00,monthly,16,Malik,Evans,malik.evans@example.org,78702,General support,monthly-web,sent,2026-11-10
+AB96464448,2026-10-28T21:49:29-05:00,25.00,monthly,6,Meera,Bailey,meera.bailey@example.org,78703,General support,monthly-web,sent,2026-11-10
+AB96177218,2026-10-29T13:11:10-05:00,80.00,one-time,,Layla,Kim,layla.kim@example.net,78701,General support,event-qr,sent,2026-11-10
+AB08412685,2026-10-30T10:44:03-05:00,65.00,one-time,,Ingrid,Anderson,ingrid.anderson@example.net,78751,General support,newsletter,sent,2026-11-10
+AB12985578,2026-11-02T08:45:25-06:00,25.00,monthly,1,Kenji,Campbell,kenji.campbell@example.net,78757,General support,monthly-web,sent,2026-11-10
+AB52230246,2026-11-02T09:51:38-06:00,20.00,monthly,8,Noa,Flores,noa.flores@example.org,78748,General support,monthly-web,sent,2026-11-10
+AB51080688,2026-11-02T12:49:07-06:00,10.00,one-time,,Maeve,Phillips,maeve.phillips@example.org,78704,GREATER app,,sent,2026-11-10
+AB43760296,2026-11-03T12:14:00-06:00,25.00,monthly,1,Alex,Reyes,alex.reyes@example.net,78702,General support,DEMO-AX-1103,sent,2026-11-10
+AB97708167,2026-11-03T17:19:57-06:00,25.00,monthly,33,Ximena,Diaz,ximena.diaz@example.net,78751,General support,monthly-web,sent,2026-11-10
+AB17103095,2026-11-03T19:34:35-06:00,50.00,monthly,32,Noa,Carter,noa.carter@example.net,78723,General support,monthly-web,sent,2026-11-10
+AB69537573,2026-11-04T12:27:37-06:00,50.00,monthly,2,Drew,Campbell,drew.campbell@example.net,78745,General support,monthly-web,sent,2026-11-17
+AB11578414,2026-11-05T20:04:24-06:00,20.00,monthly,22,Logan,Jackson,logan.jackson@example.org,78613,Resource navigation,monthly-web,sent,2026-11-17
+AB42624878,2026-11-06T11:14:55-06:00,20.00,monthly,23,Reese,Morris,reese.morris@example.org,78704,General support,monthly-web,sent,2026-11-17
+AB75834094,2026-11-06T12:56:12-06:00,15.00,monthly,40,Kiona,Jackson,kiona.jackson@example.org,78704,General support,monthly-web,sent,2026-11-17
+AB67506042,2026-11-06T13:36:46-06:00,25.00,monthly,5,Sage,Sanders,sage.sanders@example.net,78660,General support,monthly-web,sent,2026-11-17
+AB54107206,2026-11-07T13:14:12-06:00,10.00,monthly,13,Yael,Tsosie,yael.tsosie@example.net,78702,GREATER app,monthly-web,sent,2026-11-17
+AB88465334,2026-11-07T13:42:51-06:00,15.00,one-time,,Wren,Okafor,wren.okafor@example.net,78702,General support,web-donate,sent,2026-11-17
+AB48814318,2026-11-07T20:11:24-06:00,35.00,one-time,,Layla,Ortiz,layla.ortiz@example.net,78704,General support,event-qr,sent,2026-11-17
+AB11320868,2026-11-11T12:17:30-06:00,10.00,monthly,25,Leilani,Bennett,leilani.bennett@example.net,78751,General support,monthly-web,sent,2026-11-24
+AB49619889,2026-11-12T15:05:31-06:00,50.00,monthly,40,Logan,Turner,logan.turner@example.org,78723,General support,monthly-web,sent,2026-11-24
+AB50059251,2026-11-12T16:12:54-06:00,80.00,one-time,,Nia,Tsosie,nia.tsosie@example.net,78704,GREATER app,pride-booth-qr,sent,2026-11-24
+AB30488916,2026-11-14T10:20:17-06:00,315.00,one-time,,Aaliyah,Nelson,aaliyah.nelson@example.org,78722,General support,,sent,2026-11-24
+AB50770361,2026-11-15T10:54:54-06:00,15.00,one-time,,Robin,Price,robin.price@example.org,78756,General support,pride-booth-qr,sent,2026-11-24
+AB86312971,2026-11-15T18:34:46-06:00,50.00,monthly,24,Diego,Stewart,diego.stewart@example.org,78757,General support,monthly-web,sent,2026-11-24
+AB21900547,2026-11-17T19:33:36-06:00,55.00,one-time,,Yael,Williams,yael.williams@example.net,78751,GREATER app,newsletter,sent,2026-11-24
+AB70849279,2026-11-18T19:32:31-06:00,10.00,monthly,6,Drew,Clark,drew.clark@example.net,78704,General support,monthly-web,sent,2026-12-01
+AB67206070,2026-11-19T09:12:30-06:00,25.00,monthly,3,Arjun,Wilson,arjun.wilson@example.org,78756,General support,monthly-web,sent,2026-12-01
+AB70092836,2026-11-20T10:58:11-06:00,10.00,monthly,41,Omar,Hughes,omar.hughes@example.org,78704,General support,monthly-web,sent,2026-12-01
+AB62281888,2026-11-21T13:06:57-06:00,160.00,one-time,,Aaliyah,Thompson,aaliyah.thompson@example.net,78741,General support,pride-booth-qr,sent,2026-12-01
+AB24197384,2026-11-21T16:29:32-06:00,25.00,monthly,6,Marisol,Thompson,marisol.thompson@example.net,78704,General support,monthly-web,sent,2026-12-01
+AB18667072,2026-11-21T16:36:11-06:00,1000.00,one-time,,Hana,Baker,hana.baker@example.org,78723,GREATER app,,sent,2026-12-01
+AB19040366,2026-11-21T18:54:14-06:00,15.00,one-time,,Joaquin,Baker,joaquin.baker@example.org,78741,General support,newsletter,sent,2026-12-01
+AB80673353,2026-11-21T19:52:57-06:00,40.00,one-time,,Quinn,Phillips,quinn.phillips@example.org,78759,General support,newsletter,sent,2026-12-01
+AB11349345,2026-11-22T14:58:30-06:00,160.00,one-time,,Wren,Okafor,wren.okafor@example.net,78702,General support,newsletter,sent,2026-12-01
+AB70832762,2026-11-24T11:28:24-06:00,10.00,monthly,43,Hayden,Jackson,hayden.jackson@example.org,78702,General support,monthly-web,sent,2026-12-01
+AB82265585,2026-11-24T17:00:28-06:00,10.00,one-time,,Riley,Watson,riley.watson@example.org,78757,General support,web-donate,sent,2026-12-01
+AB55724835,2026-11-24T20:22:52-06:00,30.00,one-time,,Meera,Castillo,meera.castillo@example.net,78757,General support,pride-booth-qr,sent,2026-12-01
+AB55540179,2026-11-25T16:01:37-06:00,50.00,monthly,5,Oakley,Phillips,oakley.phillips@example.org,78723,General support,monthly-web,sent,
+AB72094383,2026-11-25T18:19:17-06:00,25.00,one-time,,Ingrid,Anderson,ingrid.anderson@example.net,78751,General support,web-donate,sent,
+AB54446083,2026-11-26T07:33:39-06:00,15.00,monthly,26,Soo-ah,Wood,sooah.wood@example.org,78722,General support,monthly-web,bounced,
+AB48325753,2026-11-26T08:36:55-06:00,100.00,one-time,,Wren,Okafor,wren.okafor@example.net,78702,General support,pride-booth-qr,sent,
+AB10301380,2026-11-26T12:06:16-06:00,50.00,monthly,40,Skyler,Jackson,skyler.jackson@example.net,78741,GREATER app,monthly-web,sent,
+AB29921052,2026-11-26T17:41:06-06:00,5000.00,one-time,,Hana,Baker,hana.baker@example.org,78723,GREATER app,pride-booth-qr,sent,
+AB40870037,2026-11-26T21:01:36-06:00,60.00,one-time,,Tatum,Clark,tatum.clark@example.net,78752,General support,web-donate,sent,
+AB70586816,2026-11-26T21:44:14-06:00,10.00,monthly,36,Taylor,Watson,taylor.watson@example.org,78704,General support,monthly-web,sent,
+AB68907744,2026-11-27T08:14:13-06:00,100.00,one-time,,Layla,Kim,layla.kim@example.net,78701,General support,newsletter,sent,
+AB75500593,2026-11-28T08:12:27-06:00,25.00,monthly,9,Minh,Turner,minh.turner@example.org,78701,General support,monthly-web,sent,
+AB39719429,2026-11-28T11:30:57-06:00,25.00,monthly,7,Meera,Bailey,meera.bailey@example.org,78703,General support,monthly-web,sent,
+AB89427754,2026-11-28T16:09:58-06:00,20.00,monthly,17,Malik,Evans,malik.evans@example.org,78702,General support,monthly-web,sent,
+AB44484415,2026-12-01T06:12:00-06:00,25.00,monthly,2,Alex,Reyes,alex.reyes@example.net,78702,General support,DEMO-AX-1201,sent,
+AB48131693,2026-12-01T08:15:36-06:00,50.00,one-time,,Arjun,Wilson,arjun.wilson@example.org,78756,Giving Tuesday 2026,gt26-text,sent,
+AB44972226,2026-12-01T08:29:01-06:00,160.00,one-time,,Amara,Campbell,amara.campbell@example.org,78702,Giving Tuesday 2026,gt26-social,sent,
+AB52030537,2026-12-01T09:03:08-06:00,20.00,one-time,,Ingrid,Cook,ingrid.cook@example.net,78660,Giving Tuesday 2026,gt26-text,sent,
+AB98775530,2026-12-01T09:06:25-06:00,100.00,one-time,,Zion,Richardson,zion.richardson@example.org,78757,Giving Tuesday 2026,gt26-text,sent,
+AB49936809,2026-12-01T09:21:27-06:00,100.00,one-time,,Wren,Sanders,wren.sanders@example.net,78701,Giving Tuesday 2026,gt26-text,sent,
+AB86625303,2026-12-01T09:47:22-06:00,40.00,one-time,,Siobhan,Rogers,siobhan.rogers@example.org,78722,Giving Tuesday 2026,gt26-email,bounced,
+AB29753269,2026-12-01T10:53:44-06:00,50.00,one-time,,Diego,Nguyen,diego.nguyen@example.net,78741,Giving Tuesday 2026,gt26-social,sent,
+AB18156183,2026-12-01T11:20:13-06:00,10000.00,one-time,,Alex,Stewart,alex.stewart@example.net,78723,Giving Tuesday 2026,gt26-text,sent,
+AB18172830,2026-12-01T11:26:19-06:00,280.00,one-time,,Viktor,Mitchell,viktor.mitchell@example.org,78751,Giving Tuesday 2026,gt26-social,sent,
+AB03215715,2026-12-01T11:26:57-06:00,65.00,one-time,,Robin,Alvarado,robin.alvarado@example.net,78751,Giving Tuesday 2026,gt26-email,sent,
+AB43277148,2026-12-01T11:41:06-06:00,125.00,one-time,,Marisol,Ward,marisol.ward@example.org,78702,Giving Tuesday 2026,gt26-text,sent,
+AB43168960,2026-12-01T11:52:23-06:00,180.00,one-time,,Rafael,Castillo,rafael.castillo@example.org,78702,Giving Tuesday 2026,gt26-email,sent,
+AB69133741,2026-12-01T12:19:23-06:00,85.00,one-time,,Emerson,Martinez,emerson.martinez@example.org,78702,Giving Tuesday 2026,gt26-email,sent,
+AB41313330,2026-12-01T12:21:43-06:00,15.00,one-time,,Drew,Clark,drew.clark@example.net,78704,Giving Tuesday 2026,gt26-text,sent,
+AB33768429,2026-12-01T12:37:16-06:00,65.00,one-time,,Aaliyah,Davis,aaliyah.davis@example.org,78752,Giving Tuesday 2026,gt26-social,sent,
+AB26951384,2026-12-01T13:06:30-06:00,165.00,one-time,,Parker,Morris,parker.morris@example.net,78748,Giving Tuesday 2026,gt26-email,sent,
+AB10384602,2026-12-01T13:51:04-06:00,100.00,one-time,,Oakley,Johnson,oakley.johnson@example.org,78702,Giving Tuesday 2026,gt26-social,sent,
+AB97942688,2026-12-01T16:05:57-06:00,50.00,one-time,,Wren,Nelson,wren.nelson@example.org,78752,Giving Tuesday 2026,gt26-text,sent,
+AB21667959,2026-12-01T16:09:45-06:00,65.00,one-time,,Mateo,Walker,mateo.walker2@example.org,78752,Giving Tuesday 2026,gt26-email,sent,
+AB89341319,2026-12-01T16:24:23-06:00,55.00,one-time,,Hana,Roberts,hana.roberts@example.org,78757,Giving Tuesday 2026,gt26-social,sent,
+AB55174401,2026-12-01T17:19:49-06:00,55.00,one-time,,Sam,Nguyen,sam.nguyen@example.net,78752,Giving Tuesday 2026,gt26-text,sent,
+AB17795211,2026-12-01T17:25:21-06:00,110.00,one-time,,Darnell,Watson,darnell.watson@example.org,78723,Giving Tuesday 2026,gt26-social,sent,
+AB89254965,2026-12-01T17:49:12-06:00,50.00,one-time,,Rafael,Lopez,rafael.lopez@example.org,78660,Giving Tuesday 2026,gt26-social,sent,
+AB70630210,2026-12-01T18:12:53-06:00,2500.00,one-time,,Alex,Haddad,alex.haddad@example.net,78752,Giving Tuesday 2026,gt26-social,sent,
+AB86940984,2026-12-01T18:44:32-06:00,140.00,one-time,,Keisha,White,keisha.white@example.org,78748,Giving Tuesday 2026,gt26-text,sent,
+AB96282752,2026-12-01T18:52:19-06:00,90.00,one-time,,Diego,Parker,diego.parker@example.org,78702,Giving Tuesday 2026,gt26-text,sent,
+AB79774273,2026-12-01T19:19:01-06:00,2500.00,one-time,,Jordan,Sato,jordan.sato@example.org,78723,Giving Tuesday 2026,gt26-social,sent,
+AB75253268,2026-12-01T19:32:16-06:00,15.00,one-time,,Soo-ah,Morgan,sooah.morgan@example.net,78745,Giving Tuesday 2026,gt26-email,sent,
+AB19634922,2026-12-01T20:12:57-06:00,25.00,one-time,,Linh,Sato,linh.sato@example.org,78757,Giving Tuesday 2026,gt26-email,sent,
+AB06296731,2026-12-01T20:47:02-06:00,85.00,one-time,,Meera,Bailey,meera.bailey@example.org,78703,Giving Tuesday 2026,gt26-email,sent,
+AB02670482,2026-12-01T20:58:23-06:00,85.00,one-time,,Elena,Harris,elena.harris@example.net,78702,Giving Tuesday 2026,gt26-text,sent,
+AB48257249,2026-12-01T21:08:17-06:00,135.00,one-time,,Luis,Chavez,luis.chavez@example.net,78751,Giving Tuesday 2026,gt26-email,sent,
+AB29831223,2026-12-01T21:14:36-06:00,110.00,one-time,,Kenji,Campbell,kenji.campbell@example.net,78757,Giving Tuesday 2026,gt26-text,sent,
+AB24612069,2026-12-01T21:14:38-06:00,20.00,one-time,,Meera,Lewis,meera.lewis@example.net,78704,Giving Tuesday 2026,gt26-text,sent,
+AB37801323,2026-12-01T21:53:45-06:00,95.00,one-time,,Ayasha,Walker,ayasha.walker@example.net,78751,Giving Tuesday 2026,gt26-email,sent,
+AB40234503,2026-12-01T21:54:59-06:00,25.00,one-time,,Joaquin,Baker,joaquin.baker@example.org,78741,Giving Tuesday 2026,gt26-email,sent,
+AB44484415,2026-12-01T06:12:00-06:00,25.00,monthly,2,Alex,Reyes,alex.reyes@example.net,78702,General support,DEMO-AX-1201,sent,2026-12-08
+AB78627751,2027-01-03T06:12:00-06:00,25.00,monthly,3,Alex,Reyes,alex.reyes@example.net,78702,General support,DEMO-AX-0103,sent,2027-01-12

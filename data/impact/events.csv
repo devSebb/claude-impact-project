@@ -1,0 +1,36 @@
+event_id,date,type,neighborhood,headcount,volunteers,sponsor_ids,partner_place_id
+E002,2025-12-03,volunteer day,Downtown,38,2,S012;S018,
+E003,2025-12-03,research night,St. Johns,17,9,S012,
+E001,2025-12-04,community meetup,Clarksville,14,12,S012,
+E004,2026-01-07,volunteer day,Riverside,23,4,S012;S017,
+E006,2026-01-15,research night,Downtown,30,6,S011;S012;S016,
+E005,2026-01-25,partner pop-up,South Congress,21,11,S012,9ee90d1c-be51-4923-b208-fb037e6e8ee4
+E007,2026-02-13,partner pop-up,Zilker,36,2,S004;S012;S024,67c1d68b-0a02-42f7-bd30-64a29b00cd50
+E009,2026-02-18,volunteer day,Holly,28,12,S012,
+E008,2026-02-23,volunteer day,Downtown,16,5,S012,
+E010,2026-02-24,partner pop-up,Bouldin Creek,59,4,S004;S011;S012;S017;S018,f5a64bd1-7df2-4ab7-a603-f43ad169dc41
+E012,2026-03-25,volunteer day,Bouldin Creek,25,10,S010;S012;S022,
+E011,2026-03-28,community meetup,East Austin,28,2,S004;S012;S017,
+E014,2026-04-20,community meetup,Windsor Park,8,11,S012,8e669ac4-657f-4f14-9134-d00b29ac09ce
+E013,2026-04-27,community meetup,East Austin,13,2,S004;S012;S018,eb92d31e-13eb-4bea-b4b2-d9679c0ea385
+E016,2026-05-06,community meetup,Zilker,28,10,S012,
+E015,2026-05-10,partner pop-up,Brentwood,41,11,S012;S018,9a9617e0-fe5d-46fa-9180-10bc943c82bb
+E017,2026-06-04,volunteer day,East Austin,22,5,S001;S006;S008;S010;S012,
+E020,2026-06-13,partner pop-up,North Loop,57,12,S012,
+E019,2026-06-21,community meetup,Hyde Park,32,8,S012,59d85f5c-0ac8-408f-ae30-ccc51fab1d8f
+E021,2026-06-25,community meetup,Holly,34,12,S012;S020,545e1282-eb56-44d6-95d1-3a00f98e28d5
+E018,2026-06-28,community meetup,St. Johns,20,2,S012,fda4b5c3-f4d9-425f-9b33-bb1b9ffc35ea
+E023,2026-07-10,partner pop-up,Cherrywood,44,10,S002;S012,d2b5668b-8ea0-4524-913a-3981dfbd02fa
+E022,2026-07-12,volunteer day,Clarksville,15,2,S012;S014;S024,
+E024,2026-07-28,community meetup,Crestview,25,5,S001;S010;S012;S015,7e08af97-adf0-446f-b2ea-3a577306955c
+E026,2026-08-11,community meetup,Allandale,15,3,S011;S012,630f8c9c-46c6-4cc8-82d0-f143590a6dec
+E025,2026-08-12,community meetup,Riverside,29,4,S012,ffba4040-cec1-4187-a3a8-c11347ed9036
+E029,2026-09-07,community meetup,Crestview,21,7,S002;S012;S023,7e08af97-adf0-446f-b2ea-3a577306955c
+E027,2026-09-14,partner pop-up,Holly,57,5,S012;S014;S016,545e1282-eb56-44d6-95d1-3a00f98e28d5
+E028,2026-09-14,partner pop-up,Windsor Park,23,5,S008;S011;S012,e2afac66-125c-4bd5-9bd5-04c641d2eb88
+E031,2026-10-06,volunteer day,Cherrywood,34,5,S010;S012,
+E030,2026-10-23,community meetup,Mueller,23,2,S012,
+E032,2026-11-13,partner pop-up,South Congress,21,9,S012,9ee90d1c-be51-4923-b208-fb037e6e8ee4
+E033,2026-11-13,community meetup,Allandale,20,4,S012,8d6b3e95-47e0-4782-966c-e40c25997bd2
+E035,2026-11-17,community meetup,St. Johns,33,11,S005;S012,
+E034,2026-11-25,community meetup,Windsor Park,34,4,S012;S015;S020,8e669ac4-657f-4f14-9134-d00b29ac09ce

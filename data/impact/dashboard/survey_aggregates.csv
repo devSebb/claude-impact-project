@@ -1,0 +1,351 @@
+period,period_start,period_end,area,area_zips,segment,measure,n,value,unit,released,reason,data_status
+FY2026-Q1,2025-12-01,2026-02-28,Central,78701;78703;78751;78756,all_respondents,survey_loneliness_mean,167,6.34,mean score (3-9),yes,,fictional
+FY2026-Q1,2025-12-01,2026-02-28,Central,78701;78703;78751;78756,all_respondents,survey_pct_lonely,167,70.1,percent,yes,,fictional
+FY2026-Q1,2025-12-01,2026-02-28,Central,78701;78703;78751;78756,all_respondents,survey_pct_part_of_community,167,34.1,percent,yes,,fictional
+FY2026-Q1,2025-12-01,2026-02-28,Central,78701;78703;78751;78756,all_respondents,survey_pct_visited_affirming_business_30d,167,62.9,percent,yes,,fictional
+FY2026-Q1,2025-12-01,2026-02-28,Central,78701;78703;78751;78756,all_respondents,survey_pct_feel_valued,167,18.6,percent,yes,,fictional
+FY2026-Q1,2025-12-01,2026-02-28,Central,78701;78703;78751;78756,housing_insecure,survey_loneliness_mean,29,6.76,mean score (3-9),yes,,fictional
+FY2026-Q1,2025-12-01,2026-02-28,Central,78701;78703;78751;78756,housing_insecure,survey_pct_lonely,29,79.3,percent,yes,,fictional
+FY2026-Q1,2025-12-01,2026-02-28,Central,78701;78703;78751;78756,housing_insecure,survey_pct_part_of_community,29,27.6,percent,yes,,fictional
+FY2026-Q1,2025-12-01,2026-02-28,Central,78701;78703;78751;78756,housing_insecure,survey_pct_visited_affirming_business_30d,29,55.2,percent,yes,,fictional
+FY2026-Q1,2025-12-01,2026-02-28,Central,78701;78703;78751;78756,housing_insecure,survey_pct_feel_valued,29,10.3,percent,yes,,fictional
+FY2026-Q1,2025-12-01,2026-02-28,East,78702;78722;78723,all_respondents,survey_loneliness_mean,142,6.16,mean score (3-9),yes,,fictional
+FY2026-Q1,2025-12-01,2026-02-28,East,78702;78722;78723,all_respondents,survey_pct_lonely,142,61.3,percent,yes,,fictional
+FY2026-Q1,2025-12-01,2026-02-28,East,78702;78722;78723,all_respondents,survey_pct_part_of_community,142,42.3,percent,yes,,fictional
+FY2026-Q1,2025-12-01,2026-02-28,East,78702;78722;78723,all_respondents,survey_pct_visited_affirming_business_30d,142,53.5,percent,yes,,fictional
+FY2026-Q1,2025-12-01,2026-02-28,East,78702;78722;78723,all_respondents,survey_pct_feel_valued,142,13.4,percent,yes,,fictional
+FY2026-Q1,2025-12-01,2026-02-28,East,78702;78722;78723,housing_insecure,survey_loneliness_mean,27,6.33,mean score (3-9),yes,,fictional
+FY2026-Q1,2025-12-01,2026-02-28,East,78702;78722;78723,housing_insecure,survey_pct_lonely,27,66.7,percent,yes,,fictional
+FY2026-Q1,2025-12-01,2026-02-28,East,78702;78722;78723,housing_insecure,survey_pct_part_of_community,27,59.3,percent,yes,,fictional
+FY2026-Q1,2025-12-01,2026-02-28,East,78702;78722;78723,housing_insecure,survey_pct_visited_affirming_business_30d,27,48.1,percent,yes,,fictional
+FY2026-Q1,2025-12-01,2026-02-28,East,78702;78722;78723,housing_insecure,survey_pct_feel_valued,27,14.8,percent,yes,,fictional
+FY2026-Q1,2025-12-01,2026-02-28,Southeast,78741,all_respondents,survey_loneliness_mean,51,6.47,mean score (3-9),yes,,fictional
+FY2026-Q1,2025-12-01,2026-02-28,Southeast,78741,all_respondents,survey_pct_lonely,51,78.4,percent,yes,,fictional
+FY2026-Q1,2025-12-01,2026-02-28,Southeast,78741,all_respondents,survey_pct_part_of_community,51,29.4,percent,yes,,fictional
+FY2026-Q1,2025-12-01,2026-02-28,Southeast,78741,all_respondents,survey_pct_visited_affirming_business_30d,51,52.9,percent,yes,,fictional
+FY2026-Q1,2025-12-01,2026-02-28,Southeast,78741,all_respondents,survey_pct_feel_valued,51,7.8,percent,yes,,fictional
+FY2026-Q1,2025-12-01,2026-02-28,Southeast,78741,housing_insecure,survey_loneliness_mean,,,mean score (3-9),withheld,n under 10 (research release threshold),fictional
+FY2026-Q1,2025-12-01,2026-02-28,Southeast,78741,housing_insecure,survey_pct_lonely,,,percent,withheld,n under 10 (research release threshold),fictional
+FY2026-Q1,2025-12-01,2026-02-28,Southeast,78741,housing_insecure,survey_pct_part_of_community,,,percent,withheld,n under 10 (research release threshold),fictional
+FY2026-Q1,2025-12-01,2026-02-28,Southeast,78741,housing_insecure,survey_pct_visited_affirming_business_30d,,,percent,withheld,n under 10 (research release threshold),fictional
+FY2026-Q1,2025-12-01,2026-02-28,Southeast,78741,housing_insecure,survey_pct_feel_valued,,,percent,withheld,n under 10 (research release threshold),fictional
+FY2026-Q1,2025-12-01,2026-02-28,South,78704;78745;78748,all_respondents,survey_loneliness_mean,175,6.45,mean score (3-9),yes,,fictional
+FY2026-Q1,2025-12-01,2026-02-28,South,78704;78745;78748,all_respondents,survey_pct_lonely,175,72.6,percent,yes,,fictional
+FY2026-Q1,2025-12-01,2026-02-28,South,78704;78745;78748,all_respondents,survey_pct_part_of_community,175,35.4,percent,yes,,fictional
+FY2026-Q1,2025-12-01,2026-02-28,South,78704;78745;78748,all_respondents,survey_pct_visited_affirming_business_30d,175,55.4,percent,yes,,fictional
+FY2026-Q1,2025-12-01,2026-02-28,South,78704;78745;78748,all_respondents,survey_pct_feel_valued,175,14.3,percent,yes,,fictional
+FY2026-Q1,2025-12-01,2026-02-28,South,78704;78745;78748,housing_insecure,survey_loneliness_mean,32,6.91,mean score (3-9),yes,,fictional
+FY2026-Q1,2025-12-01,2026-02-28,South,78704;78745;78748,housing_insecure,survey_pct_lonely,32,84.4,percent,yes,,fictional
+FY2026-Q1,2025-12-01,2026-02-28,South,78704;78745;78748,housing_insecure,survey_pct_part_of_community,32,31.2,percent,yes,,fictional
+FY2026-Q1,2025-12-01,2026-02-28,South,78704;78745;78748,housing_insecure,survey_pct_visited_affirming_business_30d,32,46.9,percent,yes,,fictional
+FY2026-Q1,2025-12-01,2026-02-28,South,78704;78745;78748,housing_insecure,survey_pct_feel_valued,32,15.6,percent,yes,,fictional
+FY2026-Q1,2025-12-01,2026-02-28,North,78752;78753;78757;78758;78759,all_respondents,survey_loneliness_mean,197,6.51,mean score (3-9),yes,,fictional
+FY2026-Q1,2025-12-01,2026-02-28,North,78752;78753;78757;78758;78759,all_respondents,survey_pct_lonely,197,70.6,percent,yes,,fictional
+FY2026-Q1,2025-12-01,2026-02-28,North,78752;78753;78757;78758;78759,all_respondents,survey_pct_part_of_community,197,36.5,percent,yes,,fictional
+FY2026-Q1,2025-12-01,2026-02-28,North,78752;78753;78757;78758;78759,all_respondents,survey_pct_visited_affirming_business_30d,197,58.9,percent,yes,,fictional
+FY2026-Q1,2025-12-01,2026-02-28,North,78752;78753;78757;78758;78759,all_respondents,survey_pct_feel_valued,197,13.2,percent,yes,,fictional
+FY2026-Q1,2025-12-01,2026-02-28,North,78752;78753;78757;78758;78759,housing_insecure,survey_loneliness_mean,37,7.14,mean score (3-9),yes,,fictional
+FY2026-Q1,2025-12-01,2026-02-28,North,78752;78753;78757;78758;78759,housing_insecure,survey_pct_lonely,37,83.8,percent,yes,,fictional
+FY2026-Q1,2025-12-01,2026-02-28,North,78752;78753;78757;78758;78759,housing_insecure,survey_pct_part_of_community,37,37.8,percent,yes,,fictional
+FY2026-Q1,2025-12-01,2026-02-28,North,78752;78753;78757;78758;78759,housing_insecure,survey_pct_visited_affirming_business_30d,37,62.2,percent,yes,,fictional
+FY2026-Q1,2025-12-01,2026-02-28,North,78752;78753;78757;78758;78759,housing_insecure,survey_pct_feel_valued,37,13.5,percent,yes,,fictional
+FY2026-Q1,2025-12-01,2026-02-28,Northern suburbs,78613;78660;78664,all_respondents,survey_loneliness_mean,99,6.38,mean score (3-9),yes,,fictional
+FY2026-Q1,2025-12-01,2026-02-28,Northern suburbs,78613;78660;78664,all_respondents,survey_pct_lonely,99,65.7,percent,yes,,fictional
+FY2026-Q1,2025-12-01,2026-02-28,Northern suburbs,78613;78660;78664,all_respondents,survey_pct_part_of_community,99,44.4,percent,yes,,fictional
+FY2026-Q1,2025-12-01,2026-02-28,Northern suburbs,78613;78660;78664,all_respondents,survey_pct_visited_affirming_business_30d,99,47.5,percent,yes,,fictional
+FY2026-Q1,2025-12-01,2026-02-28,Northern suburbs,78613;78660;78664,all_respondents,survey_pct_feel_valued,99,12.1,percent,yes,,fictional
+FY2026-Q1,2025-12-01,2026-02-28,Northern suburbs,78613;78660;78664,housing_insecure,survey_loneliness_mean,23,7.26,mean score (3-9),yes,,fictional
+FY2026-Q1,2025-12-01,2026-02-28,Northern suburbs,78613;78660;78664,housing_insecure,survey_pct_lonely,23,87.0,percent,yes,,fictional
+FY2026-Q1,2025-12-01,2026-02-28,Northern suburbs,78613;78660;78664,housing_insecure,survey_pct_part_of_community,23,47.8,percent,yes,,fictional
+FY2026-Q1,2025-12-01,2026-02-28,Northern suburbs,78613;78660;78664,housing_insecure,survey_pct_visited_affirming_business_30d,23,43.5,percent,yes,,fictional
+FY2026-Q1,2025-12-01,2026-02-28,Northern suburbs,78613;78660;78664,housing_insecure,survey_pct_feel_valued,23,13.0,percent,yes,,fictional
+FY2026-Q1,2025-12-01,2026-02-28,All areas,78701;78703;78751;78756;78702;78722;78723;78741;78704;78745;78748;78752;78753;78757;78758;78759;78613;78660;78664,all_respondents,survey_loneliness_mean,831,6.39,mean score (3-9),yes,,fictional
+FY2026-Q1,2025-12-01,2026-02-28,All areas,78701;78703;78751;78756;78702;78722;78723;78741;78704;78745;78748;78752;78753;78757;78758;78759;78613;78660;78664,all_respondents,survey_pct_lonely,831,69.2,percent,yes,,fictional
+FY2026-Q1,2025-12-01,2026-02-28,All areas,78701;78703;78751;78756;78702;78722;78723;78741;78704;78745;78748;78752;78753;78757;78758;78759;78613;78660;78664,all_respondents,survey_pct_part_of_community,831,37.3,percent,yes,,fictional
+FY2026-Q1,2025-12-01,2026-02-28,All areas,78701;78703;78751;78756;78702;78722;78723;78741;78704;78745;78748;78752;78753;78757;78758;78759;78613;78660;78664,all_respondents,survey_pct_visited_affirming_business_30d,831,56.3,percent,yes,,fictional
+FY2026-Q1,2025-12-01,2026-02-28,All areas,78701;78703;78751;78756;78702;78722;78723;78741;78704;78745;78748;78752;78753;78757;78758;78759;78613;78660;78664,all_respondents,survey_pct_feel_valued,831,14.1,percent,yes,,fictional
+FY2026-Q1,2025-12-01,2026-02-28,All areas,78701;78703;78751;78756;78702;78722;78723;78741;78704;78745;78748;78752;78753;78757;78758;78759;78613;78660;78664,housing_insecure,survey_loneliness_mean,157,6.89,mean score (3-9),yes,,fictional
+FY2026-Q1,2025-12-01,2026-02-28,All areas,78701;78703;78751;78756;78702;78722;78723;78741;78704;78745;78748;78752;78753;78757;78758;78759;78613;78660;78664,housing_insecure,survey_pct_lonely,157,81.5,percent,yes,,fictional
+FY2026-Q1,2025-12-01,2026-02-28,All areas,78701;78703;78751;78756;78702;78722;78723;78741;78704;78745;78748;78752;78753;78757;78758;78759;78613;78660;78664,housing_insecure,survey_pct_part_of_community,157,38.2,percent,yes,,fictional
+FY2026-Q1,2025-12-01,2026-02-28,All areas,78701;78703;78751;78756;78702;78722;78723;78741;78704;78745;78748;78752;78753;78757;78758;78759;78613;78660;78664,housing_insecure,survey_pct_visited_affirming_business_30d,157,52.2,percent,yes,,fictional
+FY2026-Q1,2025-12-01,2026-02-28,All areas,78701;78703;78751;78756;78702;78722;78723;78741;78704;78745;78748;78752;78753;78757;78758;78759;78613;78660;78664,housing_insecure,survey_pct_feel_valued,157,12.7,percent,yes,,fictional
+FY2026-Q2,2026-03-01,2026-05-31,Central,78701;78703;78751;78756,all_respondents,survey_loneliness_mean,144,6.33,mean score (3-9),yes,,fictional
+FY2026-Q2,2026-03-01,2026-05-31,Central,78701;78703;78751;78756,all_respondents,survey_pct_lonely,144,66.7,percent,yes,,fictional
+FY2026-Q2,2026-03-01,2026-05-31,Central,78701;78703;78751;78756,all_respondents,survey_pct_part_of_community,144,40.3,percent,yes,,fictional
+FY2026-Q2,2026-03-01,2026-05-31,Central,78701;78703;78751;78756,all_respondents,survey_pct_visited_affirming_business_30d,144,59.7,percent,yes,,fictional
+FY2026-Q2,2026-03-01,2026-05-31,Central,78701;78703;78751;78756,all_respondents,survey_pct_feel_valued,144,10.4,percent,yes,,fictional
+FY2026-Q2,2026-03-01,2026-05-31,Central,78701;78703;78751;78756,housing_insecure,survey_loneliness_mean,31,7.26,mean score (3-9),yes,,fictional
+FY2026-Q2,2026-03-01,2026-05-31,Central,78701;78703;78751;78756,housing_insecure,survey_pct_lonely,31,83.9,percent,yes,,fictional
+FY2026-Q2,2026-03-01,2026-05-31,Central,78701;78703;78751;78756,housing_insecure,survey_pct_part_of_community,31,38.7,percent,yes,,fictional
+FY2026-Q2,2026-03-01,2026-05-31,Central,78701;78703;78751;78756,housing_insecure,survey_pct_visited_affirming_business_30d,31,51.6,percent,yes,,fictional
+FY2026-Q2,2026-03-01,2026-05-31,Central,78701;78703;78751;78756,housing_insecure,survey_pct_feel_valued,31,6.5,percent,yes,,fictional
+FY2026-Q2,2026-03-01,2026-05-31,East,78702;78722;78723,all_respondents,survey_loneliness_mean,130,6.54,mean score (3-9),yes,,fictional
+FY2026-Q2,2026-03-01,2026-05-31,East,78702;78722;78723,all_respondents,survey_pct_lonely,130,74.6,percent,yes,,fictional
+FY2026-Q2,2026-03-01,2026-05-31,East,78702;78722;78723,all_respondents,survey_pct_part_of_community,130,51.5,percent,yes,,fictional
+FY2026-Q2,2026-03-01,2026-05-31,East,78702;78722;78723,all_respondents,survey_pct_visited_affirming_business_30d,130,65.4,percent,yes,,fictional
+FY2026-Q2,2026-03-01,2026-05-31,East,78702;78722;78723,all_respondents,survey_pct_feel_valued,130,12.3,percent,yes,,fictional
+FY2026-Q2,2026-03-01,2026-05-31,East,78702;78722;78723,housing_insecure,survey_loneliness_mean,27,7.07,mean score (3-9),yes,,fictional
+FY2026-Q2,2026-03-01,2026-05-31,East,78702;78722;78723,housing_insecure,survey_pct_lonely,27,85.2,percent,yes,,fictional
+FY2026-Q2,2026-03-01,2026-05-31,East,78702;78722;78723,housing_insecure,survey_pct_part_of_community,27,48.1,percent,yes,,fictional
+FY2026-Q2,2026-03-01,2026-05-31,East,78702;78722;78723,housing_insecure,survey_pct_visited_affirming_business_30d,27,55.6,percent,yes,,fictional
+FY2026-Q2,2026-03-01,2026-05-31,East,78702;78722;78723,housing_insecure,survey_pct_feel_valued,27,14.8,percent,yes,,fictional
+FY2026-Q2,2026-03-01,2026-05-31,Southeast,78741,all_respondents,survey_loneliness_mean,54,6.61,mean score (3-9),yes,,fictional
+FY2026-Q2,2026-03-01,2026-05-31,Southeast,78741,all_respondents,survey_pct_lonely,54,77.8,percent,yes,,fictional
+FY2026-Q2,2026-03-01,2026-05-31,Southeast,78741,all_respondents,survey_pct_part_of_community,54,37.0,percent,yes,,fictional
+FY2026-Q2,2026-03-01,2026-05-31,Southeast,78741,all_respondents,survey_pct_visited_affirming_business_30d,54,38.9,percent,yes,,fictional
+FY2026-Q2,2026-03-01,2026-05-31,Southeast,78741,all_respondents,survey_pct_feel_valued,54,16.7,percent,yes,,fictional
+FY2026-Q2,2026-03-01,2026-05-31,Southeast,78741,housing_insecure,survey_loneliness_mean,17,7.71,mean score (3-9),yes,,fictional
+FY2026-Q2,2026-03-01,2026-05-31,Southeast,78741,housing_insecure,survey_pct_lonely,17,88.2,percent,yes,,fictional
+FY2026-Q2,2026-03-01,2026-05-31,Southeast,78741,housing_insecure,survey_pct_part_of_community,17,23.5,percent,yes,,fictional
+FY2026-Q2,2026-03-01,2026-05-31,Southeast,78741,housing_insecure,survey_pct_visited_affirming_business_30d,17,47.1,percent,yes,,fictional
+FY2026-Q2,2026-03-01,2026-05-31,Southeast,78741,housing_insecure,survey_pct_feel_valued,17,0.0,percent,yes,,fictional
+FY2026-Q2,2026-03-01,2026-05-31,South,78704;78745;78748,all_respondents,survey_loneliness_mean,175,6.38,mean score (3-9),yes,,fictional
+FY2026-Q2,2026-03-01,2026-05-31,South,78704;78745;78748,all_respondents,survey_pct_lonely,175,70.3,percent,yes,,fictional
+FY2026-Q2,2026-03-01,2026-05-31,South,78704;78745;78748,all_respondents,survey_pct_part_of_community,175,41.1,percent,yes,,fictional
+FY2026-Q2,2026-03-01,2026-05-31,South,78704;78745;78748,all_respondents,survey_pct_visited_affirming_business_30d,175,48.6,percent,yes,,fictional
+FY2026-Q2,2026-03-01,2026-05-31,South,78704;78745;78748,all_respondents,survey_pct_feel_valued,175,18.3,percent,yes,,fictional
+FY2026-Q2,2026-03-01,2026-05-31,South,78704;78745;78748,housing_insecure,survey_loneliness_mean,35,6.94,mean score (3-9),yes,,fictional
+FY2026-Q2,2026-03-01,2026-05-31,South,78704;78745;78748,housing_insecure,survey_pct_lonely,35,88.6,percent,yes,,fictional
+FY2026-Q2,2026-03-01,2026-05-31,South,78704;78745;78748,housing_insecure,survey_pct_part_of_community,35,28.6,percent,yes,,fictional
+FY2026-Q2,2026-03-01,2026-05-31,South,78704;78745;78748,housing_insecure,survey_pct_visited_affirming_business_30d,35,62.9,percent,yes,,fictional
+FY2026-Q2,2026-03-01,2026-05-31,South,78704;78745;78748,housing_insecure,survey_pct_feel_valued,35,25.7,percent,yes,,fictional
+FY2026-Q2,2026-03-01,2026-05-31,North,78752;78753;78757;78758;78759,all_respondents,survey_loneliness_mean,189,6.66,mean score (3-9),yes,,fictional
+FY2026-Q2,2026-03-01,2026-05-31,North,78752;78753;78757;78758;78759,all_respondents,survey_pct_lonely,189,76.7,percent,yes,,fictional
+FY2026-Q2,2026-03-01,2026-05-31,North,78752;78753;78757;78758;78759,all_respondents,survey_pct_part_of_community,189,32.3,percent,yes,,fictional
+FY2026-Q2,2026-03-01,2026-05-31,North,78752;78753;78757;78758;78759,all_respondents,survey_pct_visited_affirming_business_30d,189,56.6,percent,yes,,fictional
+FY2026-Q2,2026-03-01,2026-05-31,North,78752;78753;78757;78758;78759,all_respondents,survey_pct_feel_valued,189,10.1,percent,yes,,fictional
+FY2026-Q2,2026-03-01,2026-05-31,North,78752;78753;78757;78758;78759,housing_insecure,survey_loneliness_mean,33,7.27,mean score (3-9),yes,,fictional
+FY2026-Q2,2026-03-01,2026-05-31,North,78752;78753;78757;78758;78759,housing_insecure,survey_pct_lonely,33,84.8,percent,yes,,fictional
+FY2026-Q2,2026-03-01,2026-05-31,North,78752;78753;78757;78758;78759,housing_insecure,survey_pct_part_of_community,33,36.4,percent,yes,,fictional
+FY2026-Q2,2026-03-01,2026-05-31,North,78752;78753;78757;78758;78759,housing_insecure,survey_pct_visited_affirming_business_30d,33,66.7,percent,yes,,fictional
+FY2026-Q2,2026-03-01,2026-05-31,North,78752;78753;78757;78758;78759,housing_insecure,survey_pct_feel_valued,33,15.2,percent,yes,,fictional
+FY2026-Q2,2026-03-01,2026-05-31,Northern suburbs,78613;78660;78664,all_respondents,survey_loneliness_mean,87,6.74,mean score (3-9),yes,,fictional
+FY2026-Q2,2026-03-01,2026-05-31,Northern suburbs,78613;78660;78664,all_respondents,survey_pct_lonely,87,78.2,percent,yes,,fictional
+FY2026-Q2,2026-03-01,2026-05-31,Northern suburbs,78613;78660;78664,all_respondents,survey_pct_part_of_community,87,33.3,percent,yes,,fictional
+FY2026-Q2,2026-03-01,2026-05-31,Northern suburbs,78613;78660;78664,all_respondents,survey_pct_visited_affirming_business_30d,87,55.2,percent,yes,,fictional
+FY2026-Q2,2026-03-01,2026-05-31,Northern suburbs,78613;78660;78664,all_respondents,survey_pct_feel_valued,87,5.7,percent,yes,,fictional
+FY2026-Q2,2026-03-01,2026-05-31,Northern suburbs,78613;78660;78664,housing_insecure,survey_loneliness_mean,18,7.00,mean score (3-9),yes,,fictional
+FY2026-Q2,2026-03-01,2026-05-31,Northern suburbs,78613;78660;78664,housing_insecure,survey_pct_lonely,18,88.9,percent,yes,,fictional
+FY2026-Q2,2026-03-01,2026-05-31,Northern suburbs,78613;78660;78664,housing_insecure,survey_pct_part_of_community,18,27.8,percent,yes,,fictional
+FY2026-Q2,2026-03-01,2026-05-31,Northern suburbs,78613;78660;78664,housing_insecure,survey_pct_visited_affirming_business_30d,18,55.6,percent,yes,,fictional
+FY2026-Q2,2026-03-01,2026-05-31,Northern suburbs,78613;78660;78664,housing_insecure,survey_pct_feel_valued,18,0.0,percent,yes,,fictional
+FY2026-Q2,2026-03-01,2026-05-31,All areas,78701;78703;78751;78756;78702;78722;78723;78741;78704;78745;78748;78752;78753;78757;78758;78759;78613;78660;78664,all_respondents,survey_loneliness_mean,779,6.52,mean score (3-9),yes,,fictional
+FY2026-Q2,2026-03-01,2026-05-31,All areas,78701;78703;78751;78756;78702;78722;78723;78741;78704;78745;78748;78752;78753;78757;78758;78759;78613;78660;78664,all_respondents,survey_pct_lonely,779,73.3,percent,yes,,fictional
+FY2026-Q2,2026-03-01,2026-05-31,All areas,78701;78703;78751;78756;78702;78722;78723;78741;78704;78745;78748;78752;78753;78757;78758;78759;78613;78660;78664,all_respondents,survey_pct_part_of_community,779,39.4,percent,yes,,fictional
+FY2026-Q2,2026-03-01,2026-05-31,All areas,78701;78703;78751;78756;78702;78722;78723;78741;78704;78745;78748;78752;78753;78757;78758;78759;78613;78660;78664,all_respondents,survey_pct_visited_affirming_business_30d,779,55.5,percent,yes,,fictional
+FY2026-Q2,2026-03-01,2026-05-31,All areas,78701;78703;78751;78756;78702;78722;78723;78741;78704;78745;78748;78752;78753;78757;78758;78759;78613;78660;78664,all_respondents,survey_pct_feel_valued,779,12.3,percent,yes,,fictional
+FY2026-Q2,2026-03-01,2026-05-31,All areas,78701;78703;78751;78756;78702;78722;78723;78741;78704;78745;78748;78752;78753;78757;78758;78759;78613;78660;78664,housing_insecure,survey_loneliness_mean,161,7.18,mean score (3-9),yes,,fictional
+FY2026-Q2,2026-03-01,2026-05-31,All areas,78701;78703;78751;78756;78702;78722;78723;78741;78704;78745;78748;78752;78753;78757;78758;78759;78613;78660;78664,housing_insecure,survey_pct_lonely,161,86.3,percent,yes,,fictional
+FY2026-Q2,2026-03-01,2026-05-31,All areas,78701;78703;78751;78756;78702;78722;78723;78741;78704;78745;78748;78752;78753;78757;78758;78759;78613;78660;78664,housing_insecure,survey_pct_part_of_community,161,34.8,percent,yes,,fictional
+FY2026-Q2,2026-03-01,2026-05-31,All areas,78701;78703;78751;78756;78702;78722;78723;78741;78704;78745;78748;78752;78753;78757;78758;78759;78613;78660;78664,housing_insecure,survey_pct_visited_affirming_business_30d,161,57.8,percent,yes,,fictional
+FY2026-Q2,2026-03-01,2026-05-31,All areas,78701;78703;78751;78756;78702;78722;78723;78741;78704;78745;78748;78752;78753;78757;78758;78759;78613;78660;78664,housing_insecure,survey_pct_feel_valued,161,12.4,percent,yes,,fictional
+FY2026-Q3,2026-06-01,2026-08-31,Central,78701;78703;78751;78756,all_respondents,survey_loneliness_mean,132,6.37,mean score (3-9),yes,,fictional
+FY2026-Q3,2026-06-01,2026-08-31,Central,78701;78703;78751;78756,all_respondents,survey_pct_lonely,132,74.2,percent,yes,,fictional
+FY2026-Q3,2026-06-01,2026-08-31,Central,78701;78703;78751;78756,all_respondents,survey_pct_part_of_community,132,40.2,percent,yes,,fictional
+FY2026-Q3,2026-06-01,2026-08-31,Central,78701;78703;78751;78756,all_respondents,survey_pct_visited_affirming_business_30d,132,53.8,percent,yes,,fictional
+FY2026-Q3,2026-06-01,2026-08-31,Central,78701;78703;78751;78756,all_respondents,survey_pct_feel_valued,132,9.1,percent,yes,,fictional
+FY2026-Q3,2026-06-01,2026-08-31,Central,78701;78703;78751;78756,housing_insecure,survey_loneliness_mean,21,6.52,mean score (3-9),yes,,fictional
+FY2026-Q3,2026-06-01,2026-08-31,Central,78701;78703;78751;78756,housing_insecure,survey_pct_lonely,21,76.2,percent,yes,,fictional
+FY2026-Q3,2026-06-01,2026-08-31,Central,78701;78703;78751;78756,housing_insecure,survey_pct_part_of_community,21,38.1,percent,yes,,fictional
+FY2026-Q3,2026-06-01,2026-08-31,Central,78701;78703;78751;78756,housing_insecure,survey_pct_visited_affirming_business_30d,21,66.7,percent,yes,,fictional
+FY2026-Q3,2026-06-01,2026-08-31,Central,78701;78703;78751;78756,housing_insecure,survey_pct_feel_valued,21,14.3,percent,yes,,fictional
+FY2026-Q3,2026-06-01,2026-08-31,East,78702;78722;78723,all_respondents,survey_loneliness_mean,155,6.43,mean score (3-9),yes,,fictional
+FY2026-Q3,2026-06-01,2026-08-31,East,78702;78722;78723,all_respondents,survey_pct_lonely,155,71.6,percent,yes,,fictional
+FY2026-Q3,2026-06-01,2026-08-31,East,78702;78722;78723,all_respondents,survey_pct_part_of_community,155,36.1,percent,yes,,fictional
+FY2026-Q3,2026-06-01,2026-08-31,East,78702;78722;78723,all_respondents,survey_pct_visited_affirming_business_30d,155,52.9,percent,yes,,fictional
+FY2026-Q3,2026-06-01,2026-08-31,East,78702;78722;78723,all_respondents,survey_pct_feel_valued,155,9.7,percent,yes,,fictional
+FY2026-Q3,2026-06-01,2026-08-31,East,78702;78722;78723,housing_insecure,survey_loneliness_mean,26,7.15,mean score (3-9),yes,,fictional
+FY2026-Q3,2026-06-01,2026-08-31,East,78702;78722;78723,housing_insecure,survey_pct_lonely,26,76.9,percent,yes,,fictional
+FY2026-Q3,2026-06-01,2026-08-31,East,78702;78722;78723,housing_insecure,survey_pct_part_of_community,26,30.8,percent,yes,,fictional
+FY2026-Q3,2026-06-01,2026-08-31,East,78702;78722;78723,housing_insecure,survey_pct_visited_affirming_business_30d,26,46.2,percent,yes,,fictional
+FY2026-Q3,2026-06-01,2026-08-31,East,78702;78722;78723,housing_insecure,survey_pct_feel_valued,26,7.7,percent,yes,,fictional
+FY2026-Q3,2026-06-01,2026-08-31,Southeast,78741,all_respondents,survey_loneliness_mean,55,6.02,mean score (3-9),yes,,fictional
+FY2026-Q3,2026-06-01,2026-08-31,Southeast,78741,all_respondents,survey_pct_lonely,55,60.0,percent,yes,,fictional
+FY2026-Q3,2026-06-01,2026-08-31,Southeast,78741,all_respondents,survey_pct_part_of_community,55,54.5,percent,yes,,fictional
+FY2026-Q3,2026-06-01,2026-08-31,Southeast,78741,all_respondents,survey_pct_visited_affirming_business_30d,55,52.7,percent,yes,,fictional
+FY2026-Q3,2026-06-01,2026-08-31,Southeast,78741,all_respondents,survey_pct_feel_valued,55,12.7,percent,yes,,fictional
+FY2026-Q3,2026-06-01,2026-08-31,Southeast,78741,housing_insecure,survey_loneliness_mean,13,6.15,mean score (3-9),yes,,fictional
+FY2026-Q3,2026-06-01,2026-08-31,Southeast,78741,housing_insecure,survey_pct_lonely,13,61.5,percent,yes,,fictional
+FY2026-Q3,2026-06-01,2026-08-31,Southeast,78741,housing_insecure,survey_pct_part_of_community,13,61.5,percent,yes,,fictional
+FY2026-Q3,2026-06-01,2026-08-31,Southeast,78741,housing_insecure,survey_pct_visited_affirming_business_30d,13,69.2,percent,yes,,fictional
+FY2026-Q3,2026-06-01,2026-08-31,Southeast,78741,housing_insecure,survey_pct_feel_valued,13,0.0,percent,yes,,fictional
+FY2026-Q3,2026-06-01,2026-08-31,South,78704;78745;78748,all_respondents,survey_loneliness_mean,131,6.51,mean score (3-9),yes,,fictional
+FY2026-Q3,2026-06-01,2026-08-31,South,78704;78745;78748,all_respondents,survey_pct_lonely,131,72.5,percent,yes,,fictional
+FY2026-Q3,2026-06-01,2026-08-31,South,78704;78745;78748,all_respondents,survey_pct_part_of_community,131,36.6,percent,yes,,fictional
+FY2026-Q3,2026-06-01,2026-08-31,South,78704;78745;78748,all_respondents,survey_pct_visited_affirming_business_30d,131,58.0,percent,yes,,fictional
+FY2026-Q3,2026-06-01,2026-08-31,South,78704;78745;78748,all_respondents,survey_pct_feel_valued,131,9.9,percent,yes,,fictional
+FY2026-Q3,2026-06-01,2026-08-31,South,78704;78745;78748,housing_insecure,survey_loneliness_mean,31,6.87,mean score (3-9),yes,,fictional
+FY2026-Q3,2026-06-01,2026-08-31,South,78704;78745;78748,housing_insecure,survey_pct_lonely,31,80.6,percent,yes,,fictional
+FY2026-Q3,2026-06-01,2026-08-31,South,78704;78745;78748,housing_insecure,survey_pct_part_of_community,31,41.9,percent,yes,,fictional
+FY2026-Q3,2026-06-01,2026-08-31,South,78704;78745;78748,housing_insecure,survey_pct_visited_affirming_business_30d,31,71.0,percent,yes,,fictional
+FY2026-Q3,2026-06-01,2026-08-31,South,78704;78745;78748,housing_insecure,survey_pct_feel_valued,31,6.5,percent,yes,,fictional
+FY2026-Q3,2026-06-01,2026-08-31,North,78752;78753;78757;78758;78759,all_respondents,survey_loneliness_mean,208,6.62,mean score (3-9),yes,,fictional
+FY2026-Q3,2026-06-01,2026-08-31,North,78752;78753;78757;78758;78759,all_respondents,survey_pct_lonely,208,76.9,percent,yes,,fictional
+FY2026-Q3,2026-06-01,2026-08-31,North,78752;78753;78757;78758;78759,all_respondents,survey_pct_part_of_community,208,39.4,percent,yes,,fictional
+FY2026-Q3,2026-06-01,2026-08-31,North,78752;78753;78757;78758;78759,all_respondents,survey_pct_visited_affirming_business_30d,208,55.8,percent,yes,,fictional
+FY2026-Q3,2026-06-01,2026-08-31,North,78752;78753;78757;78758;78759,all_respondents,survey_pct_feel_valued,208,13.5,percent,yes,,fictional
+FY2026-Q3,2026-06-01,2026-08-31,North,78752;78753;78757;78758;78759,housing_insecure,survey_loneliness_mean,51,7.35,mean score (3-9),yes,,fictional
+FY2026-Q3,2026-06-01,2026-08-31,North,78752;78753;78757;78758;78759,housing_insecure,survey_pct_lonely,51,86.3,percent,yes,,fictional
+FY2026-Q3,2026-06-01,2026-08-31,North,78752;78753;78757;78758;78759,housing_insecure,survey_pct_part_of_community,51,27.5,percent,yes,,fictional
+FY2026-Q3,2026-06-01,2026-08-31,North,78752;78753;78757;78758;78759,housing_insecure,survey_pct_visited_affirming_business_30d,51,64.7,percent,yes,,fictional
+FY2026-Q3,2026-06-01,2026-08-31,North,78752;78753;78757;78758;78759,housing_insecure,survey_pct_feel_valued,51,5.9,percent,yes,,fictional
+FY2026-Q3,2026-06-01,2026-08-31,Northern suburbs,78613;78660;78664,all_respondents,survey_loneliness_mean,87,6.44,mean score (3-9),yes,,fictional
+FY2026-Q3,2026-06-01,2026-08-31,Northern suburbs,78613;78660;78664,all_respondents,survey_pct_lonely,87,70.1,percent,yes,,fictional
+FY2026-Q3,2026-06-01,2026-08-31,Northern suburbs,78613;78660;78664,all_respondents,survey_pct_part_of_community,87,37.9,percent,yes,,fictional
+FY2026-Q3,2026-06-01,2026-08-31,Northern suburbs,78613;78660;78664,all_respondents,survey_pct_visited_affirming_business_30d,87,51.7,percent,yes,,fictional
+FY2026-Q3,2026-06-01,2026-08-31,Northern suburbs,78613;78660;78664,all_respondents,survey_pct_feel_valued,87,18.4,percent,yes,,fictional
+FY2026-Q3,2026-06-01,2026-08-31,Northern suburbs,78613;78660;78664,housing_insecure,survey_loneliness_mean,17,7.18,mean score (3-9),yes,,fictional
+FY2026-Q3,2026-06-01,2026-08-31,Northern suburbs,78613;78660;78664,housing_insecure,survey_pct_lonely,17,94.1,percent,yes,,fictional
+FY2026-Q3,2026-06-01,2026-08-31,Northern suburbs,78613;78660;78664,housing_insecure,survey_pct_part_of_community,17,29.4,percent,yes,,fictional
+FY2026-Q3,2026-06-01,2026-08-31,Northern suburbs,78613;78660;78664,housing_insecure,survey_pct_visited_affirming_business_30d,17,52.9,percent,yes,,fictional
+FY2026-Q3,2026-06-01,2026-08-31,Northern suburbs,78613;78660;78664,housing_insecure,survey_pct_feel_valued,17,29.4,percent,yes,,fictional
+FY2026-Q3,2026-06-01,2026-08-31,All areas,78701;78703;78751;78756;78702;78722;78723;78741;78704;78745;78748;78752;78753;78757;78758;78759;78613;78660;78664,all_respondents,survey_loneliness_mean,768,6.46,mean score (3-9),yes,,fictional
+FY2026-Q3,2026-06-01,2026-08-31,All areas,78701;78703;78751;78756;78702;78722;78723;78741;78704;78745;78748;78752;78753;78757;78758;78759;78613;78660;78664,all_respondents,survey_pct_lonely,768,72.7,percent,yes,,fictional
+FY2026-Q3,2026-06-01,2026-08-31,All areas,78701;78703;78751;78756;78702;78722;78723;78741;78704;78745;78748;78752;78753;78757;78758;78759;78613;78660;78664,all_respondents,survey_pct_part_of_community,768,39.3,percent,yes,,fictional
+FY2026-Q3,2026-06-01,2026-08-31,All areas,78701;78703;78751;78756;78702;78722;78723;78741;78704;78745;78748;78752;78753;78757;78758;78759;78613;78660;78664,all_respondents,survey_pct_visited_affirming_business_30d,768,54.6,percent,yes,,fictional
+FY2026-Q3,2026-06-01,2026-08-31,All areas,78701;78703;78751;78756;78702;78722;78723;78741;78704;78745;78748;78752;78753;78757;78758;78759;78613;78660;78664,all_respondents,survey_pct_feel_valued,768,11.8,percent,yes,,fictional
+FY2026-Q3,2026-06-01,2026-08-31,All areas,78701;78703;78751;78756;78702;78722;78723;78741;78704;78745;78748;78752;78753;78757;78758;78759;78613;78660;78664,housing_insecure,survey_loneliness_mean,159,7.00,mean score (3-9),yes,,fictional
+FY2026-Q3,2026-06-01,2026-08-31,All areas,78701;78703;78751;78756;78702;78722;78723;78741;78704;78745;78748;78752;78753;78757;78758;78759;78613;78660;78664,housing_insecure,survey_pct_lonely,159,81.1,percent,yes,,fictional
+FY2026-Q3,2026-06-01,2026-08-31,All areas,78701;78703;78751;78756;78702;78722;78723;78741;78704;78745;78748;78752;78753;78757;78758;78759;78613;78660;78664,housing_insecure,survey_pct_part_of_community,159,35.2,percent,yes,,fictional
+FY2026-Q3,2026-06-01,2026-08-31,All areas,78701;78703;78751;78756;78702;78722;78723;78741;78704;78745;78748;78752;78753;78757;78758;78759;78613;78660;78664,housing_insecure,survey_pct_visited_affirming_business_30d,159,62.3,percent,yes,,fictional
+FY2026-Q3,2026-06-01,2026-08-31,All areas,78701;78703;78751;78756;78702;78722;78723;78741;78704;78745;78748;78752;78753;78757;78758;78759;78613;78660;78664,housing_insecure,survey_pct_feel_valued,159,9.4,percent,yes,,fictional
+FY2026-Q4,2026-09-01,2026-11-30,Central,78701;78703;78751;78756,all_respondents,survey_loneliness_mean,159,6.57,mean score (3-9),yes,,fictional
+FY2026-Q4,2026-09-01,2026-11-30,Central,78701;78703;78751;78756,all_respondents,survey_pct_lonely,159,74.2,percent,yes,,fictional
+FY2026-Q4,2026-09-01,2026-11-30,Central,78701;78703;78751;78756,all_respondents,survey_pct_part_of_community,159,38.4,percent,yes,,fictional
+FY2026-Q4,2026-09-01,2026-11-30,Central,78701;78703;78751;78756,all_respondents,survey_pct_visited_affirming_business_30d,159,55.3,percent,yes,,fictional
+FY2026-Q4,2026-09-01,2026-11-30,Central,78701;78703;78751;78756,all_respondents,survey_pct_feel_valued,159,10.7,percent,yes,,fictional
+FY2026-Q4,2026-09-01,2026-11-30,Central,78701;78703;78751;78756,housing_insecure,survey_loneliness_mean,40,7.20,mean score (3-9),yes,,fictional
+FY2026-Q4,2026-09-01,2026-11-30,Central,78701;78703;78751;78756,housing_insecure,survey_pct_lonely,40,90.0,percent,yes,,fictional
+FY2026-Q4,2026-09-01,2026-11-30,Central,78701;78703;78751;78756,housing_insecure,survey_pct_part_of_community,40,37.5,percent,yes,,fictional
+FY2026-Q4,2026-09-01,2026-11-30,Central,78701;78703;78751;78756,housing_insecure,survey_pct_visited_affirming_business_30d,40,57.5,percent,yes,,fictional
+FY2026-Q4,2026-09-01,2026-11-30,Central,78701;78703;78751;78756,housing_insecure,survey_pct_feel_valued,40,17.5,percent,yes,,fictional
+FY2026-Q4,2026-09-01,2026-11-30,East,78702;78722;78723,all_respondents,survey_loneliness_mean,127,6.52,mean score (3-9),yes,,fictional
+FY2026-Q4,2026-09-01,2026-11-30,East,78702;78722;78723,all_respondents,survey_pct_lonely,127,74.0,percent,yes,,fictional
+FY2026-Q4,2026-09-01,2026-11-30,East,78702;78722;78723,all_respondents,survey_pct_part_of_community,127,40.2,percent,yes,,fictional
+FY2026-Q4,2026-09-01,2026-11-30,East,78702;78722;78723,all_respondents,survey_pct_visited_affirming_business_30d,127,52.8,percent,yes,,fictional
+FY2026-Q4,2026-09-01,2026-11-30,East,78702;78722;78723,all_respondents,survey_pct_feel_valued,127,15.7,percent,yes,,fictional
+FY2026-Q4,2026-09-01,2026-11-30,East,78702;78722;78723,housing_insecure,survey_loneliness_mean,31,6.90,mean score (3-9),yes,,fictional
+FY2026-Q4,2026-09-01,2026-11-30,East,78702;78722;78723,housing_insecure,survey_pct_lonely,31,80.6,percent,yes,,fictional
+FY2026-Q4,2026-09-01,2026-11-30,East,78702;78722;78723,housing_insecure,survey_pct_part_of_community,31,45.2,percent,yes,,fictional
+FY2026-Q4,2026-09-01,2026-11-30,East,78702;78722;78723,housing_insecure,survey_pct_visited_affirming_business_30d,31,51.6,percent,yes,,fictional
+FY2026-Q4,2026-09-01,2026-11-30,East,78702;78722;78723,housing_insecure,survey_pct_feel_valued,31,12.9,percent,yes,,fictional
+FY2026-Q4,2026-09-01,2026-11-30,Southeast,78741,all_respondents,survey_loneliness_mean,61,6.28,mean score (3-9),yes,,fictional
+FY2026-Q4,2026-09-01,2026-11-30,Southeast,78741,all_respondents,survey_pct_lonely,61,72.1,percent,yes,,fictional
+FY2026-Q4,2026-09-01,2026-11-30,Southeast,78741,all_respondents,survey_pct_part_of_community,61,36.1,percent,yes,,fictional
+FY2026-Q4,2026-09-01,2026-11-30,Southeast,78741,all_respondents,survey_pct_visited_affirming_business_30d,61,42.6,percent,yes,,fictional
+FY2026-Q4,2026-09-01,2026-11-30,Southeast,78741,all_respondents,survey_pct_feel_valued,61,18.0,percent,yes,,fictional
+FY2026-Q4,2026-09-01,2026-11-30,Southeast,78741,housing_insecure,survey_loneliness_mean,13,6.62,mean score (3-9),yes,,fictional
+FY2026-Q4,2026-09-01,2026-11-30,Southeast,78741,housing_insecure,survey_pct_lonely,13,69.2,percent,yes,,fictional
+FY2026-Q4,2026-09-01,2026-11-30,Southeast,78741,housing_insecure,survey_pct_part_of_community,13,38.5,percent,yes,,fictional
+FY2026-Q4,2026-09-01,2026-11-30,Southeast,78741,housing_insecure,survey_pct_visited_affirming_business_30d,13,46.2,percent,yes,,fictional
+FY2026-Q4,2026-09-01,2026-11-30,Southeast,78741,housing_insecure,survey_pct_feel_valued,13,15.4,percent,yes,,fictional
+FY2026-Q4,2026-09-01,2026-11-30,South,78704;78745;78748,all_respondents,survey_loneliness_mean,187,6.43,mean score (3-9),yes,,fictional
+FY2026-Q4,2026-09-01,2026-11-30,South,78704;78745;78748,all_respondents,survey_pct_lonely,187,68.4,percent,yes,,fictional
+FY2026-Q4,2026-09-01,2026-11-30,South,78704;78745;78748,all_respondents,survey_pct_part_of_community,187,36.9,percent,yes,,fictional
+FY2026-Q4,2026-09-01,2026-11-30,South,78704;78745;78748,all_respondents,survey_pct_visited_affirming_business_30d,187,50.3,percent,yes,,fictional
+FY2026-Q4,2026-09-01,2026-11-30,South,78704;78745;78748,all_respondents,survey_pct_feel_valued,187,15.0,percent,yes,,fictional
+FY2026-Q4,2026-09-01,2026-11-30,South,78704;78745;78748,housing_insecure,survey_loneliness_mean,50,7.02,mean score (3-9),yes,,fictional
+FY2026-Q4,2026-09-01,2026-11-30,South,78704;78745;78748,housing_insecure,survey_pct_lonely,50,84.0,percent,yes,,fictional
+FY2026-Q4,2026-09-01,2026-11-30,South,78704;78745;78748,housing_insecure,survey_pct_part_of_community,50,30.0,percent,yes,,fictional
+FY2026-Q4,2026-09-01,2026-11-30,South,78704;78745;78748,housing_insecure,survey_pct_visited_affirming_business_30d,50,44.0,percent,yes,,fictional
+FY2026-Q4,2026-09-01,2026-11-30,South,78704;78745;78748,housing_insecure,survey_pct_feel_valued,50,10.0,percent,yes,,fictional
+FY2026-Q4,2026-09-01,2026-11-30,North,78752;78753;78757;78758;78759,all_respondents,survey_loneliness_mean,204,6.26,mean score (3-9),yes,,fictional
+FY2026-Q4,2026-09-01,2026-11-30,North,78752;78753;78757;78758;78759,all_respondents,survey_pct_lonely,204,68.6,percent,yes,,fictional
+FY2026-Q4,2026-09-01,2026-11-30,North,78752;78753;78757;78758;78759,all_respondents,survey_pct_part_of_community,204,40.7,percent,yes,,fictional
+FY2026-Q4,2026-09-01,2026-11-30,North,78752;78753;78757;78758;78759,all_respondents,survey_pct_visited_affirming_business_30d,204,49.0,percent,yes,,fictional
+FY2026-Q4,2026-09-01,2026-11-30,North,78752;78753;78757;78758;78759,all_respondents,survey_pct_feel_valued,204,15.2,percent,yes,,fictional
+FY2026-Q4,2026-09-01,2026-11-30,North,78752;78753;78757;78758;78759,housing_insecure,survey_loneliness_mean,31,6.26,mean score (3-9),yes,,fictional
+FY2026-Q4,2026-09-01,2026-11-30,North,78752;78753;78757;78758;78759,housing_insecure,survey_pct_lonely,31,71.0,percent,yes,,fictional
+FY2026-Q4,2026-09-01,2026-11-30,North,78752;78753;78757;78758;78759,housing_insecure,survey_pct_part_of_community,31,48.4,percent,yes,,fictional
+FY2026-Q4,2026-09-01,2026-11-30,North,78752;78753;78757;78758;78759,housing_insecure,survey_pct_visited_affirming_business_30d,31,32.3,percent,yes,,fictional
+FY2026-Q4,2026-09-01,2026-11-30,North,78752;78753;78757;78758;78759,housing_insecure,survey_pct_feel_valued,31,12.9,percent,yes,,fictional
+FY2026-Q4,2026-09-01,2026-11-30,Northern suburbs,78613;78660;78664,all_respondents,survey_loneliness_mean,84,6.25,mean score (3-9),yes,,fictional
+FY2026-Q4,2026-09-01,2026-11-30,Northern suburbs,78613;78660;78664,all_respondents,survey_pct_lonely,84,73.8,percent,yes,,fictional
+FY2026-Q4,2026-09-01,2026-11-30,Northern suburbs,78613;78660;78664,all_respondents,survey_pct_part_of_community,84,54.8,percent,yes,,fictional
+FY2026-Q4,2026-09-01,2026-11-30,Northern suburbs,78613;78660;78664,all_respondents,survey_pct_visited_affirming_business_30d,84,61.9,percent,yes,,fictional
+FY2026-Q4,2026-09-01,2026-11-30,Northern suburbs,78613;78660;78664,all_respondents,survey_pct_feel_valued,84,23.8,percent,yes,,fictional
+FY2026-Q4,2026-09-01,2026-11-30,Northern suburbs,78613;78660;78664,housing_insecure,survey_loneliness_mean,16,6.62,mean score (3-9),yes,,fictional
+FY2026-Q4,2026-09-01,2026-11-30,Northern suburbs,78613;78660;78664,housing_insecure,survey_pct_lonely,16,75.0,percent,yes,,fictional
+FY2026-Q4,2026-09-01,2026-11-30,Northern suburbs,78613;78660;78664,housing_insecure,survey_pct_part_of_community,16,50.0,percent,yes,,fictional
+FY2026-Q4,2026-09-01,2026-11-30,Northern suburbs,78613;78660;78664,housing_insecure,survey_pct_visited_affirming_business_30d,16,68.8,percent,yes,,fictional
+FY2026-Q4,2026-09-01,2026-11-30,Northern suburbs,78613;78660;78664,housing_insecure,survey_pct_feel_valued,16,18.8,percent,yes,,fictional
+FY2026-Q4,2026-09-01,2026-11-30,All areas,78701;78703;78751;78756;78702;78722;78723;78741;78704;78745;78748;78752;78753;78757;78758;78759;78613;78660;78664,all_respondents,survey_loneliness_mean,822,6.40,mean score (3-9),yes,,fictional
+FY2026-Q4,2026-09-01,2026-11-30,All areas,78701;78703;78751;78756;78702;78722;78723;78741;78704;78745;78748;78752;78753;78757;78758;78759;78613;78660;78664,all_respondents,survey_pct_lonely,822,71.3,percent,yes,,fictional
+FY2026-Q4,2026-09-01,2026-11-30,All areas,78701;78703;78751;78756;78702;78722;78723;78741;78704;78745;78748;78752;78753;78757;78758;78759;78613;78660;78664,all_respondents,survey_pct_part_of_community,822,40.4,percent,yes,,fictional
+FY2026-Q4,2026-09-01,2026-11-30,All areas,78701;78703;78751;78756;78702;78722;78723;78741;78704;78745;78748;78752;78753;78757;78758;78759;78613;78660;78664,all_respondents,survey_pct_visited_affirming_business_30d,822,51.9,percent,yes,,fictional
+FY2026-Q4,2026-09-01,2026-11-30,All areas,78701;78703;78751;78756;78702;78722;78723;78741;78704;78745;78748;78752;78753;78757;78758;78759;78613;78660;78664,all_respondents,survey_pct_feel_valued,822,15.5,percent,yes,,fictional
+FY2026-Q4,2026-09-01,2026-11-30,All areas,78701;78703;78751;78756;78702;78722;78723;78741;78704;78745;78748;78752;78753;78757;78758;78759;78613;78660;78664,housing_insecure,survey_loneliness_mean,181,6.85,mean score (3-9),yes,,fictional
+FY2026-Q4,2026-09-01,2026-11-30,All areas,78701;78703;78751;78756;78702;78722;78723;78741;78704;78745;78748;78752;78753;78757;78758;78759;78613;78660;78664,housing_insecure,survey_pct_lonely,181,80.7,percent,yes,,fictional
+FY2026-Q4,2026-09-01,2026-11-30,All areas,78701;78703;78751;78756;78702;78722;78723;78741;78704;78745;78748;78752;78753;78757;78758;78759;78613;78660;78664,housing_insecure,survey_pct_part_of_community,181,39.8,percent,yes,,fictional
+FY2026-Q4,2026-09-01,2026-11-30,All areas,78701;78703;78751;78756;78702;78722;78723;78741;78704;78745;78748;78752;78753;78757;78758;78759;78613;78660;78664,housing_insecure,survey_pct_visited_affirming_business_30d,181,48.6,percent,yes,,fictional
+FY2026-Q4,2026-09-01,2026-11-30,All areas,78701;78703;78751;78756;78702;78722;78723;78741;78704;78745;78748;78752;78753;78757;78758;78759;78613;78660;78664,housing_insecure,survey_pct_feel_valued,181,13.8,percent,yes,,fictional
+FY2026,2025-12-01,2026-11-30,Central,78701;78703;78751;78756,all_respondents,survey_loneliness_mean,602,6.41,mean score (3-9),yes,,fictional
+FY2026,2025-12-01,2026-11-30,Central,78701;78703;78751;78756,all_respondents,survey_pct_lonely,602,71.3,percent,yes,,fictional
+FY2026,2025-12-01,2026-11-30,Central,78701;78703;78751;78756,all_respondents,survey_pct_part_of_community,602,38.0,percent,yes,,fictional
+FY2026,2025-12-01,2026-11-30,Central,78701;78703;78751;78756,all_respondents,survey_pct_visited_affirming_business_30d,602,58.1,percent,yes,,fictional
+FY2026,2025-12-01,2026-11-30,Central,78701;78703;78751;78756,all_respondents,survey_pct_feel_valued,602,12.5,percent,yes,,fictional
+FY2026,2025-12-01,2026-11-30,Central,78701;78703;78751;78756,housing_insecure,survey_loneliness_mean,121,6.99,mean score (3-9),yes,,fictional
+FY2026,2025-12-01,2026-11-30,Central,78701;78703;78751;78756,housing_insecure,survey_pct_lonely,121,83.5,percent,yes,,fictional
+FY2026,2025-12-01,2026-11-30,Central,78701;78703;78751;78756,housing_insecure,survey_pct_part_of_community,121,35.5,percent,yes,,fictional
+FY2026,2025-12-01,2026-11-30,Central,78701;78703;78751;78756,housing_insecure,survey_pct_visited_affirming_business_30d,121,57.0,percent,yes,,fictional
+FY2026,2025-12-01,2026-11-30,Central,78701;78703;78751;78756,housing_insecure,survey_pct_feel_valued,121,12.4,percent,yes,,fictional
+FY2026,2025-12-01,2026-11-30,East,78702;78722;78723,all_respondents,survey_loneliness_mean,554,6.41,mean score (3-9),yes,,fictional
+FY2026,2025-12-01,2026-11-30,East,78702;78722;78723,all_respondents,survey_pct_lonely,554,70.2,percent,yes,,fictional
+FY2026,2025-12-01,2026-11-30,East,78702;78722;78723,all_respondents,survey_pct_part_of_community,554,42.2,percent,yes,,fictional
+FY2026,2025-12-01,2026-11-30,East,78702;78722;78723,all_respondents,survey_pct_visited_affirming_business_30d,554,56.0,percent,yes,,fictional
+FY2026,2025-12-01,2026-11-30,East,78702;78722;78723,all_respondents,survey_pct_feel_valued,554,12.6,percent,yes,,fictional
+FY2026,2025-12-01,2026-11-30,East,78702;78722;78723,housing_insecure,survey_loneliness_mean,111,6.86,mean score (3-9),yes,,fictional
+FY2026,2025-12-01,2026-11-30,East,78702;78722;78723,housing_insecure,survey_pct_lonely,111,77.5,percent,yes,,fictional
+FY2026,2025-12-01,2026-11-30,East,78702;78722;78723,housing_insecure,survey_pct_part_of_community,111,45.9,percent,yes,,fictional
+FY2026,2025-12-01,2026-11-30,East,78702;78722;78723,housing_insecure,survey_pct_visited_affirming_business_30d,111,50.5,percent,yes,,fictional
+FY2026,2025-12-01,2026-11-30,East,78702;78722;78723,housing_insecure,survey_pct_feel_valued,111,12.6,percent,yes,,fictional
+FY2026,2025-12-01,2026-11-30,Southeast,78741,all_respondents,survey_loneliness_mean,221,6.34,mean score (3-9),yes,,fictional
+FY2026,2025-12-01,2026-11-30,Southeast,78741,all_respondents,survey_pct_lonely,221,71.9,percent,yes,,fictional
+FY2026,2025-12-01,2026-11-30,Southeast,78741,all_respondents,survey_pct_part_of_community,221,39.4,percent,yes,,fictional
+FY2026,2025-12-01,2026-11-30,Southeast,78741,all_respondents,survey_pct_visited_affirming_business_30d,221,46.6,percent,yes,,fictional
+FY2026,2025-12-01,2026-11-30,Southeast,78741,all_respondents,survey_pct_feel_valued,221,14.0,percent,yes,,fictional
+FY2026,2025-12-01,2026-11-30,Southeast,78741,housing_insecure,survey_loneliness_mean,52,6.92,mean score (3-9),yes,,fictional
+FY2026,2025-12-01,2026-11-30,Southeast,78741,housing_insecure,survey_pct_lonely,52,78.8,percent,yes,,fictional
+FY2026,2025-12-01,2026-11-30,Southeast,78741,housing_insecure,survey_pct_part_of_community,52,34.6,percent,yes,,fictional
+FY2026,2025-12-01,2026-11-30,Southeast,78741,housing_insecure,survey_pct_visited_affirming_business_30d,52,53.8,percent,yes,,fictional
+FY2026,2025-12-01,2026-11-30,Southeast,78741,housing_insecure,survey_pct_feel_valued,52,3.8,percent,yes,,fictional
+FY2026,2025-12-01,2026-11-30,South,78704;78745;78748,all_respondents,survey_loneliness_mean,668,6.44,mean score (3-9),yes,,fictional
+FY2026,2025-12-01,2026-11-30,South,78704;78745;78748,all_respondents,survey_pct_lonely,668,70.8,percent,yes,,fictional
+FY2026,2025-12-01,2026-11-30,South,78704;78745;78748,all_respondents,survey_pct_part_of_community,668,37.6,percent,yes,,fictional
+FY2026,2025-12-01,2026-11-30,South,78704;78745;78748,all_respondents,survey_pct_visited_affirming_business_30d,668,52.7,percent,yes,,fictional
+FY2026,2025-12-01,2026-11-30,South,78704;78745;78748,all_respondents,survey_pct_feel_valued,668,14.7,percent,yes,,fictional
+FY2026,2025-12-01,2026-11-30,South,78704;78745;78748,housing_insecure,survey_loneliness_mean,148,6.95,mean score (3-9),yes,,fictional
+FY2026,2025-12-01,2026-11-30,South,78704;78745;78748,housing_insecure,survey_pct_lonely,148,84.5,percent,yes,,fictional
+FY2026,2025-12-01,2026-11-30,South,78704;78745;78748,housing_insecure,survey_pct_part_of_community,148,32.4,percent,yes,,fictional
+FY2026,2025-12-01,2026-11-30,South,78704;78745;78748,housing_insecure,survey_pct_visited_affirming_business_30d,148,54.7,percent,yes,,fictional
+FY2026,2025-12-01,2026-11-30,South,78704;78745;78748,housing_insecure,survey_pct_feel_valued,148,14.2,percent,yes,,fictional
+FY2026,2025-12-01,2026-11-30,North,78752;78753;78757;78758;78759,all_respondents,survey_loneliness_mean,798,6.51,mean score (3-9),yes,,fictional
+FY2026,2025-12-01,2026-11-30,North,78752;78753;78757;78758;78759,all_respondents,survey_pct_lonely,798,73.2,percent,yes,,fictional
+FY2026,2025-12-01,2026-11-30,North,78752;78753;78757;78758;78759,all_respondents,survey_pct_part_of_community,798,37.3,percent,yes,,fictional
+FY2026,2025-12-01,2026-11-30,North,78752;78753;78757;78758;78759,all_respondents,survey_pct_visited_affirming_business_30d,798,55.0,percent,yes,,fictional
+FY2026,2025-12-01,2026-11-30,North,78752;78753;78757;78758;78759,all_respondents,survey_pct_feel_valued,798,13.0,percent,yes,,fictional
+FY2026,2025-12-01,2026-11-30,North,78752;78753;78757;78758;78759,housing_insecure,survey_loneliness_mean,152,7.06,mean score (3-9),yes,,fictional
+FY2026,2025-12-01,2026-11-30,North,78752;78753;78757;78758;78759,housing_insecure,survey_pct_lonely,152,82.2,percent,yes,,fictional
+FY2026,2025-12-01,2026-11-30,North,78752;78753;78757;78758;78759,housing_insecure,survey_pct_part_of_community,152,36.2,percent,yes,,fictional
+FY2026,2025-12-01,2026-11-30,North,78752;78753;78757;78758;78759,housing_insecure,survey_pct_visited_affirming_business_30d,152,57.9,percent,yes,,fictional
+FY2026,2025-12-01,2026-11-30,North,78752;78753;78757;78758;78759,housing_insecure,survey_pct_feel_valued,152,11.2,percent,yes,,fictional
+FY2026,2025-12-01,2026-11-30,Northern suburbs,78613;78660;78664,all_respondents,survey_loneliness_mean,357,6.45,mean score (3-9),yes,,fictional
+FY2026,2025-12-01,2026-11-30,Northern suburbs,78613;78660;78664,all_respondents,survey_pct_lonely,357,71.7,percent,yes,,fictional
+FY2026,2025-12-01,2026-11-30,Northern suburbs,78613;78660;78664,all_respondents,survey_pct_part_of_community,357,42.6,percent,yes,,fictional
+FY2026,2025-12-01,2026-11-30,Northern suburbs,78613;78660;78664,all_respondents,survey_pct_visited_affirming_business_30d,357,53.8,percent,yes,,fictional
+FY2026,2025-12-01,2026-11-30,Northern suburbs,78613;78660;78664,all_respondents,survey_pct_feel_valued,357,14.8,percent,yes,,fictional
+FY2026,2025-12-01,2026-11-30,Northern suburbs,78613;78660;78664,housing_insecure,survey_loneliness_mean,74,7.04,mean score (3-9),yes,,fictional
+FY2026,2025-12-01,2026-11-30,Northern suburbs,78613;78660;78664,housing_insecure,survey_pct_lonely,74,86.5,percent,yes,,fictional
+FY2026,2025-12-01,2026-11-30,Northern suburbs,78613;78660;78664,housing_insecure,survey_pct_part_of_community,74,39.2,percent,yes,,fictional
+FY2026,2025-12-01,2026-11-30,Northern suburbs,78613;78660;78664,housing_insecure,survey_pct_visited_affirming_business_30d,74,54.1,percent,yes,,fictional
+FY2026,2025-12-01,2026-11-30,Northern suburbs,78613;78660;78664,housing_insecure,survey_pct_feel_valued,74,14.9,percent,yes,,fictional
+FY2026,2025-12-01,2026-11-30,All areas,78701;78703;78751;78756;78702;78722;78723;78741;78704;78745;78748;78752;78753;78757;78758;78759;78613;78660;78664,all_respondents,survey_loneliness_mean,3200,6.44,mean score (3-9),yes,,fictional
+FY2026,2025-12-01,2026-11-30,All areas,78701;78703;78751;78756;78702;78722;78723;78741;78704;78745;78748;78752;78753;78757;78758;78759;78613;78660;78664,all_respondents,survey_pct_lonely,3200,71.6,percent,yes,,fictional
+FY2026,2025-12-01,2026-11-30,All areas,78701;78703;78751;78756;78702;78722;78723;78741;78704;78745;78748;78752;78753;78757;78758;78759;78613;78660;78664,all_respondents,survey_pct_part_of_community,3200,39.1,percent,yes,,fictional
+FY2026,2025-12-01,2026-11-30,All areas,78701;78703;78751;78756;78702;78722;78723;78741;78704;78745;78748;78752;78753;78757;78758;78759;78613;78660;78664,all_respondents,survey_pct_visited_affirming_business_30d,3200,54.6,percent,yes,,fictional
+FY2026,2025-12-01,2026-11-30,All areas,78701;78703;78751;78756;78702;78722;78723;78741;78704;78745;78748;78752;78753;78757;78758;78759;78613;78660;78664,all_respondents,survey_pct_feel_valued,3200,13.5,percent,yes,,fictional
+FY2026,2025-12-01,2026-11-30,All areas,78701;78703;78751;78756;78702;78722;78723;78741;78704;78745;78748;78752;78753;78757;78758;78759;78613;78660;78664,housing_insecure,survey_loneliness_mean,658,6.98,mean score (3-9),yes,,fictional
+FY2026,2025-12-01,2026-11-30,All areas,78701;78703;78751;78756;78702;78722;78723;78741;78704;78745;78748;78752;78753;78757;78758;78759;78613;78660;78664,housing_insecure,survey_pct_lonely,658,82.4,percent,yes,,fictional
+FY2026,2025-12-01,2026-11-30,All areas,78701;78703;78751;78756;78702;78722;78723;78741;78704;78745;78748;78752;78753;78757;78758;78759;78613;78660;78664,housing_insecure,survey_pct_part_of_community,658,37.1,percent,yes,,fictional
+FY2026,2025-12-01,2026-11-30,All areas,78701;78703;78751;78756;78702;78722;78723;78741;78704;78745;78748;78752;78753;78757;78758;78759;78613;78660;78664,housing_insecure,survey_pct_visited_affirming_business_30d,658,55.0,percent,yes,,fictional
+FY2026,2025-12-01,2026-11-30,All areas,78701;78703;78751;78756;78702;78722;78723;78741;78704;78745;78748;78752;78753;78757;78758;78759;78613;78660;78664,housing_insecure,survey_pct_feel_valued,658,12.2,percent,yes,,fictional

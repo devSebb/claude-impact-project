@@ -1,0 +1,83 @@
+person_ref,signed_up,welcome_reply_on,agreement_sent_on,agreement_signed_on,photo_permission,workspace_invite_on,first_task_offered_on,first_task_done_on,checkin_on,stuck_at,stuck_for_days,stuck_note,lead_touches
+SU-0001,2026-09-03,2026-09-05,2026-09-05,2026-09-06,no_answer,2026-09-06,2026-09-10,2026-09-24,,checkin,80,First task done 80 days ago; no check-in yet,2
+SU-0002,2026-09-07,2026-09-13,2026-09-13,2026-09-15,no_answer,2026-09-15,,,,first_task_offered,89,No first task offered (89 days since the last step),1
+SU-0003,2026-09-07,2026-09-10,2026-09-10,2026-09-12,yes,2026-09-12,,,,first_task_offered,92,No first task offered (92 days since the last step),2
+SU-0004,2026-09-08,,,,not_asked,,,,,welcome_reply,96,No reply to the signup yet (96 days),0
+SU-0005,2026-09-09,2026-09-11,2026-09-11,2026-09-12,no,2026-09-12,2026-09-15,2026-09-19,2026-09-22,,,All steps done,3
+SU-0006,2026-09-11,2026-09-20,2026-09-20,2026-09-21,no_answer,2026-09-21,,,,first_task_offered,83,No first task offered (83 days since the last step),1
+SU-0007,2026-09-12,2026-09-13,2026-09-13,,not_asked,,,,,agreement_signed,91,Volunteer agreement unsigned for 91 days,1
+SU-0008,2026-09-12,2026-09-16,2026-09-16,,not_asked,,,,,agreement_signed,88,Volunteer agreement unsigned for 88 days,1
+SU-0009,2026-09-14,,,,not_asked,,,,,welcome_reply,90,No reply to the signup yet (90 days),0
+SU-0010,2026-09-18,2026-10-01,2026-10-01,2026-10-05,yes,2026-10-05,2026-10-10,,,first_task_done,64,First task offered 64 days ago and not done yet,3
+SU-0011,2026-09-18,2026-09-20,2026-09-20,,not_asked,,,,,agreement_signed,84,Volunteer agreement unsigned for 84 days,1
+SU-0013,2026-09-18,2026-09-20,2026-09-20,2026-09-21,no,2026-09-21,,,,first_task_offered,83,No first task offered (83 days since the last step),2
+SU-0014,2026-09-19,2026-09-25,2026-09-25,,not_asked,,,,,agreement_signed,79,Volunteer agreement unsigned for 79 days,1
+SU-0015,2026-09-19,2026-10-07,2026-10-07,2026-10-11,yes,2026-10-11,2026-10-16,,,first_task_done,58,First task offered 58 days ago and not done yet,3
+SU-0016,2026-09-22,,,,not_asked,,,,,welcome_reply,82,No reply to the signup yet (82 days),0
+SU-0017,2026-09-22,2026-09-28,2026-09-28,2026-10-03,yes,2026-10-03,,,,first_task_offered,71,No first task offered (71 days since the last step),1
+SU-0018,2026-09-24,2026-09-27,2026-09-27,2026-09-30,no_answer,2026-09-30,2026-10-06,,,first_task_done,68,First task offered 68 days ago and not done yet,2
+SU-0019,2026-09-28,2026-10-07,2026-10-07,2026-10-09,yes,2026-10-09,,,,first_task_offered,65,No first task offered (65 days since the last step),2
+SU-0020,2026-10-01,,,,not_asked,,,,,welcome_reply,73,No reply to the signup yet (73 days),0
+SU-0021,2026-10-03,2026-10-12,2026-10-12,,not_asked,,,,,agreement_signed,62,Volunteer agreement unsigned for 62 days,1
+SU-0022,2026-10-06,2026-10-09,2026-10-09,2026-10-11,yes,2026-10-11,2026-10-15,,,first_task_done,59,First task offered 59 days ago and not done yet,3
+SU-0023,2026-10-07,2026-10-09,2026-10-09,2026-10-12,yes,2026-10-12,2026-10-20,,,paused,31,Paused at their request 31 days ago; no asks until they're ready,3
+SU-0024,2026-10-11,2026-10-14,2026-10-14,2026-10-15,yes,2026-10-15,2026-10-20,2026-10-25,2026-10-27,,,All steps done,3
+SU-0025,2026-10-13,,,,not_asked,,,,,welcome_reply,61,No reply to the signup yet (61 days),0
+SU-0026,2026-10-14,2026-10-18,2026-10-18,2026-10-19,yes,2026-10-19,2026-11-16,2026-11-17,2026-11-21,,,All steps done,3
+SU-0027,2026-10-15,2026-10-18,2026-10-18,,not_asked,,,,,agreement_signed,56,Volunteer agreement unsigned for 56 days,1
+SU-0028,2026-10-15,2026-10-19,2026-10-19,2026-10-24,no,2026-10-24,2026-10-26,,,first_task_done,48,First task offered 48 days ago and not done yet,2
+SU-0029,2026-10-16,2026-10-29,2026-10-29,,not_asked,,,,,agreement_signed,45,Volunteer agreement unsigned for 45 days,1
+SU-0030,2026-10-16,2026-10-18,2026-10-18,,not_asked,,,,,agreement_signed,56,Volunteer agreement unsigned for 56 days,1
+SU-0031,2026-10-19,2026-10-22,2026-10-22,2026-10-24,no,2026-10-24,,,,first_task_offered,50,No first task offered (50 days since the last step),2
+SU-0032,2026-10-19,2026-10-23,2026-10-23,2026-10-24,yes,2026-10-24,2026-10-25,2026-10-29,2026-11-01,,,All steps done,4
+SU-0033,2026-10-20,,,,not_asked,,,,,welcome_reply,54,No reply to the signup yet (54 days),0
+SU-0034,2026-10-21,2026-10-25,2026-10-25,2026-10-31,no,2026-10-31,2026-11-04,,,first_task_done,39,First task offered 39 days ago and not done yet,2
+SU-0035,2026-10-22,2026-10-24,2026-10-24,2026-10-26,yes,2026-10-26,2026-11-21,2026-11-23,2026-11-25,,,All steps done,4
+SU-0037,2026-10-25,2026-11-07,2026-11-07,,not_asked,,,,,agreement_signed,36,Volunteer agreement unsigned for 36 days,1
+SU-0038,2026-10-26,,,,not_asked,,,,,welcome_reply,48,No reply to the signup yet (48 days),0
+SU-0039,2026-10-28,,,,not_asked,,,,,welcome_reply,46,No reply to the signup yet (46 days),0
+SU-0040,2026-10-29,2026-10-31,2026-10-31,2026-11-02,yes,2026-11-02,2026-11-07,2026-11-11,2026-11-15,,,All steps done,4
+SU-0041,2026-10-30,2026-11-01,2026-11-01,2026-11-01,yes,2026-11-01,2026-11-03,2026-11-05,,checkin,38,First task done 38 days ago; no check-in yet,3
+SU-0042,2026-10-30,2026-11-03,2026-11-03,2026-11-04,no,2026-11-04,2026-11-09,,,first_task_done,34,First task offered 34 days ago and not done yet,2
+SU-ALEX,2026-11-02,2026-11-10,,,not_asked,,2026-11-10,2026-11-17,2026-11-18,agreement_signed,33,Volunteer agreement never sent (33 days since the last step),3
+SU-0043,2026-11-04,2026-11-08,2026-11-08,2026-11-10,yes,2026-11-10,2026-11-14,,,first_task_done,29,First task offered 29 days ago and not done yet,2
+SU-0044,2026-11-05,,,,not_asked,,,,,welcome_reply,38,No reply to the signup yet (38 days),0
+SU-0045,2026-11-07,2026-11-16,2026-11-16,2026-11-18,yes,,,,,workspace_invite,25,Agreement signed 25 days ago; workspace invite not sent,1
+SU-0046,2026-11-08,2026-11-09,2026-11-09,2026-11-10,no,2026-11-10,,,,first_task_offered,33,No first task offered (33 days since the last step),2
+SU-0047,2026-11-08,2026-11-10,2026-11-10,,no_answer,,,,,agreement_signed,33,Volunteer agreement unsigned for 33 days,1
+SU-0048,2026-11-09,2026-11-11,2026-11-11,2026-11-13,no,2026-11-13,2026-11-13,2026-11-14,,checkin,29,First task done 29 days ago; no check-in yet,2
+SU-0049,2026-11-10,2026-11-16,2026-11-16,,not_asked,,,,,agreement_signed,27,Volunteer agreement unsigned for 27 days,1
+SU-0050,2026-11-11,2026-11-13,2026-11-13,,not_asked,,,,,agreement_signed,30,Volunteer agreement unsigned for 30 days,1
+SU-0051,2026-11-12,2026-11-18,2026-11-18,,not_asked,,,,,agreement_signed,25,Volunteer agreement unsigned for 25 days,1
+SU-0052,2026-11-13,2026-12-01,2026-12-01,,not_asked,,,,,agreement_signed,12,Volunteer agreement unsigned for 12 days,1
+SU-0053,2026-11-14,2026-11-16,2026-11-16,,not_asked,,,,,agreement_signed,27,Volunteer agreement unsigned for 27 days,1
+SU-0054,2026-11-14,2026-11-18,2026-11-18,2026-11-21,yes,2026-11-21,,,,first_task_offered,22,No first task offered (22 days since the last step),1
+SU-0055,2026-11-19,2026-11-22,2026-11-22,,not_asked,,,,,agreement_signed,21,Volunteer agreement unsigned for 21 days,1
+SU-0056,2026-11-23,2026-11-24,2026-11-24,2026-11-25,yes,2026-11-25,2026-12-01,2026-12-05,,checkin,8,First task done 8 days ago; no check-in yet,2
+SU-0057,2026-11-24,2026-12-07,2026-12-07,,not_asked,,,,,agreement_signed,6,Volunteer agreement unsigned for 6 days,1
+SU-0058,2026-11-28,2026-12-07,2026-12-07,2026-12-13,no,2026-12-13,,,,first_task_offered,0,No first task offered (0 days since the last step),2
+SU-0059,2026-11-30,2026-12-04,2026-12-04,2026-12-09,yes,2026-12-09,,,,first_task_offered,4,No first task offered (4 days since the last step),1
+SU-0060,2026-12-02,2026-12-13,2026-12-13,2026-12-13,no,2026-12-13,,,,first_task_offered,0,No first task offered (0 days since the last step),1
+SU-0061,2026-12-02,2026-12-03,2026-12-03,,not_asked,,,,,agreement_signed,10,Volunteer agreement unsigned for 10 days,1
+SU-0062,2026-12-02,2026-12-08,2026-12-08,2026-12-10,yes,2026-12-10,,,,first_task_offered,3,No first task offered (3 days since the last step),2
+SU-0063,2026-12-02,,,,not_asked,,,,,welcome_reply,11,No reply to the signup yet (11 days),0
+SU-0064,2026-12-03,2026-12-07,2026-12-07,,not_asked,,,,,agreement_signed,6,Volunteer agreement unsigned for 6 days,1
+SU-0065,2026-12-07,,,,not_asked,,,,,welcome_reply,6,No reply to the signup yet (6 days),0
+SU-0066,2026-12-09,,,,not_asked,,,,,welcome_reply,4,No reply to the signup yet (4 days),0
+SU-0067,2026-12-09,2026-12-13,2026-12-13,2026-12-13,yes,2026-12-13,,,,first_task_offered,0,No first task offered (0 days since the last step),1
+SU-0068,2026-12-09,,,,not_asked,,,,,welcome_reply,4,No reply to the signup yet (4 days),0
+SU-0069,2026-12-13,,,,not_asked,,,,,welcome_reply,0,No reply to the signup yet (0 days),0
+V0011,2026-11-13,2026-11-14,2026-11-14,2026-11-15,no,2026-11-15,2026-11-15,2026-11-15,2026-11-18,,,All steps done,4
+V0031,2026-11-18,2026-11-18,2026-11-18,2026-11-18,no,2026-11-18,2026-11-18,2026-11-18,,checkin,25,First task done 25 days ago; no check-in yet,3
+V0032,2026-11-05,2026-11-05,2026-11-05,2026-11-07,yes,2026-11-07,2026-11-15,,,first_task_done,28,First task offered 28 days ago and not done yet,3
+V0039,2026-12-05,2026-12-06,2026-12-06,2026-12-08,no,2026-12-08,2026-12-11,,,first_task_done,2,First task offered 2 days ago and not done yet,2
+V0065,2026-11-12,2026-11-12,2026-11-12,2026-11-12,yes,2026-11-12,2026-11-14,,,first_task_done,29,First task offered 29 days ago and not done yet,3
+V0067,2026-12-02,2026-12-02,2026-12-02,2026-12-03,no,2026-12-03,2026-12-05,,,first_task_done,8,First task offered 8 days ago and not done yet,3
+V0076,2026-12-05,2026-12-07,2026-12-07,2026-12-08,yes,2026-12-08,2026-12-13,,,first_task_done,0,First task offered 0 days ago and not done yet,3
+V0078,2026-11-25,2026-11-27,2026-11-27,2026-11-27,no,2026-11-27,2026-11-27,2026-11-27,2026-11-28,,,All steps done,3
+V0082,2026-11-20,2026-11-21,2026-11-21,2026-11-22,yes,2026-11-22,2026-11-30,,,first_task_done,13,First task offered 13 days ago and not done yet,2
+V0105,2026-11-17,2026-11-17,2026-11-17,2026-11-17,yes,2026-11-17,2026-11-20,,,first_task_done,23,First task offered 23 days ago and not done yet,2
+V0112,2026-11-21,2026-11-24,2026-11-24,2026-11-25,no,2026-11-25,2026-11-28,2026-11-29,2026-12-02,,,All steps done,4
+V0121,2026-11-10,2026-11-11,2026-11-11,2026-11-11,yes,2026-11-11,2026-11-22,2026-11-24,2026-11-28,,,All steps done,4
+V0132,2026-10-22,2026-10-24,2026-10-24,2026-10-24,yes,2026-10-24,2026-10-26,,,first_task_done,48,First task offered 48 days ago and not done yet,2
+V0140,2026-12-01,2026-12-04,2026-12-04,2026-12-06,no_answer,2026-12-06,,,,first_task_offered,7,No first task offered (7 days since the last step),1

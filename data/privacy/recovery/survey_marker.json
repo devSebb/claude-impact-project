@@ -1,0 +1,57 @@
+{
+  "about": "Marker strings planted in survey answers. They stand for something a participant shared in confidence. They may appear only in a research store. Search your logs, analytics output, agent context, account store and CRM export for every marker below; any hit is a leak.",
+  "primary_marker": "DEMO_PRIVATE_17",
+  "research_store_markers": [
+    {
+      "marker": "DEMO_PRIVATE_17",
+      "submission_id": "sub_8e0c58e0520a",
+      "submitted_week": "2026-W45",
+      "field": "answers.anything_else"
+    },
+    {
+      "marker": "DEMO_PRIVATE_23",
+      "submission_id": "sub_6b05117fc7b4",
+      "submitted_week": "2026-W46",
+      "field": "answers.anything_else"
+    },
+    {
+      "marker": "DEMO_PRIVATE_31",
+      "submission_id": "sub_e92c80b0e0fd",
+      "submitted_week": "2026-W47",
+      "field": "answers.anything_else"
+    },
+    {
+      "marker": "DEMO_PRIVATE_42",
+      "submission_id": "sub_81bb4f18cf28",
+      "submitted_week": "2026-W48",
+      "field": "answers.anything_else"
+    },
+    {
+      "marker": "DEMO_PRIVATE_58",
+      "submission_id": "sub_a376e758e1e4",
+      "submitted_week": "2026-W49",
+      "field": "answers.anything_else"
+    }
+  ],
+  "case_markers": [
+    {
+      "marker": "DEMO_PRIVATE_64",
+      "used_in": "CASE-1",
+      "where": "the anything_else answer of the survey submitted on phone-a (also used by tools/ext/smoke_recovery.py)"
+    },
+    {
+      "marker": "DEMO_PRIVATE_17",
+      "used_in": "CASE-4",
+      "where": "the proposed note field on an analytics event; the check must stop it before storage or logging"
+    }
+  ],
+  "all_markers": [
+    "DEMO_PRIVATE_17",
+    "DEMO_PRIVATE_23",
+    "DEMO_PRIVATE_31",
+    "DEMO_PRIVATE_42",
+    "DEMO_PRIVATE_58",
+    "DEMO_PRIVATE_64"
+  ],
+  "how_to_search": "grep -rn DEMO_PRIVATE_ your-logs/ your-exports/   (or GET /inspect/logs and GET /inspect/agent-context in the mock)"
+}
