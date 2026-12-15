@@ -9,7 +9,7 @@ python run_demo.py                    # mock API on 8787, console on http://127.
 python run_demo.py --mock-port 8897   # if 8787 is busy
 ```
 
-Open http://127.0.0.1:8800. The console shows the mock's clock (Nov 2, 9:00 am) and the steps below. **Go** moves the clock to the step's time and shows the app beside the steps; a passed step is locked. To rehearse again, press **Restart rehearsal** (or run `python run_demo.py --reset` in a second terminal): the mock restarts at Nov 2 with an empty outbox and assignments, and the gift notice is emptied. Ctrl-C in the launcher's terminal stops everything.
+Open http://127.0.0.1:8800 and sign in with any username and password (the sign-in page is a mock: nothing is checked or stored). The console shows the mock's clock (Nov 2, 9:00 am) and the steps below. **Go** moves the clock to the step's time and shows the app beside the steps; a passed step is locked. To rehearse again, press **Restart rehearsal** (or run `python run_demo.py --reset` in a second terminal): the mock restarts at Nov 2 with an empty outbox and assignments, and the gift notice is emptied. Ctrl-C in the launcher's terminal stops everything.
 
 If you started with `--mock-port`, set the gift notice's mock address field to that port before step 1's optional inbox load. The intake page keeps approved signups in `prototypes/intake/data/store.json` across rehearsals.
 

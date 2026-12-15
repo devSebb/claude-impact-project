@@ -157,7 +157,9 @@ class Handler(BaseHTTPRequestHandler):
         self._send(code, json.dumps(obj).encode(), "application/json")
 
     def do_GET(self):
-        if self.path in ("/", "/index.html"):
+        if self.path in ("/", "/login"):  # mock sign-in, the app's entry point: any username and password
+            return self._send(200, style_page((HERE / "login.html").read_bytes()), "text/html; charset=utf-8")
+        if self.path in ("/console", "/index.html"):
             return self._send(200, style_page((HERE / "index.html").read_bytes()), "text/html; charset=utf-8")
         if self.path == "/api/state":
             return self._json(200, self.console.state())
