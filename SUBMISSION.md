@@ -41,6 +41,12 @@ The problem, the evidence and the solution are in [`README.md`](README.md). This
 - Where settings live: each prototype's main file (`app.py`; `companion.py` for Alex; `digest.py` for the digest) holds its model name (`MODEL`) and draft templates; command-line options set the mock URL, port and clock. A volunteer may change templates, ports and the clock; the consent and hand-off rules should change only with the owner's approval.
 - Setup scope: one clone, no install, two commands.
 - Test cases: `python prototypes/gift-notice/test_gift_notice.py`, `python prototypes/next-step-board/test_board.py`, `python prototypes/alex-companion/test_alex.py`, `python prototypes/intake/test_intake.py`, `python core/test_counts.py`, and `cd prototypes/monday-digest && python -m unittest test_digest`. Each passing run ends with `OK`.
+- **Optional: the role-enforced database layer (gestalt Postgres).** `db/setup.sh` stands up the same `gestalt` DB used on the build VM, or upgrades it in place without dropping anything. It needs local PostgreSQL 14+, sudo and `pip install psycopg2-binary`. Run `bash db/setup.sh`; it ends with an RLS self-check and `SETUP OK`. Four roles log in as themselves:
+  - `chief_of_staff` plans, and is the only role that can delegate
+  - `finance` and `operations` write only their own rows
+  - `redteam` reads everything and writes findings only
+
+  Every write lands in an append-only `audit_log`. The backend that uses it, with its run steps and what is not built yet, is described in [`prototypes/ops-cockpit/README.md`](prototypes/ops-cockpit/README.md). The demo above does not need it.
 - **How to pause it:** stop the app's process (Ctrl-C). Nothing runs on a schedule and nothing is sent without a person pressing approve, so stopping the app stops every agent action. Unapproved drafts are rebuilt from the data the next time it starts; approved ones are already in the outbox and assignments, and the board does not offer the same task to the same person twice (`/org/assignments` refuses repeats with 409).
 
 ## 4. What it costs after the free credits
