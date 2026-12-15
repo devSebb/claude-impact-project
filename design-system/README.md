@@ -37,6 +37,29 @@ Adjust the `href` to wherever your page sits relative to this folder (for a page
 
 If you serve pages from Python (Flask, FastAPI, the mock API), serve this folder as static files, or paste `tokens.css` into a `<style>` tag.
 
+## Logo
+
+Two official QWELL logo files from the starter pack's `brand/` folder, approved for prototypes built at this event:
+
+- `logo/qwell-mark.png`: the rainbow diamond mark on its own (615 × 605). Use it in the header beside the wordmark.
+- `logo/qwell-logo-stacked.png`: the diamond over "QWELL Community Foundation" (1772 × 1242). Use it on a title screen, a hero or an export.
+
+Header with the mark (replaces the dot):
+
+```html
+<span class="q-wordmark">
+  <img class="q-wordmark__logo" src="design-system/logo/qwell-mark.png" alt="">QWELL
+</span>
+```
+
+Full logo on a title screen:
+
+```html
+<img class="q-logo" src="design-system/logo/qwell-logo-stacked.png" alt="QWELL Community Foundation" style="width: 240px">
+```
+
+Keep the logo on a white or light background with some space around it. Don't recolor, stretch or crop it. Use `alt=""` when the word QWELL is already next to it.
+
 ## Track 1 (Modern Organization Operations): what to reach for
 
 | You're building | Use |

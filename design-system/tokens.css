@@ -70,6 +70,8 @@
   display: flex; align-items: center; gap: var(--q-s4); }
 .q-wordmark { font: 800 1.375rem/1 var(--q-font); letter-spacing: .04em; display: flex; align-items: center; gap: var(--q-s2); }
 .q-wordmark__dot { width: 10px; height: 10px; border-radius: 50%; background: var(--q-pink); }
+.q-wordmark__logo { height: 1.75em; width: auto; display: block; }
+.q-logo { height: auto; max-width: 100%; display: block; }
 .q-header__role { font: var(--q-small); color: var(--q-ink-muted); }
 .q-main { max-width: var(--q-max); margin: 0 auto; padding: var(--q-s8) var(--q-s6) var(--q-s12); }
 
