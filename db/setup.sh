@@ -86,5 +86,8 @@ check redteam        "$PW_REDTEAM"    allowed "INSERT INTO agent_message(thread_
 check finance        "$PW_FINANCE"    refused "INSERT INTO agent_message(thread_id,from_role,to_role,body) VALUES ('t','operations','redteam','x')" || ok=1
 check operations     "$PW_OPERATIONS" refused "INSERT INTO agent_message(thread_id,from_role,to_role,body) VALUES ('t','ops_lead','chief_of_staff','x')" || ok=1
 check chief_of_staff "$PW_CHIEF"      allowed "INSERT INTO agent_message(thread_id,from_role,to_role,body) VALUES ('t','ops_lead','chief_of_staff','x')" || ok=1
+check finance        "$PW_FINANCE"    allowed "INSERT INTO financial_snapshot(model) VALUES ('{}')"                       || ok=1
+check operations     "$PW_OPERATIONS" refused "INSERT INTO financial_snapshot(model) VALUES ('{}')"                       || ok=1
+check chief_of_staff "$PW_CHIEF"      refused "INSERT INTO financial_snapshot(model) VALUES ('{}')"                       || ok=1
 echo "  (each check runs inside BEGIN ... ROLLBACK, so nothing is left behind)"
 [ $ok -eq 0 ] && echo "SETUP OK" || { echo "SETUP FINISHED WITH FAILED CHECKS"; exit 1; }

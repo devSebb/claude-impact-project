@@ -139,6 +139,18 @@ CREATE TABLE IF NOT EXISTS agent_message (
   body text NOT NULL, meta jsonb DEFAULT '{}'::jsonb, created_by_role text DEFAULT current_user);
 CREATE INDEX IF NOT EXISTS agent_message_thread ON agent_message(thread_id, id);
 
+-- ---------- financial model (the FINANCE role's donations-in vs spending-out model) ----------
+-- One snapshot per refresh (the whole computed model as JSON) + one row per headline metric, each with
+-- its source and denominator. Only finance writes them (RLS below); everyone reads; both audited.
+CREATE TABLE IF NOT EXISTS financial_snapshot (
+  id bigserial PRIMARY KEY, computed_at timestamptz DEFAULT now(), period text, as_of text,
+  model jsonb NOT NULL, fictional boolean NOT NULL DEFAULT true, created_by_role text DEFAULT current_user);
+CREATE TABLE IF NOT EXISTS finance_metric (
+  id bigserial PRIMARY KEY, snapshot_id bigint NOT NULL REFERENCES financial_snapshot(id),
+  key text NOT NULL, label text, value numeric, unit text, period text,
+  source text NOT NULL, definition text, denominator text NOT NULL,
+  created_by_role text DEFAULT current_user, UNIQUE (snapshot_id, key));
+
 -- widen the kind check on an existing DB (the VM table was created with dup|insight|ab only)
 ALTER TABLE curation_finding DROP CONSTRAINT IF EXISTS curation_finding_kind_check;
 ALTER TABLE curation_finding ADD CONSTRAINT curation_finding_kind_check
@@ -175,7 +187,8 @@ DO $$
 DECLARE t text;
 BEGIN
   FOREACH t IN ARRAY ARRAY['campaign','want','requirement','component','spec','trace_link',
-                           'node','edge','assignment','finding','artifact','agent_message'] LOOP
+                           'node','edge','assignment','finding','artifact','agent_message',
+                           'financial_snapshot','finance_metric'] LOOP
     EXECUTE format('DROP TRIGGER IF EXISTS audit_%1$s ON %1$s', t);
     EXECUTE format('CREATE TRIGGER audit_%1$s AFTER INSERT OR UPDATE ON %1$s
                     FOR EACH ROW EXECUTE FUNCTION audit_write()', t);
@@ -209,6 +222,8 @@ GRANT UPDATE (status, meta) ON assignment TO finance, operations;   -- mark own 
 GRANT INSERT ON curation_run, curation_finding, cohort TO operations;  -- the hourly ops curation
 GRANT INSERT ON finding, curation_finding TO redteam;                 -- redteam writes findings only
 GRANT INSERT ON agent_message TO chief_of_staff, finance, operations, redteam;  -- inter-agent messages
+GRANT INSERT ON financial_snapshot, finance_metric TO finance;                  -- the financial model
+REVOKE INSERT, UPDATE, DELETE, TRUNCATE ON financial_snapshot, finance_metric FROM doer, redteam;
 -- audit_log: read only for every role (rows arrive only via the SECURITY DEFINER trigger).
 -- MUST come after the broad GRANT above, or a re-run would hand INSERT/UPDATE on audit_log back
 -- and any role could forge or rewrite audit rows.
@@ -222,7 +237,8 @@ DECLARE t text;
 BEGIN
   FOREACH t IN ARRAY ARRAY['campaign','want','requirement','component','spec','trace_link',
                            'node','edge','assignment','finding','artifact','metadata_registry',
-                           'curation_run','curation_finding','cohort','agent_message'] LOOP
+                           'curation_run','curation_finding','cohort','agent_message',
+                           'financial_snapshot','finance_metric'] LOOP
     EXECUTE format('ALTER TABLE %I ENABLE ROW LEVEL SECURITY', t);
     EXECUTE format('DROP POLICY IF EXISTS p_director ON %I', t);
     EXECUTE format('CREATE POLICY p_director ON %I FOR ALL TO director USING (true) WITH CHECK (true)', t);
@@ -294,6 +310,14 @@ DROP POLICY IF EXISTS p_ops_cohort ON cohort;
 CREATE POLICY p_ops_cohort ON cohort FOR INSERT TO operations
   WITH CHECK (created_by_role = current_user);
 
+-- finance: the financial model (owner-only rows; snapshots are append-only: no UPDATE policy)
+DROP POLICY IF EXISTS p_fin_snapshot ON financial_snapshot;
+CREATE POLICY p_fin_snapshot ON financial_snapshot FOR INSERT TO finance
+  WITH CHECK (created_by_role = current_user);
+DROP POLICY IF EXISTS p_fin_metric ON finance_metric;
+CREATE POLICY p_fin_metric ON finance_metric FOR INSERT TO finance
+  WITH CHECK (created_by_role = current_user);
+
 -- redteam: review findings in curation_finding (its only other write besides finding)
 DROP POLICY IF EXISTS p_redteam_review ON curation_finding;
 CREATE POLICY p_redteam_review ON curation_finding FOR INSERT TO redteam
@@ -318,5 +342,7 @@ INSERT INTO metadata_registry (table_name, field, semantics, example) VALUES
   ('assignment', 'meta.request', 'the ops lead''s words that made the chief_of_staff delegate this task', '{"request":"..."}'),
   ('agent_message', 'row', 'a message between roles (or the ops lead via chief_of_staff); never leaves the DB', '{"thread_id":"T-..."}'),
   ('curation_finding', 'kind=review', 'redteam: an adversarial check of another role''s output; detail.verdict pass|fail, detail.checked_role', '{"verdict":"fail"}'),
+  ('financial_snapshot', 'model', 'finance: the whole donations-in vs spending-out model (fictional pack data), recomputed on refresh', '{"period":"FY2026"}'),
+  ('finance_metric', 'row', 'finance: one headline figure of a snapshot, with source + definition + denominator', '{"key":"total_raised"}'),
   ('_model', 'qwell_roles', 'chief_of_staff plans + delegates; finance owns gift rows; operations owns volunteer rows + runs curation; redteam reads all, writes findings only', 'chief_of_staff|finance|operations|redteam')
 ON CONFLICT (table_name, field) DO UPDATE SET semantics = EXCLUDED.semantics, example = EXCLUDED.example;
