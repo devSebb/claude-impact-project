@@ -13,6 +13,8 @@ ROUTES
                                     assignments, findings, audit tail. Polled every ~2.5 s.
     POST /api/discussion/start      "Start discussion with Chief of Staff": opens a new thread
     POST /api/chat                  {thread, message} -> the chief_of_staff plans + spawns roles
+    POST /api/send-to-chief         {record_key, view, context, thread?} -> the record opens (or joins) a
+                                    chief_of_staff discussion thread (audited agent_message rows)
     POST /api/send-to-operations    {record_key, view, context} -> an assignment for operations,
                                     created by the chief_of_staff (the only role that delegates)
     POST /api/curate                one curation run now, as operations
@@ -128,6 +130,12 @@ class Handler(BaseHTTPRequestHandler):
                     if not msg:
                         return self._json(400, {"error": "empty message"})
                     return self._json(200, COS.handle(msg[:4000], body.get("thread") or "T-default"))
+                if path == "/api/send-to-chief":
+                    key = (body.get("record_key") or "").strip()
+                    if not key:
+                        return self._json(400, {"error": "record_key required"})
+                    return self._json(200, COS.receive_record(key, body.get("view") or "data viewer",
+                                                              body.get("context") or "", body.get("thread") or None))
                 if path == "/api/send-to-operations":
                     key = (body.get("record_key") or "").strip()
                     if not key:
