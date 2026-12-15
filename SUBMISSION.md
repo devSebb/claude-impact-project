@@ -53,8 +53,12 @@ The problem, the evidence and the solution are in [`README.md`](README.md). This
 
 - Example monthly volume: 40 signups, 4 weekly board runs, 4 digests, 160 personal moments (Alex-style follow-ups), 60 gift notices.
 - Model: `claude-haiku-5-5`, optional, only to polish drafts and the digest summary. The rules, matching, counts and templates need no model; Haiku is the cheapest model and the task is rewording a short draft.
-- Tokens per run, **estimates, not measured** (no API key was available at the event): board about 20,000 input and 12,000 output for 75 drafts; digest about 400 and 100; one personal moment about 600 and 400; one thank-you about 300 and 150.
-- AI cost per month, estimate: board 4 × \$0.008, moments 160 × \$0.0003, digests 4 × \$0.0001, gifts 60 × \$0.0001: about \$0.09 a month at \$0.10 per million input and \$0.50 per million output tokens.
+- Tokens and cost per run, **measured** with the real API on Dec 14, 2026 (Haiku thinks before it answers, so output tokens run higher than the reply's length):
+  - one new signup (safety flag + draft, 2 calls): 597 input, 793 output tokens, \$0.0005
+  - the whole board (69 drafts): 26,981 input, 55,277 output tokens, \$0.030
+  - one Alex moment (2 reads + 1 draft): \$0.0016
+  - digest summary and gift thank-you: not measured; estimates of about 400/100 and 300/150 tokens, about \$0.0001 each
+- AI cost per month, from the measured runs: board 4 × \$0.030, moments 160 × \$0.0016, new signups 60 × \$0.0005, digests 4 × \$0.0001, gifts 60 × \$0.0001: **about \$0.42 a month** at \$0.10 per million input and \$0.50 per million output tokens. The volumes (60 signups and 160 moments a month) are assumptions; 60 signups matches the pack's 84 signups over six weeks.
 - Hosting and software per month: \$0. It runs on a laptop with Python's standard library.
 - Volunteer work per month to run and review it: reading and approving the board's drafts each week (47 offers and 13 check-ins on Dec 13; fewer once the backlog clears), reading one digest a week, and reviewing hand-offs.
 - What still works if the AI budget is zero: everything. The template path is the default.
@@ -105,5 +109,5 @@ The problem, the evidence and the solution are in [`README.md`](README.md). This
 
 - Repo URL: https://github.com/devSebb/claude-impact-project
 - MIT License in the repo's root: yes
-- Commit or tag to judge: TODO (the merge commit of this branch)
+- Commit or tag to judge: the latest commit on `main`; all six test suites last passed at `b24694d`.
 - Screenshots or a short video: none yet
