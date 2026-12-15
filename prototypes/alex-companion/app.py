@@ -21,6 +21,21 @@ import companion as C  # noqa: E402
 
 from http_json import JsonHandler, OPT_OUT as OPT_OUT_RE, public_text
 from qwell_data import DataApiUnavailable
+
+def _load_style_page():  # QWELL design system (core/design.py); pages render unstyled if it is missing
+    try:
+        import importlib.util as _ilu
+        _p = Path(__file__).resolve().parents[2] / "core" / "design.py"
+        _s = _ilu.spec_from_file_location("qwell_design", _p)
+        _m = _ilu.module_from_spec(_s)
+        _s.loader.exec_module(_m)
+        return _m.style_page
+    except Exception:
+        return lambda page: page
+
+
+style_page = _load_style_page()
+
 e = html.escape
 
 CSS = """
@@ -70,8 +85,11 @@ def render(s: dict, flash: str = "", polished: dict = None, claude_reads: list =
     t_now = C.parse_t(now)
     names = {j["name"]: j["to"] for j in s["clock"]["suggested_jumps"]}
     btns = []
+    owned = C.shell_owns_clock()
     for label, target in C.JUMPS:
         t = C.parse_t(names.get(target, target))
+        if owned and t < t_now:
+            continue  # the demo shell owns the clock: no backward jumps
         cls = "" if t >= t_now else "ghost"
         title = "earlier than now: resets the clock and outbox, then advances" if t < t_now else ""
         btns.append(f"<button class='{cls}' name='to' value='{e(target)}' title='{title}'>{e(label)}</button>")
@@ -79,8 +97,10 @@ def render(s: dict, flash: str = "", polished: dict = None, claude_reads: list =
     nxt_btn = (f"<button class='ghost' name='to' value='{e(nxt)}'>Next follow-up ({e(C.short_date(nxt))})</button>"
                if nxt else "")
     out.append(f"<div class='card'><h2>Scenario clock: {e(now)}</h2><form method='post' action='/jump'>{''.join(btns)}{nxt_btn}</form>"
-               f"<form method='post' action='/reset'><button class='ghost'>Reset (clock and outbox to Nov 2)</button></form>"
-               f"<p class='small muted'>The clock only moves forward. A button earlier than now resets, then advances.</p></div>")
+               + ("<p class='small muted'>The demo console owns the clock: it only moves forward, and passed moments are hidden.</p></div>"
+                  if owned else
+                  "<form method='post' action='/reset'><button class='ghost'>Reset (clock and outbox to Nov 2)</button></form>"
+                  "<p class='small muted'>The clock only moves forward. A button earlier than now resets, then advances.</p></div>"))
     handoffs = [x for x in s["extracted"] if x["handoff"]]
     for x in handoffs:
         out.append(f"<div class='alert'>{e(x['id'])}: {e(x['handoff'])} No draft is made for this message.</div>")
@@ -197,7 +217,7 @@ class Handler(JsonHandler):
         pass
 
     def _send(self, code, text, ctype="text/html; charset=utf-8", location=None):
-        data = text.encode()
+        data = (style_page(text) if ctype.startswith("text/html") else text).encode()
         self.send_response(code)
         self.send_header("Content-Type", ctype)
         self.send_header("Content-Length", str(len(data)))
@@ -248,8 +268,7 @@ class Handler(JsonHandler):
                 result = C.jump(self.mock, f.get("to", ""))
                 message = f"Clock now {result['now']}" if result["ok"] else result["error"]
             elif action == "/reset":
-                C.reset(self.mock)
-                result = {"ok": True, "now": self.mock.get("/clock")["now"]}
+                result = C.reset(self.mock) or {"ok": True, "now": self.mock.get("/clock")["now"]}
                 message = "Reset to Nov 2, 9:00 am. Outbox cleared."
             else:
                 result = self._approve(f, api)

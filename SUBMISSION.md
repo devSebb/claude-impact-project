@@ -15,6 +15,7 @@ The problem, the evidence and the solution are in [`README.md`](README.md). This
 ## 2. The demo judges see by 8:00
 
 - Starting point: run `./run_demo.sh`. Alex and the board share one scenario clock starting November 2. The digest defaults to December 13. Files: `data/org-ops/volunteer-journey/`, `data/story/`, `data/org-ops/volunteers.csv`, `data/shared/contact_preferences.csv`. Endpoints: `/org/signups`, `/org/activation`, `/org/opportunities`, `/org/onboarding/status`, `/org/assignments`, `/clock`, `/story/alex`, `/test-inbox`, `/contact-preferences`, `/outbox`.
+- For the console-led walkthrough in [DEMO.md](DEMO.md), use `python3 run_demo.py` instead. The console at http://127.0.0.1:8800 controls the clock and includes the typed intake demo on 8805.
 - Steps in the demo:
   1. **Gift notice** (`prototypes/gift-notice`): paste `Dec 10, 2026. Juniper Circle gave $250 for volunteer training. Gift reference DEMO-017.`, approve, export CSV; paste it again: flagged, total still \$250, one thank-you.
   2. **Alex's weeks** (`prototypes/alex-companion`): Nov 2 first offer (OPP-101, 30 of Alex's 40 minutes, editing) with a follow-up set; Nov 18 thanks citing the proofread that caught a wrong date; Nov 25 Alex's email cuts time to 15 minutes and the next offer is 15 minutes; Dec 8 fundraising paused, program updates continue, one message for Alex as donor and volunteer; Jan 8 Alex repeats 15 minutes and the plan holds.
@@ -26,20 +27,20 @@ The problem, the evidence and the solution are in [`README.md`](README.md). This
   - A short update for the director: the Monday digest.
   - Research kept apart: Alex's survey mention (`AX-15`) shows only as "kept out"; nothing reads it into Alex's record.
 - Planted cases handled (each has a test): Alex's time drop (`AX-08`) and its January repeat (`AX-19`); Alex's fundraising pause (`AX-14`); the duplicate signup `SU-0009`/`SU-0038`; the paused `SU-0023`; `SU-0024` asked for no donation emails; the business owner `SU-0044` (to the CRO); the access request `SU-0031` (to a person, fitting remote tasks listed); the Spanish signup `SU-0047`; the remote-only `SU-0042`; the six unanswered signups; `SU-0022` and `SU-0043` placed without follow-up; `SU-0045`'s missed invite; agreements unsigned 12 days or more; the duplicate gift notice; Alex's repeated `DEMO-AX-1201` gift in the ActBlue-style export.
-- Scorer output: Track 1 has no scorer. `python prototypes/monday-digest/digest.py --api http://127.0.0.1:8902 --as-of 2026-12-13 --verify` prints PASS for each count against `GET /org/activation`.
+- Scorer output: Track 1 has no scorer. `python prototypes/monday-digest/digest.py --api <mock URL> --as-of 2026-12-13 --verify` prints PASS for each count against `GET /org/activation`.
 - What is simulated: sending (the mock outbox records drafts as `recorded_not_sent`), time (the scenario clock), and all data.
 
 ## 3. How another volunteer runs it
 
-Use Python 3.9 or newer with its standard library. No install, account or key is needed. From the submitted branch, run
+Use Python 3.9 or newer with its standard library. No install, account or key is needed. After merge, run
 
 ```bash
-git clone --branch submission https://github.com/devSebb/claude-impact-project.git
+git clone --branch main https://github.com/devSebb/claude-impact-project.git
 cd claude-impact-project
 ./run_demo.sh
 ```
 
-Before the merge, use `--branch integrate/data-api` in the clone command. Open [Gift notice](http://127.0.0.1:8801), [Next-step board](http://127.0.0.1:8802), [Alex companion](http://127.0.0.1:8803) or [Monday digest](http://127.0.0.1:8804). The script prints all six URLs after checking they respond. The data API uses 8788 when free and prints its alternate URL if that port is busy. The internal mock runs on 8902. [API.md](docs/API.md) covers the JSON routes, configuration and example responses.
+Before the merge, replace `--branch main` with `--branch integrate/data-api` in the clone command. Open [Gift notice](http://127.0.0.1:8801), [Next-step board](http://127.0.0.1:8802), [Alex companion](http://127.0.0.1:8803) or [Monday digest](http://127.0.0.1:8804). The script prints all six URLs after checking they respond. The data API uses 8788 when free and prints its alternate URL if that port is busy. The internal mock runs on 8902. [API.md](docs/API.md) covers the JSON routes, configuration and example responses.
 
 **Pause with Ctrl-C** in the launcher terminal. This stops all six child processes. Nothing runs on a schedule. Restarting rebuilds the synthetic vault and operations store, generates fresh references, and clears the in-memory clock history, assignments and outbox. Gift records persist until a reviewer uses Reset all. Alex's reset and backward jumps clear the shared clock and outbox only.
 
@@ -49,8 +50,20 @@ Run the intake, API and privacy checks with `python3 -m unittest tests.test_inta
 python3 prototypes/gift-notice/test_gift_notice.py
 python3 prototypes/next-step-board/test_board.py
 python3 prototypes/alex-companion/test_alex.py
+python3 prototypes/intake/test_intake.py
+python3 core/test_counts.py
 (cd prototypes/monday-digest && python3 -m unittest test_digest)
 ```
+
+For the full console, `python3 run_demo.py --reset` in another terminal restarts its mock and empties the demo gift ledger. Ctrl-C stops the console and its children. Run only one launcher at a time.
+
+- Where settings live: each prototype's main file (`app.py`; `companion.py` for Alex; `digest.py` for the digest) holds its model name (`MODEL`) and draft templates; command-line options set the mock URL, port and clock. A volunteer may change templates, ports and the clock; the consent and hand-off rules should change only with the owner's approval.
+- **Optional: the role-enforced database layer (gestalt Postgres).** `db/setup.sh` stands up the same `gestalt` DB used on the build VM, or upgrades it in place without dropping anything. It needs local PostgreSQL 14+, sudo and `pip install psycopg2-binary`. Run `bash db/setup.sh`; it ends with an RLS self-check and `SETUP OK`. Four roles log in as themselves:
+  - `chief_of_staff` plans, and is the only role that can delegate
+  - `finance` and `operations` write only their own rows
+  - `redteam` reads everything and writes findings only
+
+  Every write lands in an append-only `audit_log`. The backend that uses it, with its run steps and what is not built yet, is described in [`prototypes/ops-cockpit/README.md`](prototypes/ops-cockpit/README.md). The demo above does not need it.
 
 ## 4. What it costs after the free credits
 

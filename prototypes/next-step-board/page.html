@@ -48,6 +48,7 @@
     <th></th><th>Person</th><th>Status</th><th>Stuck reason</th><th>Next step</th><th>Task or hand-off, and why</th><th>Draft (edit before approving)</th>
   </tr></thead><tbody></tbody></table></div>
   <h2>Recurring stuck points</h2>
+  <p id="stuckdef" class="muted"></p>
   <div class="card"><table id="recurring"><thead><tr><th>Count</th><th>Stuck reason</th><th>Suggested process fix</th><th>People</th></tr></thead><tbody></tbody></table></div>
 </main>
 <script>
@@ -63,8 +64,9 @@ async function load() {
   if (b.error) { document.getElementById("asof").textContent = "Board unavailable. " + b.error; return; }
   const counts = {}; b.rows.forEach(x => counts[x.next_step] = (counts[x.next_step] || 0) + 1);
   document.getElementById("asof").textContent = `As of ${b.as_of} (scenario clock). ${b.rows.length} rows. ` +
-    Object.entries(counts).map(([k, v]) => `${k}: ${v}`).join(", ") + ". Activation counts from GET /org/activation: " +
-    Object.entries(b.activation_counts).map(([k, v]) => `${k} ${v}`).join(", ") + ".";
+    Object.entries(counts).map(([k, v]) => `${k}: ${v}`).join(", ") + ". Activation counts: " +
+    Object.entries(b.activation_counts).map(([k, v]) => `${k} ${v}`).join(", ") + ". Definition: " + b.definitions.activation;
+  document.getElementById("stuckdef").textContent = "Stuck-reason definition: " + b.definitions.stuck;
   const tb = document.querySelector("#board tbody"); tb.innerHTML = "";
   for (const x of b.rows) {
     const stuck = (x.stuck_at ? [`${LABEL[x.stuck_at]}${x.stuck_days != null ? " " + x.stuck_days + " d" : ""}`] : []).concat(x.mismatches.map(m => LABEL[m]));

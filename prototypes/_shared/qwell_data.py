@@ -56,6 +56,10 @@ def reasons(decision):
     return ", ".join(decision.get("blocked", []) + decision.get("hold", [])) or decision["decision"]
 
 
+def intake(fields):
+    return _call("/intake", fields)
+
+
 def send_approved(vol_ref, purpose, subject, body, approved_by, related_id=None, channel=None) -> tuple[int, dict]:
     return _call("/outbox/approved", dict(vol_ref=vol_ref, purpose=purpose, subject=subject,
                                          body=body, approved_by=approved_by, related_id=related_id, channel=channel))

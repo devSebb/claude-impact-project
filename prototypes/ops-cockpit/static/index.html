@@ -1,0 +1,156 @@
+<!doctype html>
+<!--
+  prototypes/ops-cockpit/static/index.html — the QWELL ops cockpit, styled with the repo's design system.
+  LOOK: design-system/tokens.css + bridge.css (served by server.py at /design-system/), body.q-app.q-site,
+        the same header, section heads, cards, tiles, flags, tables and buttons as design-system/sample.html.
+        The only local CSS below is layout (the two panes and the scrolling thread), written with --q-* tokens.
+  LEFT: the conversation with the Chief of Staff (one click opens a thread).
+  RIGHT: what needs a person, the four roles, inter-agent messages, the work queue, findings, the audit trail,
+         read live from the gestalt DB via /api/state.
+  Every DB-sourced string is inserted with textContent (never innerHTML). No external requests besides
+  the design system's own font import.
+-->
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>QWELL ops cockpit</title>
+<link rel="stylesheet" href="/design-system/tokens.css">
+<link rel="stylesheet" href="/design-system/bridge.css">
+<style>
+  /* layout only; colors, type, borders and shadows come from the design system */
+  .cockpit { max-width: none; display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1.15fr);
+             gap: var(--q-s8); align-items: start; }
+  @media (max-width: 980px) { .cockpit { grid-template-columns: 1fr; } }
+  .chat { position: sticky; top: 90px; display: flex; flex-direction: column; gap: var(--q-s4); max-height: calc(100vh - 120px); }
+  .thread { flex: 1; min-height: 12rem; overflow: auto; display: flex; flex-direction: column; gap: var(--q-s3); padding: var(--q-s1); }
+  .msg { border: var(--q-edge); background: var(--q-white); padding: var(--q-s3) var(--q-s4); white-space: pre-wrap; max-width: 92%; }
+  .msg.from-ops_lead { align-self: flex-end; background: var(--q-pink-wash); }
+  .msg.from-chief_of_staff { box-shadow: 4px 4px 0 var(--q-ink); }
+  .msg .q-eyebrow { display: block; margin-bottom: var(--q-s1); }
+  .ask { display: flex; gap: var(--q-s3); align-items: stretch; }
+  .ask .q-input { flex: 1; min-height: 3rem; resize: vertical; }
+  .q-header__inner { flex-wrap: wrap; }
+  .q-header__inner .q-btn { padding: var(--q-s2) var(--q-s4); min-height: 40px; }
+  .roles .q-tile { gap: var(--q-s2); }
+  .roles .q-tile h3 { margin: 0; }
+  .feed .msg { max-width: 100%; }
+  .wrapcell { white-space: pre-wrap; }
+  .empty { margin: var(--q-s2) 0; }
+</style>
+</head>
+<body class="q-app q-site">
+<header class="q-header">
+  <div class="q-header__inner">
+    <span class="q-wordmark"><img class="q-wordmark__logo" src="/design-system/logo/qwell-mark.png" alt="">QWELL</span>
+    <span class="q-header__role">Ops cockpit · Chief of Staff</span>
+    <button class="q-btn q-btn--primary" id="start">Start discussion with Chief of Staff</button>
+    <button class="q-btn q-btn--dark" id="alex">Run Alex's journey (agentic)</button>
+    <span class="q-fictional">Fictional data · nothing is sent</span>
+  </div>
+</header>
+
+<main class="q-main cockpit">
+  <section class="q-card chat" aria-label="Conversation with the Chief of Staff">
+    <div class="q-section-head"><span class="q-eyebrow">01</span><h2 class="q-title" id="thread-title">Conversation</h2></div>
+    <p class="q-muted q-prose">Click <b>Start discussion with Chief of Staff</b> to open a thread, then ask for the funnel,
+      gift duplicates, the A/B cohort, a welcome for SU-ALEX, the digest, or "red team all". Or paste a gift notice.</p>
+    <div class="thread" id="thread" aria-live="polite"></div>
+    <form class="ask" id="ask">
+      <textarea class="q-input" id="q" aria-label="Message to the Chief of Staff" placeholder="Ask the Chief of Staff…" disabled></textarea>
+      <button class="q-btn q-btn--primary" id="send" disabled>Send</button>
+    </form>
+  </section>
+
+  <div class="q-stack" aria-label="Roles and inter-agent activity">
+    <div class="q-section-head"><span class="q-eyebrow">02</span><h2 class="q-title">Needs a person</h2></div>
+    <p class="q-muted">Fraud alerts and final approvals only. Everything else runs on its own and is audited.</p>
+    <div class="q-stack" id="escalations"></div>
+
+    <div class="q-section-head"><span class="q-eyebrow">03</span><h2 class="q-title">Roles</h2></div>
+    <div class="q-tiles roles" id="roles"></div>
+
+    <div class="q-section-head"><span class="q-eyebrow">04</span><h2 class="q-title">Inter-agent messages</h2></div>
+    <div class="q-stack feed" id="messages"></div>
+
+    <div class="q-section-head"><span class="q-eyebrow">05</span><h2 class="q-title">Work queue</h2></div>
+    <div class="q-table-wrap"><table class="q-table"><thead><tr><th class="q-num">#</th><th>To</th><th>Task</th><th>Status</th><th>Created by</th></tr></thead>
+      <tbody id="assignments"></tbody></table></div>
+
+    <div class="q-section-head"><span class="q-eyebrow">06</span><h2 class="q-title">Findings</h2></div>
+    <div class="q-table-wrap"><table class="q-table"><thead><tr><th class="q-num">#</th><th>By</th><th>Severity</th><th>Note</th></tr></thead>
+      <tbody id="findings"></tbody></table></div>
+
+    <div class="q-section-head"><span class="q-eyebrow">07</span><h2 class="q-title">Audit trail (append-only)</h2></div>
+    <div class="q-table-wrap"><table class="q-table"><thead><tr><th class="q-num">#</th><th>When</th><th>Actor</th><th>Action</th><th>Target</th></tr></thead>
+      <tbody id="audit"></tbody></table></div>
+  </div>
+</main>
+
+<script>
+const NAMES = {ops_lead:"Ops lead", chief_of_staff:"Chief of Staff", finance:"Finance", operations:"Operations", redteam:"Red team"};
+let thread = sessionStorage.getItem("thread") || "";
+const $ = id => document.getElementById(id);
+function el(tag, cls, text){ const e=document.createElement(tag); if(cls) e.className=cls; if(text!=null) e.textContent=text; return e; }
+function when(ts){ return ts ? new Date(ts).toLocaleTimeString() : "never"; }
+function flag(kind, text){ return el("span", "q-flag q-flag--"+kind, text); }
+function list(id, items, render){ const box=$(id); box.replaceChildren(); if(!items.length){ box.append(el("p","q-muted empty","None yet.")); return; } items.forEach(i=>box.append(render(i))); }
+function rows(id, items, cols, cells){ const tb=$(id); tb.replaceChildren();
+  if(!items.length){ const tr=el("tr"); const td=el("td","q-muted","None yet."); td.colSpan=cols; tr.append(td); tb.append(tr); return; }
+  items.forEach(i=>{ const tr=el("tr"); cells(i).forEach(([v,cls])=>{ const td=el("td",cls||null); if(v instanceof Node) td.append(v); else td.textContent=v; tr.append(td); }); tb.append(tr); }); }
+function bubble(m, extra){ const b=el("div","msg from-"+m.from_role);
+  b.append(el("span","q-eyebrow",NAMES[m.from_role]+" → "+NAMES[m.to_role]+" · "+when(m.ts)+(extra?" · "+extra:""))); b.append(document.createTextNode(m.body)); return b; }
+const SEV = {high:"stop", warn:"warn", info:"ok"};
+
+async function refresh(){
+  const s = await (await fetch("/api/state?thread="+encodeURIComponent(thread))).json();
+  list("roles", s.roles, r=>{ const c=el("div","q-tile"+(r.active?" q-tile--exception":""));
+    c.append(el("h3","q-title",NAMES[r.role]));
+    c.append(r.active ? flag("ok","Active now") : flag("draft","Standing by"));
+    c.append(el("p","q-tile__def",r.about)); c.append(el("span","q-tile__stamp","Last write "+when(r.last_write))); return c; });
+  const t=$("thread"); const atBottom = t.scrollHeight - t.scrollTop - t.clientHeight < 40; t.replaceChildren();
+  s.thread.forEach(m=>t.append(bubble(m)));
+  if(atBottom) t.scrollTop=t.scrollHeight;
+  list("messages", s.messages, m=>bubble(m, m.thread_id));
+  list("escalations", s.escalations, e=>{ const fraud = e.trigger==="fraud_alert";
+    const c=el("div", fraud ? "q-card q-handoff" : "q-card q-decide");
+    const head=el("div","q-card__head"); head.append(flag(fraud?"stop":"person", fraud?"Fraud alert":"Final approval"));
+    head.append(el("span","q-muted","#"+e.id+" · "+e.run_id));
+    head.append(e.status==="pending" ? flag("warn","Waiting for a person") : flag(e.status==="approved"?"ok":"stop", e.status+(e.decided_by?" by "+e.decided_by:"")));
+    c.append(head); c.append(el("p","wrapcell",e.summary||e.context));
+    if(e.status==="pending"){ const bar=el("div","q-row");
+      [["approved","Approve","q-btn q-btn--primary"],["rejected","Reject","q-btn q-btn--quiet quiet"]].forEach(([d,label,cls])=>{ const b=el("button",cls,label);
+        b.onclick=async()=>{ b.disabled=true; const r=await fetch("/api/escalations/"+e.id+"/decide",{method:"POST",headers:{"Content-Type":"application/json"},body:JSON.stringify({decision:d,by:"ops lead (cockpit)"})});
+          if(!r.ok){ const j=await r.json(); alert(j.error||r.status); } refresh(); }; bar.append(b); });
+      c.append(bar); }
+    return c; });
+  rows("assignments", s.assignments, 5, a=>[["#"+a.id,"q-num"],[NAMES[a.assigned_role]||a.assigned_role],[a.task,"wrapcell"],
+    [flag(a.status==="done"?"ok":"warn", a.status)],[a.created_by_role]]);
+  rows("findings", s.findings, 4, f=>[["#"+f.id,"q-num"],[f.created_by_role],[flag(SEV[f.severity]||"draft", f.severity||"note")],[f.note||"","wrapcell"]]);
+  rows("audit", s.audit, 5, a=>[["#"+a.id,"q-num"],[when(a.ts)],[a.actor_role],[a.action],[a.target_table+" #"+a.target_id]]);
+  $("q").disabled = $("send").disabled = !thread;
+  $("thread-title").textContent = thread ? "Conversation · "+thread : "Conversation";
+}
+
+$("start").onclick = async ()=>{
+  $("start").disabled = true;
+  const r = await (await fetch("/api/discussion/start",{method:"POST"})).json();
+  thread = r.thread_id; sessionStorage.setItem("thread", thread);
+  $("start").disabled = false; await refresh(); $("q").focus();
+};
+$("ask").onsubmit = async e=>{
+  e.preventDefault(); const q=$("q").value.trim(); if(!q || !thread) return;
+  $("send").disabled = true; $("q").value="";
+  const r = await fetch("/api/chat",{method:"POST",headers:{"Content-Type":"application/json"},body:JSON.stringify({thread, message:q})});
+  if(!r.ok){ const j=await r.json(); alert("The Chief of Staff could not finish: "+(j.error||r.status)); }
+  $("send").disabled = false; await refresh();
+};
+$("q").addEventListener("keydown", e=>{ if(e.key==="Enter" && !e.shiftKey){ e.preventDefault(); $("ask").requestSubmit(); } });
+$("alex").onclick = async ()=>{ const b=$("alex"); b.disabled=true; b.textContent="Running Alex's journey…";
+  const r=await fetch("/api/alex/run",{method:"POST"}); const j=await r.json();
+  if(!r.ok) alert("Run failed: "+(j.error||r.status));
+  b.disabled=false; b.textContent="Run Alex's journey (agentic)"; refresh(); };
+refresh(); setInterval(refresh, 2500);
+</script>
+</body>
+</html>

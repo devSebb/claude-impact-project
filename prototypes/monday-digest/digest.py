@@ -26,7 +26,7 @@ import sys
 import urllib.error
 import urllib.parse
 import urllib.request
-from collections import Counter, defaultdict
+from collections import Counter
 from http.server import ThreadingHTTPServer
 from pathlib import Path
 
@@ -35,19 +35,27 @@ import qwell_data as data_api
 from http_json import JsonHandler
 
 HERE = Path(__file__).resolve().parent
+
+def _load_style_page():  # QWELL design system (core/design.py); pages render unstyled if it is missing
+    try:
+        import importlib.util as _ilu
+        _p = Path(__file__).resolve().parents[2] / "core" / "design.py"
+        _s = _ilu.spec_from_file_location("qwell_design", _p)
+        _m = _ilu.module_from_spec(_s)
+        _s.loader.exec_module(_m)
+        return _m.style_page
+    except Exception:
+        return lambda page: page
+
+
+style_page = _load_style_page()
 REPO = HERE.parents[1]
+sys.path.insert(0, str(REPO))
+from core import counts as core  # noqa: E402  shared facts and definitions
 ORG = REPO / "data" / "org-ops"
 VJ = ORG / "volunteer-journey"
 DEFAULT_API = os.environ.get("MOCK_API", "http://127.0.0.1:8902")
-SNAPSHOT = dt.date(2026, 12, 13)  # onboarding_status.csv, lead_touches and baseline.json are as of this day
-ACTIVE_DAYS = 45  # README rule: a contribution in the 45 days up to and including the as-of date
-STATUSES = ("active", "inactive", "never_activated", "paused", "withdrawn")
-STEPS = [("welcome_reply", "welcome_reply_on"), ("agreement_signed", "agreement_signed_on"),
-         ("workspace_invite", "workspace_invite_on"), ("first_task_offered", "first_task_offered_on"),
-         ("first_task_done", "first_task_done_on"), ("checkin", "checkin_on")]
-DATE_COLS = ["welcome_reply_on", "agreement_sent_on", "agreement_signed_on", "workspace_invite_on",
-             "first_task_offered_on", "first_task_done_on", "checkin_on"]
-ACCESS_WORDS = ("wheelchair", "step-free", "step free", "accessible", "accessibility", "mobility")
+SNAPSHOT, STATUSES = core.SNAPSHOT, core.STATUSES  # one definition, in core/counts.py
 MODEL = "claude-haiku-5-5"
 PRICE = {"in": 0.10, "out": 0.50}  # USD per million tokens
 
@@ -70,10 +78,6 @@ FIXES = {
 }
 
 
-def _d(s) -> dt.date:
-    return dt.date.fromisoformat(str(s)[:10])
-
-
 def _csv(path: Path) -> list[dict]:
     with open(path, newline="", encoding="utf-8") as f:
         return list(csv.DictReader(f))
@@ -81,174 +85,21 @@ def _csv(path: Path) -> list[dict]:
 
 # ---------------------------------------------------------------- data
 
-class Data:
-    def __init__(self, people=None):
-        self.people_by_signup = people
-        self.signups = _csv(VJ / "signups.csv")
-        self.su = {r["signup_id"]: r for r in self.signups}
-        self.onb = _csv(VJ / "onboarding_status.csv")
-        self.opps = _csv(VJ / "opportunities.csv")
+class Data(core.Source):
+    def __init__(self):
+        super().__init__(REPO / "data")
         self.baseline = json.loads((VJ / "baseline.json").read_text())
-        comps = _csv(VJ / "task_completions.csv")
-        vols = _csv(ORG / "volunteers.csv")
-        self.shifts = defaultdict(list)
-        for s in _csv(ORG / "volunteer_shifts.csv"):
-            if s["checked_in"] == "True":  # unchecked shifts are not contributions
-                self.shifts[s["volunteer_id"]].append(_d(s["date"]))
-        self.comps = defaultdict(list)
-        for c in comps:
-            self.comps[c["person_ref"]].append(_d(c["completed_on"]))
-        linked = {r["volunteer_id"] for r in self.signups if r["volunteer_id"]}
-        # The pipeline: every website signup, plus volunteers with status new who joined another way.
-        self.people = [{"ref": r["signup_id"], "signed_up": _d(r["submitted_at"]), "vid": r["volunteer_id"], "su": r}
-                       for r in self.signups]
-        self.people += [{"ref": v["volunteer_id"], "signed_up": _d(v["joined"]), "vid": v["volunteer_id"], "su": None}
-                        for v in vols if v["status"] == "new" and v["volunteer_id"] not in linked]
-        self.by_ref = {p["ref"]: p for p in self.people}
-
-    def visible(self, day):
-        return [p for p in self.people if p["signed_up"] <= day]
-
-    def held(self, p, day):
-        """paused / withdrawn from the signup's status, from its status_updated date on."""
-        r = p["su"]
-        if r and r["status"] in ("paused", "withdrawn") and _d(r["status_updated"]) <= day:
-            return r["status"], _d(r["status_updated"])
-        return None, None
-
-    def signup_status(self, r, day):
-        """The signup's status as it stood at the end of `day`."""
-        if _d(r["status_updated"]) <= day:
-            return r["status"]
-        return "contacted" if r["first_reply_on"] and _d(r["first_reply_on"]) <= day else "new"
-
-
-def activation(data: Data, day: dt.date) -> dict:
-    out = {}
-    for p in data.visible(day):
-        cs = sorted([x for x in data.shifts.get(p["vid"] or "", []) if p["signed_up"] <= x <= day]
-                    + [x for x in data.comps.get(p["ref"], []) if x <= day])
-        held, _ = data.held(p, day)
-        if held:
-            st = held
-        elif not cs:
-            st = "never_activated"
-        else:
-            st = "active" if (day - cs[-1]).days < ACTIVE_DAYS else "inactive"
-        out[p["ref"]] = {"status": st, "signed_up": p["signed_up"], "first": cs[0] if cs else None,
-                         "last": cs[-1] if cs else None, "n": len(cs)}
-    return out
-
-
-def counts_of(act: dict) -> dict:
-    c = Counter(r["status"] for r in act.values())
-    return {k: c.get(k, 0) for k in STATUSES}
-
-
-def onboarding(data: Data, day: dt.date) -> list[dict]:
-    """onboarding_status.csv as it stood at the end of `day`: later dates hidden, stuck point recomputed."""
-    out = []
-    for o in data.onb:
-        p = data.by_ref[o["person_ref"]]
-        if p["signed_up"] > day:
-            continue
-        v = {c: (o[c] if o[c] and _d(o[c]) <= day else "") for c in DATE_COLS}
-        v.update(ref=o["person_ref"], signed_up=p["signed_up"],
-                 lead_touches=int(o["lead_touches"]) if day == SNAPSHOT else None)
-        held, since = data.held(p, day)
-        if held == "paused":
-            v.update(stuck_at="paused", days=(day - since).days)
-            out.append(v)
-            continue
-        last, v["stuck_at"], v["days"] = p["signed_up"], "", None
-        for step, col in STEPS:
-            if not v[col]:
-                if step == "agreement_signed" and v["agreement_sent_on"]:
-                    last = _d(v["agreement_sent_on"])
-                v["stuck_at"], v["days"] = step, (day - last).days
-                break
-            last = _d(v[col])
-        out.append(v)
-    return out
-
-
-def reason(o) -> str:
-    if o["stuck_at"] == "agreement_signed":
-        return "agreement_unsigned" if o["agreement_sent_on"] else "agreement_never_sent"
-    return o["stuck_at"]
 
 
 # ---------------------------------------------------------------- the digest
 
-def open_remote_opps(data: Data, day: dt.date, max_minutes=30) -> list[str]:
-    return [o["opp_id"] for o in data.opps
-            if o["remote_ok"] == "True" and int(o["minutes_needed"]) <= max_minutes and _d(o["posted_on"]) <= day
-            and _d(o["due"]) >= day and (o["status"] == "open" or (o["closed_on"] and _d(o["closed_on"]) > day))]
-
-
-def exceptions(data: Data, day: dt.date, onb: list[dict]) -> list[dict]:
-    """Stalls and hand-offs that need a person. IDs and the stuck step only; no names, no ranking."""
-    by = {o["ref"]: o for o in onb}
-    items, done = [], set()
-
-    def add(kind, refs, stuck, days, action, owner):
-        items.append({"kind": kind, "refs": refs, "stuck": stuck, "days": days, "action": action, "owner": owner})
-        done.update(refs)
-
-    for r in data.signups:  # hand-offs first: they leave the volunteer queue
-        o = by.get(r["signup_id"])
-        if not o or o["stuck_at"] == "paused":
-            continue
-        if "Partner my business" in r["how_to_help"]:
-            add("Hand-off", [r["signup_id"]], "A business owner in the volunteer queue" + (f"; {FIXES[reason(o)][0].lower()}" if reason(o) in FIXES else ""),
-                o["days"], "Hand to the CRO to answer the partnership ask; take out of the volunteer count.", "CRO")
-        elif any(w in (r["skills_free_text"] + " " + r["availability_free_text"] + " " + r["notes"]).lower()
-                 for w in ACCESS_WORDS) and not o["first_task_offered_on"]:
-            fits = ", ".join(open_remote_opps(data, day)[:3]) or "none open today"
-            add("Hand-off", [r["signup_id"]], "Asked for an access accommodation; no first task offered",
-                o["days"], f"A person confirms the accommodation and offers a remote task (fits today: {fits}).", "ops_lead")
-
-    dups = defaultdict(list)  # The independent CLI verifier also runs without a data service.
-    for r in data.signups:
-        if r["signup_id"] in by:
-            sid = r["signup_id"]
-            key = data.people_by_signup[sid]["vol_ref"] if data.people_by_signup is not None else r["email"].strip().lower()
-            dups[key].append(sid)
-    for refs in dups.values():
-        if len(refs) > 1 and all(by[x]["stuck_at"] == "welcome_reply" for x in refs):
-            add("No reply over 7 days", refs, "Same person signed up twice; no reply to either",
-                max(by[x]["days"] for x in refs), "Merge into one record and send one reply that apologizes for the wait.", "ops_lead")
-
-    for o in sorted(onb, key=lambda o: -(o["days"] or 0)):
-        ref, st, n = o["ref"], o["stuck_at"], o["days"]
-        if ref in done:
-            continue
-        su = data.su.get(ref)
-        if st == "welcome_reply" and n > 7:
-            add("No reply over 7 days", [ref], "No reply to the signup", n,
-                "Send the welcome reply with the agreement link this week.", "ops_lead")
-        elif st == "first_task_done" and su and data.signup_status(su, day) == "placed" and n > 7:
-            add("Placed, no follow-up", [ref], "On the roster; first task offered, not done, no follow-up", n,
-                "Check in: ask if the task still fits, offer a smaller or remote one.", "ops_lead")
-        elif st == "workspace_invite" and n > 1:
-            add("Missed workspace invite", [ref], "Agreement signed; the automatic workspace invite never went", n,
-                "Send the workspace invite today and check why the automation missed it.", "ops_lead")
-        elif st == "agreement_signed" and o["agreement_sent_on"] and n >= 12:
-            add("Agreement unsigned 12+ days", [ref], "Volunteer agreement sent, not signed", n,
-                "A friendly reminder, and ask if anything in the agreement is unclear.", "ops_lead")
-    return items
-
-
 KIND_ORDER = ["Hand-off", "No reply over 7 days", "Placed, no follow-up", "Missed workspace invite", "Agreement unsigned 12+ days"]
 
 
-def recurring(onb: list[dict]) -> list[dict]:
-    groups = defaultdict(list)
-    for o in onb:
-        if o["stuck_at"] and o["stuck_at"] != "paused":
-            groups[reason(o)].append(o["days"])
-    rows = [{"reason": k, "label": FIXES[k][0], "count": len(v), "median_days": statistics.median(v), "fix": FIXES[k][1]}
-            for k, v in groups.items()]
+def recurring(stuck: dict) -> list[dict]:
+    """The shared stuck-reason counts from core (people, duplicates merged), with labels, medians and fixes."""
+    rows = [{"reason": k, "label": FIXES[k][0], "count": len(v), "median_days": statistics.median(x["days"] for x in v),
+             "fix": FIXES[k][1]} for k, v in stuck["members"].items()]
     return sorted(rows, key=lambda r: (-r["count"], r["reason"]))
 
 
@@ -271,12 +122,14 @@ def measures(data: Data, day: dt.date, act: dict, onb: list[dict]) -> dict:
 
 
 def build(data: Data, day: dt.date) -> dict:
-    act = activation(data, day)
+    shared = core.report(data, day, labels={k: v[0] for k, v in FIXES.items()})
+    act, onb = shared["act"], shared["onb"]
     prev = day - dt.timedelta(days=7)
-    onb = onboarding(data, day)
-    return {"as_of": day, "prev": prev, "counts": counts_of(act), "prev_counts": counts_of(activation(data, prev)),
-            "people": len(act), "onb": onb, "exceptions": exceptions(data, day, onb),
-            "recurring": recurring(onb), "measures": measures(data, day, act, onb)}
+    return {"as_of": day, "prev": prev, "counts": shared["activation"]["counts"],
+            "prev_counts": core.status_counts(core.activation(data, prev)),
+            "people": len(act), "onb": onb, "exceptions": shared["exceptions"]["items"],
+            "recurring": recurring(shared["stuck"]), "measures": measures(data, day, act, onb),
+            "definitions": {k: shared[k]["definition"] for k in ("activation", "stuck", "exceptions")}}
 
 
 # ---------------------------------------------------------------- re-checks
@@ -429,13 +282,15 @@ def render_md(rep, checks, summary, note) -> str:
     L = [f"# QWELL volunteer pipeline: {_title(d)}", "",
          f"As of the end of {_fmt_day(d)}. Every number below is computed from `data/org-ops/` and re-checked by code.", "",
          f"> {summary}", f">", f"> _{note}_", "",
-         f"## People ({rep['people']} in the pipeline)", "",
+         f"## Activation ({rep['people']} pipeline records)", "",
+         f"_Definition: {rep['definitions']['activation']}_", "",
          f"**Check:** {_check_line(checks)}", "",
          f"| Status | {d:%b} {d.day} | {rep['prev']:%b} {rep['prev'].day} | Change |", "|---|---:|---:|---:|"]
     for s in STATUSES:
         L.append(f"| {s.replace('_', ' ')} | {c[s]} | {p[s]} | {_delta(c[s] - p[s])} |")
     L += ["", f"## Needs a person this week ({len(rep['exceptions'])})", "",
-          "IDs only. Each is a stuck step, not a judgment of the person.", ""]
+          "IDs only. Each is a stuck step, not a judgment of the person.", "",
+          f"_Definition: {rep['definitions']['exceptions']}_", ""]
     for kind in KIND_ORDER:
         rows = [e for e in rep["exceptions"] if e["kind"] == kind]
         if rows:
@@ -443,6 +298,7 @@ def render_md(rep, checks, summary, note) -> str:
             L += [f"| {' + '.join(e['refs'])} | {e['stuck']} | {e['days']} | {e['action']} | {e['owner']} |" for e in rows]
             L.append("")
     L += ["## Recurring stuck points: approve or decline each fix", "",
+          f"_Definition: {rep['definitions']['stuck']}_", "",
           "| Stuck point | People | Median days waiting | Suggested process fix | Decision |", "|---|---:|---:|---|---|"]
     L += [f"| {r['label']} | {r['count']} | {r['median_days']:g} | {r['fix']} | [ ] approve [ ] decline |" for r in rep["recurring"]]
     lt = (f"{m['lead_touches_per_10']} ({m['lead_touches']} touches across {m['lead_touch_people']} people)"
@@ -477,12 +333,14 @@ def render_html(rep, checks, summary, note, picker=False) -> str:
     h += [f"<h1>{e(_title(d))}</h1>",
           f"<p class=muted>QWELL volunteer pipeline as of the end of {e(_fmt_day(d))}. Every number is computed from the data files and re-checked by code.</p>",
           f"<div class=card><p>{e(summary)}</p><p class=muted><small>{e(note)}</small></p></div>",
-          f"<h2>People ({rep['people']} in the pipeline)</h2>",
+          f"<h2>Activation ({rep['people']} pipeline records)</h2>",
+          f"<p class=muted><small>Definition: {e(rep['definitions']['activation'])}</small></p>",
           f"<div class='card {'ok' if ok else 'bad'}'>{e(_check_line(checks))}</div>",
           f"<table><tr><th>Status</th><th>{d:%b} {d.day}</th><th>{rep['prev']:%b} {rep['prev'].day}</th><th>Change</th></tr>"]
     h += [f"<tr><td>{s.replace('_', ' ')}</td><td class=n>{c[s]}</td><td class=n>{p[s]}</td><td class=n>{_delta(c[s] - p[s])}</td></tr>" for s in STATUSES]
     h += ["</table>", f"<h2>Needs a person this week ({len(rep['exceptions'])})</h2>",
-          "<p class=muted>IDs only. Each is a stuck step, not a judgment of the person.</p>"]
+          "<p class=muted>IDs only. Each is a stuck step, not a judgment of the person.</p>",
+          f"<p class=muted><small>Definition: {e(rep['definitions']['exceptions'])}</small></p>"]
     for kind in KIND_ORDER:
         rows = [x for x in rep["exceptions"] if x["kind"] == kind]
         if rows:
@@ -490,6 +348,7 @@ def render_html(rep, checks, summary, note, picker=False) -> str:
             h += [f"<tr><td>{e(' + '.join(x['refs']))}</td><td>{e(x['stuck'])}</td><td class=n>{x['days']}</td><td>{e(x['action'])}</td><td>{e(x['owner'])}</td></tr>" for x in rows]
             h.append("</table>")
     h += ["<h2>Recurring stuck points: approve or decline each fix</h2>",
+          f"<p class=muted><small>Definition: {e(rep['definitions']['stuck'])}</small></p>",
           "<table><tr><th>Stuck point</th><th>People</th><th>Median days waiting</th><th>Suggested process fix</th><th>Decision</th></tr>"]
     for r in rep["recurring"]:
         k = f"{d}-{r['reason']}"
@@ -545,12 +404,12 @@ def handler(api: str):
                 people = data_api.people()
             except data_api.DataApiUnavailable:
                 return self.send_json(503, {"error": "held, data API down"})
-            rep, checks = run(day, api, data=Data(people))
+            rep, checks = run(day, api, data=Data())
             if u.path == "/api/digest":
                 return self.send_json(200, digest_json(rep, checks, people))
             summary, note = template_summary(rep), "Template summary."
             body = (render_md(rep, checks, summary, note) if u.path == "/digest.md"
-                    else render_html(rep, checks, summary, note, picker=True)).encode()
+                    else style_page(render_html(rep, checks, summary, note, picker=True))).encode()
             self.send_response(200)
             self.send_header("Content-Type", "text/markdown; charset=utf-8" if u.path.endswith(".md") else "text/html; charset=utf-8")
             self.end_headers()

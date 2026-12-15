@@ -1,0 +1,12 @@
+gift_id,date,donor,amount,purpose,reference,source_notice,approved_by,approved_at,thank_you_draft,data_note
+G-0001,2026-12-10,Juniper Circle,250.00,volunteer training,DEMO-017,"Dec 10, 2026. Juniper Circle gave $250 for volunteer training. Gift reference DEMO-017.",Demo Volunteer,2026-12-14T23:53:53Z,"Hi Juniper Circle,
+
+Thank you for your $250 gift for volunteer training. We've written that purpose on your gift record.
+
+Your gift reached us on December 10, 2026 (reference DEMO-017).
+
+Thank you for backing the people who make QWELL work.
+
+The QWELL Community Foundation team
+
+This note is from QWELL Community Foundation. If you'd rather not get thank-you notes from us, reply and tell us, and we'll stop.",FICTIONAL demo data (Claude Impact Lab) - not a real gift

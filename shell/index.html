@@ -1,0 +1,110 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Demo console · QWELL</title>
+<style>
+body{margin:0;font:500 16px/24px 'Plus Jakarta Sans',system-ui,sans-serif;color:#24212B;
+ background:linear-gradient(#FAC1AC,#FFDC94 30%,#FAC1AC 60%,#D5AFE2) fixed;height:100vh;display:flex;flex-direction:column}
+header{padding:16px 24px 8px;display:flex;flex-wrap:wrap;align-items:baseline;gap:8px 24px}
+h1{font-size:32px;line-height:40px;font-weight:800;margin:0}
+.muted{color:rgba(36,33,43,.72)} .small{font-size:14px;line-height:20px;font-weight:600}
+.clock{background:#fff;border-radius:999px;padding:6px 16px;font-weight:700}
+.clock.down{background:#FABFC5}
+.wrap{flex:1;display:flex;gap:16px;padding:8px 24px 24px;min-height:0}
+nav{width:360px;flex:none;overflow-y:auto}
+.step{background:#fff;border-radius:16px;padding:12px 16px;margin:0 0 8px;border:2px solid transparent}
+.step.active{border-color:#E44B7E}
+.step.passed{background:#F5F1EC;opacity:.6}
+.step h2{font-size:16px;line-height:20px;font-weight:800;margin:0 0 4px}
+.step p{margin:0 0 8px;font-size:14px;line-height:20px}
+.chip{display:inline-block;background:#F5F1EC;border-radius:999px;padding:2px 10px;font-size:14px;font-weight:600}
+.chip.here{background:#D1C4EB}.chip.ahead{background:#FFD6B6}.chip.off{background:#FABFC5}
+button{font:700 16px/20px inherit;font-family:inherit;border:0;border-radius:999px;padding:8px 16px;cursor:pointer;
+ background:#24212B;color:#fff;margin:4px 4px 0 0}
+button.ghost{background:#F5F1EC;color:#24212B}
+button:disabled{opacity:.35;cursor:default}
+a{color:#24212B;font-weight:700}
+section{flex:1;display:flex;flex-direction:column;background:#fff;border-radius:16px;overflow:hidden;min-width:0}
+.bar{padding:8px 16px;border-bottom:1px solid #E6E0D9;display:flex;justify-content:space-between;gap:16px}
+iframe{flex:1;border:0;width:100%}
+.flash{background:#24212B;color:#fff;border-radius:12px;padding:8px 16px;margin:0 24px 8px}
+.flash:empty{display:none}
+</style>
+</head>
+<body>
+<header>
+  <h1>QWELL demo console</h1>
+  <span id="clock" class="clock">Scenario clock: reading...</span>
+  <span class="small muted">Synthetic data only. Nothing is sent. The clock only moves forward.</span>
+  <button id="restart" class="ghost" hidden>Restart rehearsal</button>
+</header>
+<div id="flash" class="flash"></div>
+<div class="wrap">
+  <nav id="steps"></nav>
+  <section>
+    <div class="bar"><b id="frame-title">Pick a step on the left</b><a id="frame-link" href="#" target="_blank" hidden>Open in a new tab</a></div>
+    <iframe id="frame" title="Prototype"></iframe>
+  </section>
+</div>
+<script>
+let state = null, active = null;
+const $ = id => document.getElementById(id);
+const fmt = iso => new Date(iso).toLocaleString('en-US', {timeZone: 'America/Chicago', month: 'short', day: 'numeric',
+  hour: 'numeric', minute: '2-digit'});
+function flash(msg) { $('flash').textContent = msg || ''; }
+
+async function api(path, body) {
+  const r = await fetch(path, body === undefined ? {} : {method: 'POST', headers: {'Content-Type': 'application/json'},
+    body: JSON.stringify(body)});
+  return [r.status, await r.json()];
+}
+
+function render() {
+  const c = $('clock');
+  c.textContent = state.mock_up ? 'Scenario clock: ' + fmt(state.now) + ' (Austin)' : 'Mock API not answering at ' + state.mock;
+  c.className = 'clock' + (state.mock_up ? '' : ' down');
+  $('restart').hidden = !state.can_restart;
+  $('steps').innerHTML = state.steps.map(s => {
+    const label = {passed: 'passed', here: 'now', ahead: 'moves the clock to ' + fmt(s.at), unknown: 'clock unknown'}[s.status];
+    const off = !s.port ? 'app not started' : !s.app_up ? 'app not answering' : '';
+    return `<div class="step ${s.status === 'passed' ? 'passed' : ''} ${active === s.id ? 'active' : ''}">
+      <h2>${s.n}. ${s.title}</h2><p>${s.show}</p>
+      <span class="chip ${s.status}">${label}</span> ${off ? `<span class="chip off">${off}</span>` : ''}<br>
+      <button data-step="${s.id}" ${s.status === 'passed' || s.status === 'unknown' || !s.port ? 'disabled' : ''}>
+        ${s.status === 'passed' ? 'Locked' : 'Go'}</button></div>`;
+  }).join('');
+  document.querySelectorAll('button[data-step]').forEach(b => b.onclick = () => go(b.dataset.step));
+}
+
+async function refresh() {
+  try { [, state] = await api('/api/state'); render(); } catch (e) { flash('Demo console not answering.'); }
+}
+
+async function go(id) {
+  const [code, out] = await api('/api/go', {step: id});
+  if (code !== 200) { flash(out.error); return refresh(); }
+  state = out; active = id; flash('');
+  const s = state.steps.find(x => x.id === id);
+  $('frame-title').textContent = s.n + '. ' + s.title;
+  $('frame-link').href = s.url; $('frame-link').hidden = false;
+  $('frame').src = s.url;
+  render();
+}
+
+$('restart').onclick = async () => {
+  if (!confirm('Restart the mock API? The clock goes back to Nov 2 and the outbox and assignments are cleared.')) return;
+  flash('Restarting the mock...');
+  const [code, out] = await api('/api/restart', {});
+  if (code !== 200) return flash(out.error);
+  state = out; active = null; $('frame').src = 'about:blank'; $('frame-link').hidden = true;
+  $('frame-title').textContent = 'Pick a step on the left';
+  flash(out.note); render();
+};
+
+refresh();
+setInterval(refresh, 3000);
+</script>
+</body>
+</html>

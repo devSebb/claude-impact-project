@@ -91,3 +91,7 @@ For approval send `clock` (the string in `draft.clock`), `subject`, `body` and `
 | GET | `/api/digest?as_of=2026-12-13` | Return counts, exceptions, recurring problems, January measures and the CLI checks | <code>{<br>"people":84,"checks":[{"name":"active on 2026-12-13 vs GET /org/activation","expected":14,"got":14,"pass":true}]<br>}</code> |
 
 The date defaults to December 13. Use `YYYY-MM-DD`. That snapshot has 16 checks. Other dates have only the checks with a source available for that date. Inspect every `pass` before displaying a verified total. The digest counts 84 source records, matching the mock. The board merges two signups into one person and displays 83 rows. `GET /digest.md` returns Markdown.
+
+## Compatibility with the demo console
+
+The team's separate `python3 run_demo.py` launcher starts the same four interfaces and data API alongside the console and its typed intake demo. Run one launcher at a time. The console owns the scenario clock, so Alex rejects resets and backward jumps in that mode. The console uses its own `.local/console` stores. The [typed intake demo](../prototypes/intake/README.md) on 8805 accepts synthetic form fields and provides raw test presets. It is outside the five-port identity-free UI contract. Its approved messages also go through the data API.

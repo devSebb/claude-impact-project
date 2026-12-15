@@ -1,0 +1,50 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Sign in · QWELL</title>
+<style>
+  /* Mock sign-in for the demo. Any username and password work; nothing is checked, sent or stored. */
+  .login-wrap { min-height: calc(100vh - 80px); display: grid; place-items: center; padding: 32px 16px; }
+  .login { width: 100%; max-width: 440px; padding: 32px; }
+  .login h1 { margin: 0 0 8px; }
+  .login form { display: grid; gap: 16px; margin-top: 24px; }
+  .login label { display: grid; gap: 6px; font-weight: 700; font-size: 14px; }
+  .login .q-input { width: 100%; padding: 10px 12px; font: inherit; }
+  .login .q-btn { width: 100%; justify-content: center; }
+  .login .note { font-size: 13px; margin: 16px 0 0; }
+</style>
+</head>
+<body>
+<header class="q-header">
+  <div class="q-header__inner">
+    <span class="q-wordmark"><span class="q-wordmark__logo" aria-hidden="true" style="width:1.75em;background:var(--q-logo-mark) center/contain no-repeat"></span>QWELL</span>
+    <span class="q-header__role">Volunteer and donor desk</span>
+    <span class="q-fictional">Fictional data</span>
+  </div>
+</header>
+<main class="login-wrap">
+  <div class="q-card login">
+    <h1>Welcome back</h1>
+    <p class="q-muted">Volunteer sign-in. Example volunteer: Alex Reyes (they/them), V-ALEX, editing and proofreading, weekday evenings.</p>
+    <form id="login" autocomplete="off">
+      <label>Email or username
+        <input class="q-input" id="username" name="username" type="text" placeholder="alex.reyes@example.net">
+      </label>
+      <label>Password
+        <input class="q-input" id="password" name="password" type="password" placeholder="••••••••  (any password works)" autocomplete="off">
+      </label>
+      <button class="q-btn q-btn--primary" type="submit">Sign in</button>
+    </form>
+    <p class="note q-muted">Demo only: any username and password sign you in. Nothing is checked, sent or saved.</p>
+  </div>
+</main>
+<script>
+  document.getElementById('login').addEventListener('submit', (e) => {
+    e.preventDefault();
+    window.location.href = '/console';
+  });
+</script>
+</body>
+</html>
