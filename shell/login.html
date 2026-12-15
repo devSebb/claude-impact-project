@@ -14,6 +14,22 @@
   .login .q-input { width: 100%; padding: 10px 12px; font: inherit; }
   .login .q-btn { width: 100%; justify-content: center; }
   .login .note { font-size: 13px; margin: 16px 0 0; }
+  .login { max-width: 560px; }
+  .login .mode { display: flex; gap: 8px; margin-bottom: 24px; }
+  .login .mode .q-chip { flex: 1; min-height: 44px; cursor: pointer; font-weight: 700; text-transform: uppercase; letter-spacing: .04em; box-shadow: none; }
+  .login section { border: 0 !important; box-shadow: none !important; background: none !important; }
+  .login fieldset { border: 0; border-top: 2px solid var(--q-ink); margin: 8px 0 0; padding: 16px 0 0; display: grid; gap: 12px; }
+  .login legend { font: 400 1.1rem/1 var(--q-poster); text-transform: uppercase; letter-spacing: .04em; padding-right: 8px; }
+  .login .two { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; }
+  .login .ask { margin: 0; font-weight: 700; font-size: 14px; }
+  .login .checks { display: flex; flex-wrap: wrap; gap: 8px 16px; }
+  .login .check { display: flex; align-items: center; gap: 8px; font-weight: 500; font-size: 15px; }
+  .login .check input { width: 18px; height: 18px; accent-color: #111; }
+  .login textarea.q-input { resize: vertical; }
+  .login .mode button.q-chip { background: #fff !important; color: #111 !important; box-shadow: none !important; border: 2px solid #111 !important; }
+  .login .mode button.q-chip[aria-pressed="true"] { background: #111 !important; color: #F7F7F5 !important; box-shadow: 4px 4px 0 #FF2DA1 !important; }
+  .login #sent { margin-top: 16px; display: inline-block; padding: 8px 12px; }
+  .login #sent[hidden] { display: none; }
 </style>
 </head>
 <body>
@@ -26,24 +42,97 @@
 </header>
 <main class="login-wrap">
   <div class="q-card login">
-    <h1>Welcome back</h1>
-    <p class="q-muted">Volunteer sign-in. Example volunteer: Alex Reyes (they/them), V-ALEX, editing and proofreading, weekday evenings.</p>
-    <form id="login" autocomplete="off">
-      <label>Email or username
-        <input class="q-input" id="username" name="username" type="text" placeholder="alex.reyes@example.net">
-      </label>
-      <label>Password
-        <input class="q-input" id="password" name="password" type="password" placeholder="••••••••  (any password works)" autocomplete="off">
-      </label>
-      <button class="q-btn q-btn--primary" type="submit">Sign in</button>
-    </form>
-    <p class="note q-muted">Demo only: any username and password sign you in. Nothing is checked, sent or saved.</p>
+    <div class="mode" role="tablist" aria-label="Sign in or sign up">
+      <button type="button" class="q-chip" role="tab" id="tab-login" aria-pressed="true" aria-selected="true" aria-controls="pane-login">Login</button>
+      <button type="button" class="q-chip" role="tab" id="tab-form" aria-pressed="false" aria-selected="false" aria-controls="pane-form">Volunteer form</button>
+    </div>
+
+    <section id="pane-login" role="tabpanel" aria-labelledby="tab-login">
+      <h1>Welcome back</h1>
+      <p class="q-muted">Volunteer sign-in. Example volunteer: Alex Reyes (they/them), V-ALEX, editing and proofreading, weekday evenings.</p>
+      <form id="login" autocomplete="off">
+        <label>Email or username
+          <input class="q-input" id="username" name="username" type="text" placeholder="alex.reyes@example.net">
+        </label>
+        <label>Password
+          <input class="q-input" id="password" name="password" type="password" placeholder="••••••••  (any password works)" autocomplete="off">
+        </label>
+        <button class="q-btn q-btn--primary" type="submit">Sign in</button>
+      </form>
+      <p class="note q-muted">Demo only: any username and password sign you in. Nothing is checked, sent or saved.</p>
+    </section>
+
+    <section id="pane-form" role="tabpanel" aria-labelledby="tab-form" hidden>
+      <h1>Volunteer with QWELL</h1>
+      <p class="q-muted">QWELL's website volunteer form, filled in with Alex's signup from November 2 (AX-01, SU-ALEX).</p>
+      <form id="signup" autocomplete="off">
+        <fieldset><legend>About you</legend>
+          <div class="two">
+            <label>First name <input class="q-input" name="first_name" value="Alex"></label>
+            <label>Last name <input class="q-input" name="last_name" value="Reyes"></label>
+          </div>
+          <label>Pronouns <input class="q-input" name="pronouns" value="they/them"></label>
+          <label>Email <input class="q-input" name="email" type="email" value="alex.reyes@example.net"></label>
+          <div class="two">
+            <label>Phone (optional) <input class="q-input" name="phone" value="512-555-0142"></label>
+            <label>ZIP <input class="q-input" name="zip" value="78702"></label>
+          </div>
+        </fieldset>
+        <fieldset><legend>How you want to help</legend>
+          <p class="ask">How would you like to help?</p>
+          <div class="checks">
+            <label class="check"><input type="checkbox" name="how_to_help" value="Volunteer" checked> Volunteer</label>
+            <label class="check"><input type="checkbox" name="how_to_help" value="Join the mailing list"> Join the mailing list</label>
+            <label class="check"><input type="checkbox" name="how_to_help" value="Partner my business"> Partner my business</label>
+            <label class="check"><input type="checkbox" name="how_to_help" value="Donate"> Donate</label>
+            <label class="check"><input type="checkbox" name="how_to_help" value="Other"> Other</label>
+          </div>
+          <label>Your skills <textarea class="q-input" name="skills_free_text" rows="2">Editing. I'm good at catching typos and tightening copy.</textarea></label>
+          <label>How much time can you give? <textarea class="q-input" name="availability_free_text" rows="2">About 40 minutes a week, on weekday evenings.</textarea></label>
+          <label>What interests you? <textarea class="q-input" name="interests_free_text" rows="2">The newsletter or grant writing would be a great fit.</textarea></label>
+        </fieldset>
+        <fieldset><legend>Staying in touch</legend>
+          <label>Best way to reach you
+            <select class="q-input" name="preferred_contact">
+              <option value="email" selected>Email</option><option value="text">Text</option><option value="phone">Phone</option>
+            </select>
+          </label>
+          <p class="ask">Keep me posted about</p>
+          <div class="checks">
+            <label class="check"><input type="checkbox" name="ok_to_contact_for" value="volunteer_asks" checked> Volunteer opportunities</label>
+            <label class="check"><input type="checkbox" name="ok_to_contact_for" value="program_updates" checked> Program updates and the newsletter</label>
+            <label class="check"><input type="checkbox" name="ok_to_contact_for" value="event_invites"> Event invites</label>
+            <label class="check"><input type="checkbox" name="ok_to_contact_for" value="fundraising_appeals"> Fundraising appeals</label>
+          </div>
+          <label>Anything else? <textarea class="q-input" name="notes" rows="2">I've wanted to get involved with QWELL for a while. Happy to start small!</textarea></label>
+        </fieldset>
+        <button class="q-btn q-btn--primary" type="submit">Send my signup</button>
+      </form>
+      <p class="note q-muted">Demo only: this form isn't sent anywhere. Fictional data from data/story/alex_profile.json.</p>
+      <p id="sent" class="q-flag q-flag--ok" role="status" hidden>Thanks, Alex. Signup recorded for the demo only; nothing was sent.</p>
+    </section>
   </div>
 </main>
 <script>
+  const tabs = {login: document.getElementById('tab-login'), form: document.getElementById('tab-form')};
+  const panes = {login: document.getElementById('pane-login'), form: document.getElementById('pane-form')};
+  function show(which) {
+    for (const k of ['login', 'form']) {
+      const on = k === which;
+      tabs[k].setAttribute('aria-pressed', on); tabs[k].setAttribute('aria-selected', on);
+      panes[k].hidden = !on;
+    }
+  }
+  tabs.login.addEventListener('click', () => show('login'));
+  tabs.form.addEventListener('click', () => show('form'));
+  if (location.hash === '#volunteer') show('form');
   document.getElementById('login').addEventListener('submit', (e) => {
     e.preventDefault();
     window.location.href = '/console';
+  });
+  document.getElementById('signup').addEventListener('submit', (e) => {
+    e.preventDefault();
+    document.getElementById('sent').hidden = false;
   });
 </script>
 </body>
