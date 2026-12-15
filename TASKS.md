@@ -64,6 +64,24 @@ One section per part. Pick one, put your name as owner, and stay inside its file
 - Done when: `cd prototypes/monday-digest && python -m unittest test_digest` passes, `--verify` prints "Counts match API", `--tamper active` exits 1, and `DEMO.md` step 8 plays.
 - Not to touch: `core/counts.py` definitions.
 
+## Unified app ("Next Step")
+
+- Owner: devSebb
+- Files owned: `app/`, `run_app.py`, `DESIGN.md`.
+- Contract: one server and one page that replace the demo console and the separate pages. Screens: Today (the board as cards), Person (one person's timeline and draft), Monday (the digest), Add signup (intake), Gifts (gift notice). It imports the prototypes' rules and does not copy them. In: the mock URL. Out: the same records in `/org/assignments` and `/outbox`; nothing is sent.
+- Open: being built. The screen spec is `DESIGN.md`; it keeps the look in `design-system/`.
+- Done when: `python run_app.py` starts the mock and one app on one port, every screen works from that page, and its tests pass.
+- Not to touch: the prototypes' rules (import them); `design-system/`.
+
+## Security and privacy fixes
+
+- Owner: devSebb
+- Files owned: `core/safety.py`, `core/contact.py`, `core/guard.py` and their tests.
+- Contract: one crisis check, one do-not-contact check and one request guard, used by every prototype. This task also edits each prototype's `app.py`, its page, its tests, `mock-api/server.py`, `shell/server.py` and section 9 of `SUBMISSION.md`.
+- Open: in progress. Pull before you edit those files, and push small commits, so the changes do not collide.
+- Done when: every test command in this file passes, plus `python -m unittest core.test_safety core.test_contact core.test_guard`.
+- Not to touch: `redact()`, `data/`.
+
 ## Demo script and SUBMISSION TODOs
 
 - Owner:
