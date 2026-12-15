@@ -118,6 +118,10 @@ class Vault:
     def new_vol_ref(self) -> str:
         while True:
             ref = "V-" + "".join(secrets.choice(_REF_ALPHABET) for _ in range(6))
+            # Avoid ZIP-like runs and a six-digit ID joining a four-digit year
+            # into a phone-like value in the row-level privacy check.
+            if ref[2:7].isdigit() or ref[3:].isdigit():
+                continue
             if not self.db.execute("SELECT 1 FROM identities WHERE vol_ref=?", (ref,)).fetchone():
                 return ref
 

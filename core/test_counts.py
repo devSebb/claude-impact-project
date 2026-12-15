@@ -44,7 +44,7 @@ class SharedCounts(unittest.TestCase):
             cls.proc.kill()
             raise RuntimeError("mock API did not start")
         from demo_test import start_data_api
-        start_data_api(cls, cls.mock)
+        start_data_api(cls, cls.mock, app.data_api)
         cls.src = counts.Source(REPO / "data")
         data = digest.Data()
         cls.board, cls.digest, cls.api = {}, {}, {}

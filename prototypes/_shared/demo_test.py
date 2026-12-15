@@ -8,10 +8,9 @@ import time
 import urllib.request
 from pathlib import Path
 
-import qwell_data
 
-
-def start_data_api(test_case, mock):
+def start_data_api(test_case, mock, client):
+    """Point the exact client imported by this prototype at its own server."""
     root = Path(__file__).resolve().parents[2]
     tmp = tempfile.TemporaryDirectory()
     test_case.addClassCleanup(tmp.cleanup)
@@ -22,11 +21,11 @@ def start_data_api(test_case, mock):
                             cwd=root, env=dict(os.environ, QWELL_LOCAL_DIR=tmp.name), stdout=subprocess.DEVNULL)
     test_case.addClassCleanup(proc.wait, 5)
     test_case.addClassCleanup(proc.terminate)
-    test_case.addClassCleanup(setattr, qwell_data, "BASE", qwell_data.BASE)
-    qwell_data.BASE = f"http://127.0.0.1:{port}"
+    test_case.addClassCleanup(setattr, client, "BASE", client.BASE)
+    client.BASE = f"http://127.0.0.1:{port}"
     for _ in range(100):
         try:
-            with urllib.request.urlopen(qwell_data.BASE + "/health", timeout=1):
+            with urllib.request.urlopen(client.BASE + "/health", timeout=1):
                 return
         except OSError:
             time.sleep(0.05)

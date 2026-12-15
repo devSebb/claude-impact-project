@@ -138,6 +138,11 @@ class VaultAccess(unittest.TestCase):
         self.assertNotIn("@", text)
         self.assertIn("[email]", text)
 
+    def test_random_refs_cannot_resemble_contact_details(self):
+        from unittest.mock import patch
+        with patch("app.vault.secrets.choice", side_effect="732956A7870278702AZBX9K3"):
+            self.assertEqual(self.vault.new_vol_ref(), "V-ZBX9K3")
+
     def test_vol_ref_is_not_derived_from_identity(self):
         self.assertRegex(self.ref, r"^V-[2-9A-Z]{6}$")
         self.assertNotIn("SAM", self.ref)
