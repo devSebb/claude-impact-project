@@ -29,6 +29,7 @@ All data is fictional. Nothing here sends anything: drafts are DB rows with `met
 - `agent_message` (from_role, to_role, body, ts, thread_id) is RLS-protected: a role can post only as itself, only chief_of_staff can record the ops lead's words, nothing is ever edited, and every row is audited.
 - **Send to Operations** in `design-system/sample.html`: open http://127.0.0.1:8810/design-system/sample.html and click it. The chief_of_staff queues an `assignment` for role=operations with the record key and a short context (audited).
 - Hourly curation: the server runs `curator.run()` as operations every `OPS_CURATE_EVERY` seconds (default 3600; set it to 0 to turn it off).
+- `ops_workflow.py --approver "<person>"`: operations runs the gift-notice minimum demo (plus Alex's inbox notices and the ActBlue duplicate check) and Alex's weeks (OPP-101 with its reason, follow-up, completion thanked, plan adjusted to 15 min after AX-08 with OPP-203) against the live :8800 stack. It records each step as an audited operations artifact and restores a clean start. Verified: 31 PASS, 0 FAIL.
 - Not yet: figures are stored as specs in `artifact.meta.spec` but are not drawn as charts in this page yet.
 
 ## Run
