@@ -50,6 +50,7 @@
   .row { border-bottom:1px solid var(--line); padding:6px 0; font-size:13px; white-space:pre-wrap; }
   .empty { color:var(--muted); font-size:13px; }
   .sev-high { color:var(--stop); font-weight:700; } .sev-warn { color:var(--warn); font-weight:700; }
+  .esc { white-space:pre-wrap; } .esc div { color:var(--ink); font-weight:500; } .bar { display:flex; gap:8px; margin-top:6px; }
   .hint { color:var(--muted); font-size:13px; margin:6px 0 10px; }
 </style>
 </head>
@@ -57,6 +58,7 @@
 <header>
   <b>QWELL</b><span>Ops cockpit · Chief of Staff</span>
   <button class="primary" id="start">Start discussion with Chief of Staff</button>
+  <button id="alex">Run Alex's journey (agentic)</button>
   <button id="theme" aria-label="Switch light or dark theme">Light / dark</button>
   <span class="fict">Fictional data · nothing is sent</span>
 </header>
@@ -70,6 +72,7 @@
       <button class="primary" id="send" disabled>Send</button></form>
   </section>
   <section class="pane" aria-label="Roles and inter-agent activity">
+    <h2>Needs a person <span class="hint">(fraud alerts and final approvals only)</span></h2><div id="escalations"></div>
     <h2>Roles <span class="hint">(highlighted = wrote to the DB most recently)</span></h2>
     <div class="roles" id="roles"></div>
     <h2>Inter-agent messages</h2><div id="messages"></div>
@@ -97,6 +100,15 @@ async function refresh(){
   if(atBottom) t.scrollTop=t.scrollHeight;
   fill("messages", s.messages, m=>{ const b=el("div","msg from-"+m.from_role); b.style.maxWidth="100%";
     b.append(el("small",null,NAMES[m.from_role]+" → "+NAMES[m.to_role]+" · "+when(m.ts)+" · "+m.thread_id)); b.append(document.createTextNode(m.body)); return b; });
+  fill("escalations", s.escalations, e=>{ const c=el("div","row esc "+(e.trigger==="fraud_alert"?"sev-high":""));
+    c.append(el("small",null,"#"+e.id+" · "+(e.trigger==="fraud_alert"?"FRAUD ALERT":"FINAL APPROVAL")+" · "+e.run_id+" · "+e.status+(e.decided_by?" by "+e.decided_by:"")));
+    c.append(el("div",null,e.summary||e.context));
+    if(e.status==="pending"){ const bar=el("div","bar");
+      [["approved","Approve","primary"],["rejected","Reject",""]].forEach(([d,label,cls])=>{ const b=el("button",cls,label);
+        b.onclick=async()=>{ b.disabled=true; const r=await fetch("/api/escalations/"+e.id+"/decide",{method:"POST",headers:{"Content-Type":"application/json"},body:JSON.stringify({decision:d,by:"ops lead (cockpit)"})});
+          if(!r.ok){ const j=await r.json(); alert(j.error||r.status); } refresh(); }; bar.append(b); });
+      c.append(bar); }
+    return c; });
   fill("assignments", s.assignments, a=>rowWith("#"+a.id+" · to "+NAMES[a.assigned_role]+" · "+a.status+" · created by "+a.created_by_role, a.task));
   fill("findings", s.findings, f=>rowWith("#"+f.id+" · "+f.created_by_role+" · "+f.severity, f.note||"", "sev-"+f.severity));
   fill("audit", s.audit, a=>rowWith("#"+a.id+" · "+when(a.ts), a.actor_role+" "+a.action+" "+a.target_table+" #"+a.target_id));
@@ -118,6 +130,10 @@ $("ask").onsubmit = async e=>{
   $("send").disabled = false; await refresh();
 };
 $("q").addEventListener("keydown", e=>{ if(e.key==="Enter" && !e.shiftKey){ e.preventDefault(); $("ask").requestSubmit(); } });
+$("alex").onclick = async ()=>{ const b=$("alex"); b.disabled=true; b.textContent="Running Alex's journey…";
+  const r=await fetch("/api/alex/run",{method:"POST"}); const j=await r.json();
+  if(!r.ok) alert("Run failed: "+(j.error||r.status));
+  b.disabled=false; b.textContent="Run Alex's journey (agentic)"; refresh(); };
 $("theme").onclick = ()=>{ const d=document.documentElement; const dark = d.dataset.theme ? d.dataset.theme==="dark" : matchMedia("(prefers-color-scheme: dark)").matches;
   d.dataset.theme = dark ? "light" : "dark"; };
 refresh(); setInterval(refresh, 2500);

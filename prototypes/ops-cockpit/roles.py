@@ -505,6 +505,45 @@ class ChiefOfStaff:
             cur.execute("UPDATE assignment SET status = 'done', meta = meta || %s WHERE id = %s",
                         (J({"result": {k: v for k, v in result.items() if k != "note"}}), aid))
 
+    # ------------------------------------------------------------------ human hand-off (escalations)
+    def escalate(self, trigger: str, run_id: str, context: str, detail: dict, thread: str) -> int:
+        """
+        The ONLY path to a human for the autonomous agents. trigger = 'fraud_alert' | 'final_approval'.
+        Written by chief_of_staff (an escalation artifact it owns), shown in the cockpit until a person
+        approves or rejects it. Audited like every other write.
+        """
+        assert trigger in ("fraud_alert", "final_approval")
+        eid = _artifact("chief_of_staff", "escalation", context,
+                        {"trigger": trigger, "run_id": run_id, "status": "pending", "owner": "a person (ops lead)",
+                         "thread": thread, **detail}, None)
+        post("chief_of_staff", "ops_lead", f"{'FRAUD ALERT' if trigger == 'fraud_alert' else 'FINAL APPROVAL'} "
+             f"#{eid} ({run_id}): {context}", thread, {"escalation_id": eid})
+        return eid
+
+    def decide(self, escalation_id: int, decision: str, by: str) -> dict:
+        """A person approves or rejects an escalation. chief_of_staff records it and tells operations."""
+        if decision not in ("approved", "rejected"):
+            raise ValueError("decision must be approved or rejected")
+        e = one("chief_of_staff", "SELECT id, meta FROM artifact WHERE id = %s AND kind = 'escalation'", (escalation_id,))
+        if not e:
+            raise ValueError(f"no escalation {escalation_id}")
+        if e["meta"].get("status") != "pending":
+            raise ValueError(f"escalation {escalation_id} is already {e['meta'].get('status')}")
+        with cursor("chief_of_staff") as cur:
+            cur.execute("UPDATE artifact SET meta = meta || %s WHERE id = %s",
+                        (J({"status": decision, "decided_by": by[:80] or "a person"}), escalation_id))
+        thread = e["meta"].get("thread", "T-default")
+        post("ops_lead", "chief_of_staff", f"{decision.upper()} escalation #{escalation_id} ({by[:80]}).", thread)
+        post("chief_of_staff", "operations", f"Escalation #{escalation_id} was {decision} by a person.", thread)
+        if e["meta"].get("trigger") == "final_approval":
+            state = "finalized" if decision == "approved" else "stopped"
+            _artifact("operations", "alex_journey", f"Alex's journey {e['meta'].get('run_id')} {state}",
+                      {"run_id": e["meta"].get("run_id"), "status": state, "escalation_id": escalation_id,
+                       "decided_by": by[:80]}, None)
+            post("operations", "chief_of_staff", f"Journey {e['meta'].get('run_id')} {state}. Nothing was delivered "
+                 "(outbox items are recorded_not_sent).", thread)
+        return {"escalation_id": escalation_id, "status": decision}
+
     def send_to_operations(self, record_key: str, view: str, context: str) -> int:
         """The design-system UI's "Send to Operations" button: queue the displayed record for operations."""
         return self.delegate(campaign_id(), "operations", "review_record",

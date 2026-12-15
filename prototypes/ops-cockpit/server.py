@@ -16,6 +16,9 @@ ROUTES
     POST /api/send-to-operations    {record_key, view, context} -> an assignment for operations,
                                     created by the chief_of_staff (the only role that delegates)
     POST /api/curate                one curation run now, as operations
+    POST /api/alex/run              the operations agent runs Alex's journey autonomously
+                                    (escalates only fraud alerts + a final-approval summary)
+    POST /api/escalations/<id>/decide  {decision: approved|rejected, by} -> a person's decision
 
 Every DB call logs in as a specific role (db.py); RLS decides what it may write; every write
 is audited. Binds to 127.0.0.1 only. Nothing is ever sent anywhere.
@@ -35,6 +38,7 @@ from urllib.parse import parse_qs, urlparse
 HERE = Path(__file__).resolve().parent
 sys.path.insert(0, str(HERE))
 
+import alex_agent  # noqa: E402
 import curator  # noqa: E402
 from db import ROLES, query  # noqa: E402
 from roles import REVIEW_THREAD, ROLE_INFO, ChiefOfStaff  # noqa: E402
@@ -66,6 +70,10 @@ def state(thread: str) -> dict:
         "audit": query(r, "SELECT id, ts, actor_role, action, target_table, target_id FROM audit_log "
                           "ORDER BY id DESC LIMIT 15"),
         "review_thread": REVIEW_THREAD,
+        "escalations": query(r, "SELECT id, uri_or_text AS context, meta->>'trigger' AS trigger, "
+                                "meta->>'status' AS status, meta->>'run_id' AS run_id, meta->>'summary' AS summary, "
+                                "meta->>'decided_by' AS decided_by FROM artifact WHERE kind = 'escalation' "
+                                "AND meta ? 'trigger' ORDER BY (meta->>'status' = 'pending') DESC, id DESC LIMIT 12"),
     }
 
 
@@ -126,6 +134,11 @@ class Handler(BaseHTTPRequestHandler):
                         return self._json(400, {"error": "record_key required"})
                     aid = COS.send_to_operations(key, body.get("view") or "cockpit", body.get("context") or "")
                     return self._json(200, {"assignment_id": aid, "assigned_role": "operations"})
+                if path == "/api/alex/run":
+                    return self._json(200, alex_agent.run())
+                if path.startswith("/api/escalations/") and path.endswith("/decide"):
+                    eid = int(path.split("/")[3])
+                    return self._json(200, COS.decide(eid, body.get("decision", ""), body.get("by") or "ops lead"))
                 if path == "/api/curate":
                     return self._json(200, curator.run())
         except Exception as exc:                                     # show refusals instead of hiding them

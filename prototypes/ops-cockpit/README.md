@@ -30,6 +30,13 @@ All data is fictional. Nothing here sends anything: drafts are DB rows with `met
 - **Send to Operations** in `design-system/sample.html`: open http://127.0.0.1:8810/design-system/sample.html and click it. The chief_of_staff queues an `assignment` for role=operations with the record key and a short context (audited).
 - Hourly curation: the server runs `curator.run()` as operations every `OPS_CURATE_EVERY` seconds (default 3600; set it to 0 to turn it off).
 - `ops_workflow.py --approver "<person>"`: operations runs the gift-notice minimum demo (plus Alex's inbox notices and the ActBlue duplicate check) and Alex's weeks (OPP-101 with its reason, follow-up, completion thanked, plan adjusted to 15 min after AX-08 with OPP-203) against the live :8800 stack. It records each step as an audited operations artifact and restores a clean start. Verified: 31 PASS, 0 FAIL.
+- **Agentic Alex journey** (`alex_agent.py`; the cockpit button **Run Alex's journey (agentic)**). The operations agent runs the whole journey with no per-step approval:
+  - the first offer, OPP-101, with its reason
+  - the follow-up at the agreed time
+  - completion thanked with a next step
+  - the plan adjusting to 15 min after AX-08, with OPP-203
+
+  It escalates to a person only through the chief_of_staff, on two triggers: a **FRAUD ALERT** (duplicate or mismatched gift or signup, or an anomaly; here, Alex's Dec 1 receipt AB44484415 listed twice) and a **FINAL APPROVAL** summary before the run is finalized. Both appear under "Needs a person" with Approve and Reject buttons. Messages are queued only through POST /outbox (recorded_not_sent). Every step and decision is audited, and the run restores a clean clock at the end.
 - Not yet: figures are stored as specs in `artifact.meta.spec` but are not drawn as charts in this page yet.
 
 ## Run
