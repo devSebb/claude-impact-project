@@ -1,0 +1,103 @@
+{
+  "gifts": [
+    {
+      "id": "G-0001",
+      "status": "approved",
+      "fields": {
+        "date": "2026-12-10",
+        "donor": "Juniper Circle",
+        "amount": "250.00",
+        "purpose": "volunteer training",
+        "reference": "DEMO-017"
+      },
+      "sources": {
+        "date": "Dec 10, 2026",
+        "donor": "Juniper Circle gave",
+        "amount": "$250",
+        "purpose": "$250 for volunteer training.",
+        "reference": "Gift reference DEMO-017"
+      },
+      "raw_notice": "Dec 10, 2026. Juniper Circle gave $250 for volunteer training. Gift reference DEMO-017.",
+      "missing": [],
+      "problems": [],
+      "created_at": "2026-12-14T23:53:53Z",
+      "approved_by": "Demo Volunteer",
+      "approved_at": "2026-12-14T23:53:53Z",
+      "duplicate_of": null,
+      "review": null,
+      "thank_you": "Hi Juniper Circle,\n\nThank you for your $250 gift for volunteer training. We've written that purpose on your gift record.\n\nYour gift reached us on December 10, 2026 (reference DEMO-017).\n\nThank you for backing the people who make QWELL work.\n\nThe QWELL Community Foundation team\n\nThis note is from QWELL Community Foundation. If you'd rather not get thank-you notes from us, reply and tell us, and we'll stop."
+    },
+    {
+      "id": "G-0002",
+      "status": "duplicate",
+      "fields": {
+        "date": "2026-12-10",
+        "donor": "Juniper Circle",
+        "amount": "250.00",
+        "purpose": "volunteer training",
+        "reference": "DEMO-017"
+      },
+      "sources": {
+        "date": "Dec 10, 2026",
+        "donor": "Juniper Circle gave",
+        "amount": "$250",
+        "purpose": "$250 for volunteer training.",
+        "reference": "Gift reference DEMO-017"
+      },
+      "raw_notice": "Dec 10, 2026. Juniper Circle gave $250 for volunteer training. Gift reference DEMO-017.",
+      "missing": [],
+      "problems": [],
+      "created_at": "2026-12-14T23:53:53Z",
+      "approved_by": null,
+      "approved_at": null,
+      "duplicate_of": "G-0001",
+      "review": "needs_review",
+      "thank_you": null,
+      "duplicate_reason": "same gift reference DEMO-017 as G-0001"
+    }
+  ],
+  "events": [
+    {
+      "ts": "2026-12-14T23:53:53Z",
+      "action": "reset",
+      "gift_id": null,
+      "actor": "demo",
+      "detail": "ledger cleared for a clean demo run"
+    },
+    {
+      "ts": "2026-12-14T23:53:53Z",
+      "action": "paste",
+      "gift_id": "G-0001",
+      "actor": "demo",
+      "detail": "status=draft"
+    },
+    {
+      "ts": "2026-12-14T23:53:53Z",
+      "action": "approve",
+      "gift_id": "G-0001",
+      "actor": "Demo Volunteer",
+      "detail": "250.00 DEMO-017; thank-you drafted"
+    },
+    {
+      "ts": "2026-12-14T23:53:53Z",
+      "action": "export",
+      "gift_id": null,
+      "actor": "demo",
+      "detail": "1 gift(s), total $250.00"
+    },
+    {
+      "ts": "2026-12-14T23:53:53Z",
+      "action": "paste",
+      "gift_id": "G-0002",
+      "actor": "demo",
+      "detail": "status=duplicate; same gift reference DEMO-017 as G-0001"
+    },
+    {
+      "ts": "2026-12-14T23:53:53Z",
+      "action": "export",
+      "gift_id": null,
+      "actor": "demo",
+      "detail": "1 gift(s), total $250.00"
+    }
+  ]
+}

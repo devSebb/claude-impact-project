@@ -9,7 +9,7 @@ python run_demo.py                    # mock API on 8787, console on http://127.
 python run_demo.py --mock-port 8897   # if 8787 is busy
 ```
 
-Open the console URL from the launcher line above. Presenter mode is on: each screen shows only the story, and a quiet **Show details** button (bottom right; top right on the console) unfolds everything else. Start with `DEMO_PRESENTER=0 python run_demo.py`, or add `?details=1` to a page's URL, to see every page in full.
+Open http://127.0.0.1:8800 and sign in with any username and password (the sign-in page is a mock: nothing is checked or stored). Presenter mode is on: each screen shows only the story, and a quiet **Show details** button (bottom right; top right on the console) unfolds everything else. Start with `DEMO_PRESENTER=0 python run_demo.py`, or add `?details=1` to a page's URL, to see every page in full.
 
 Steps 1 to 4 and the close run on Monday, Dec 14 (the event day); the first click moves the scenario clock there, and it only moves forward. To rehearse again: **Show details**, then **Restart rehearsal** on the console (or `python run_demo.py --reset` in a second terminal). The intake page keeps approved signups across rehearsals; the restart does not clear them.
 

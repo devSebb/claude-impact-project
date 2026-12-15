@@ -27,6 +27,20 @@ from http.server import BaseHTTPRequestHandler, ThreadingHTTPServer
 from pathlib import Path
 
 HERE = Path(__file__).resolve().parent
+
+def _load_style_page():  # QWELL design system (core/design.py); pages render unstyled if it is missing
+    try:
+        import importlib.util as _ilu
+        _p = Path(__file__).resolve().parents[2] / "core" / "design.py"
+        _s = _ilu.spec_from_file_location("qwell_design", _p)
+        _m = _ilu.module_from_spec(_s)
+        _s.loader.exec_module(_m)
+        return _m.style_page
+    except Exception:
+        return lambda page: page
+
+
+style_page = _load_style_page()
 PROTOS = HERE.parent
 DEFAULT_MOCK = "http://127.0.0.1:8787"
 STORE = HERE / "data" / "store.json"
@@ -363,7 +377,7 @@ class Handler(BaseHTTPRequestHandler):
     def do_GET(self):
         self.path = self.path.split("?", 1)[0]  # ?details=0 picks presenter mode in the browser
         if self.path in ("/", "/index.html"):
-            return self._send(200, (HERE / "page.html").read_bytes(), "text/html; charset=utf-8")
+            return self._send(200, style_page((HERE / "page.html").read_bytes()), "text/html; charset=utf-8")
         got = presenter.asset(self.path)
         if got:
             return self._send(200, *got)

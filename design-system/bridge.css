@@ -1,0 +1,33 @@
+/* bridge.css: applies the QWELL design system (qwell.lgbt site layer) to the
+   prototype pages' existing markup (body, main, h1, h2, .card, button, table,
+   inputs, .chip, pre) without changing any element, id or class the scripts
+   use. Loaded after each page's own <style> by core/design.py. Selectors start
+   with body.q-app.q-site so they outrank the pages' bare element rules. */
+body.q-app.q-site { background: var(--q-paper); color: var(--q-ink); font-family: var(--q-font); }
+body.q-app.q-site::before { content: ""; display: block; height: 6px; position: sticky; top: 0; z-index: 50;
+  background: linear-gradient(90deg, #FF2DA1 0 16.6%, #D8410E 0 33.3%, #FFD400 0 50%, #00C853 0 66.6%, #0066FF 0 83.3%, #5300C7 0); }
+body.q-app.q-site h1 { font-family: var(--q-poster); font-weight: 400; text-transform: uppercase; letter-spacing: .01em;
+  display: flex; align-items: center; gap: 12px; }
+body.q-app.q-site h1::before { content: ""; flex: none; width: 1.1em; height: 1.1em; background: var(--q-logo-mark) center/contain no-repeat; }
+body.q-app.q-site h2 { font-family: var(--q-poster); font-weight: 400; text-transform: uppercase; letter-spacing: .02em; }
+body.q-app.q-site .card, body.q-app.q-site section { border: var(--q-edge); box-shadow: var(--q-shadow); border-radius: 0; background: #fff; }
+body.q-app.q-site button { font: 400 1rem/1.1 var(--q-poster); text-transform: uppercase; letter-spacing: .04em;
+  border: var(--q-edge); border-radius: 0; background: var(--q-ink); color: var(--q-paper);
+  box-shadow: 4px 4px 0 var(--q-hot); transition: transform var(--q-fast), box-shadow var(--q-fast); min-height: 44px; }
+body.q-app.q-site button:hover:not(:disabled) { transform: translate(-1px,-1px); box-shadow: 5px 5px 0 var(--q-hot); }
+body.q-app.q-site button:active:not(:disabled) { transform: translate(4px,4px); box-shadow: 0 0 0 var(--q-ink); }
+body.q-app.q-site button:disabled { box-shadow: none; transform: none; }
+/* primary actions: the pink buttons in the board and intake, .primary in the gift notice */
+body.q-app.q-site button.primary,
+body.q-app.q-site main button:not(.secondary):not(.quiet):not(.ghost) { background: var(--q-sun); color: #111; box-shadow: 4px 4px 0 var(--q-ink); }
+body.q-app.q-site button.secondary { background: var(--q-ink); color: var(--q-paper); box-shadow: 4px 4px 0 var(--q-hot); }
+body.q-app.q-site button.quiet, body.q-app.q-site button.ghost { background: #fff; color: #111; box-shadow: 4px 4px 0 var(--q-ink); }
+body.q-app.q-site input[type=text], body.q-app.q-site input:not([type]), body.q-app.q-site input[type=number],
+body.q-app.q-site textarea, body.q-app.q-site select { border-radius: 0; border: 1.5px solid var(--q-track); background: #fff; color: var(--q-ink); }
+body.q-app.q-site input:focus, body.q-app.q-site textarea:focus, body.q-app.q-site select:focus { outline: none; border-color: var(--q-ink); box-shadow: 3px 3px 0 var(--q-sun); }
+body.q-app.q-site th { border-bottom: var(--q-edge); font-size: 13px; text-transform: uppercase; letter-spacing: .06em; }
+body.q-app.q-site td { border-bottom-color: var(--q-track); }
+body.q-app.q-site .chip, body.q-app.q-site .res, body.q-app.q-site .clock { border-radius: 0; border: 1.5px solid var(--q-ink); }
+body.q-app.q-site pre { border-radius: 0; border-left: var(--q-edge); background: var(--q-paper); }
+body.q-app.q-site a { color: var(--q-hot-text); }
+body.q-app.q-site .muted, body.q-app.q-site .sub { color: var(--q-ink-muted); }

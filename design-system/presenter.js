@@ -6,8 +6,11 @@
   var on = q === "0" ? true : q === "1" ? false : !!window.QWELL_PRESENTER;
   var root = document.documentElement;
   root.classList.toggle("presenter", on);
+  // Inside the console's frame the console already shows the QWELL header and rainbow band: don't repeat them.
+  root.classList.toggle("in-frame", window.self !== window.top);
   var css = document.createElement("style");
   css.textContent =
+    ".in-frame body::before,.in-frame .q-header{display:none !important}" +
     ".presenter:not(.details-open) .detail{display:none !important}" +
     "html:not(.presenter) .pres{display:none !important}" +
     ".q-details-toggle{position:fixed;right:16px;bottom:16px;z-index:50;font:600 14px/20px var(--q-font,system-ui);" +
@@ -19,7 +22,7 @@
   document.addEventListener("DOMContentLoaded", function () {
     var t = document.createElement("button");
     t.type = "button";
-    t.className = "q-details-toggle";
+    t.className = "q-details-toggle quiet";
     t.textContent = "Show details";
     t.setAttribute("aria-pressed", "false");
     t.onclick = function () {

@@ -25,6 +25,20 @@ sys.path.insert(0, str(REPO))
 from core import counts as core  # noqa: E402  the same counts the board and the digest use
 from core import presenter  # noqa: E402
 
+def _load_style_page():  # QWELL design system (core/design.py); pages render unstyled if it is missing
+    try:
+        import importlib.util as _ilu
+        _p = Path(__file__).resolve().parents[1] / "core" / "design.py"
+        _s = _ilu.spec_from_file_location("qwell_design", _p)
+        _m = _ilu.module_from_spec(_s)
+        _s.loader.exec_module(_m)
+        return _m.style_page
+    except Exception:
+        return lambda page: page
+
+
+style_page = _load_style_page()
+
 START = "2026-11-02T09:00:00-06:00"
 EVENT_DAY = "2026-12-14T09:00:00-06:00"
 
@@ -167,8 +181,10 @@ class Handler(BaseHTTPRequestHandler):
 
     def do_GET(self):
         path = self.path.split("?", 1)[0]
-        if path in ("/", "/index.html"):
-            return self._send(200, (HERE / "index.html").read_bytes(), "text/html; charset=utf-8")
+        if path in ("/", "/login"):  # mock sign-in, the app's entry point: any username and password
+            return self._send(200, style_page((HERE / "login.html").read_bytes()), "text/html; charset=utf-8")
+        if path in ("/console", "/index.html"):
+            return self._send(200, style_page((HERE / "index.html").read_bytes()), "text/html; charset=utf-8")
         got = presenter.asset(path)
         if got:
             return self._send(200, *got)

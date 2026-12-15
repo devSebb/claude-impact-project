@@ -22,6 +22,20 @@ from http.server import BaseHTTPRequestHandler, HTTPServer
 from pathlib import Path
 
 HERE = Path(__file__).resolve().parent
+
+def _load_style_page():  # QWELL design system (core/design.py); pages render unstyled if it is missing
+    try:
+        import importlib.util as _ilu
+        _p = Path(__file__).resolve().parents[2] / "core" / "design.py"
+        _s = _ilu.spec_from_file_location("qwell_design", _p)
+        _m = _ilu.module_from_spec(_s)
+        _s.loader.exec_module(_m)
+        return _m.style_page
+    except Exception:
+        return lambda page: page
+
+
+style_page = _load_style_page()
 STATIC = HERE / "static"
 DEFAULT_DATA = HERE / "data" / "gifts.json"
 PACK_EXPORT = HERE.parent.parent / "data" / "fundraising" / "track2" / "platform-exports" / "actblue_charities_export.csv"
@@ -333,7 +347,7 @@ class Handler(BaseHTTPRequestHandler):
     def do_GET(self):
         path = urllib.parse.urlparse(self.path).path
         if path in ("/", "/index.html"):
-            return self._send(200, (STATIC / "index.html").read_bytes(), "text/html; charset=utf-8")
+            return self._send(200, style_page((STATIC / "index.html").read_bytes()), "text/html; charset=utf-8")
         if path == "/app.js":
             return self._send(200, (STATIC / "app.js").read_bytes(), "text/javascript; charset=utf-8")
         if path == "/api/state":
