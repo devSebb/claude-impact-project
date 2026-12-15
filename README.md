@@ -85,7 +85,7 @@ The console owns the scenario clock and runs the story in clock order; the click
 
 ## Known gaps
 
-- The Claude path (`claude-haiku-5-5`, redacted input) is optional and has never run: no API key was available. Costs are estimates.
+- The Claude path (`claude-haiku-5-5`, redacted input) is optional. It ran with the real API on Dec 14, 2026; measured costs are in `SUBMISSION.md` section 4.
 - The board offers the same task to many people. The data doesn't say whether one opening takes one volunteer or many.
 - The gift notice's thank-you doesn't check contact preferences.
 - Open question for QWELL: can a short remote task come before the volunteer agreement is signed? If yes, the unsigned agreements stop blocking first tasks.

@@ -67,9 +67,21 @@ For the full console, `python3 run_demo.py --reset` in another terminal restarts
 
 ## 4. What it costs after the free credits
 
-The deterministic demo costs **$0** in model calls and hosting on a volunteer's laptop. The launcher uses templates even when a key is present. Matching, consent, hand-offs, counts and verification run locally. A volunteer still reviews each proposed message and the weekly exceptions.
+The deterministic demo costs **$0** in model calls and hosting on a volunteer's laptop. The shell launcher (`./run_demo.sh`) uses templates even when a key is present. Matching, consent, hand-offs, counts and verification run locally. A volunteer still reviews each proposed message and the weekly exceptions.
 
-Claude (`claude-haiku-5-5`) is optional in the individual prototypes. It was never run tonight. No key was available for the event, so token usage, cost and the quality of model-written drafts are unverified.
+This integration was tested without a key or any Claude calls. The team separately measured the optional model path on `main` before this integration.
+
+- Example monthly volume: 60 signups, 4 weekly board runs, 4 digests, 160 personal moments (Alex-style follow-ups), 60 gift notices.
+- Model: `claude-haiku-5-5`, optional, only to polish drafts and the digest summary. The rules, matching, counts and templates need no model; Haiku is the cheapest model and the task is rewording a short draft.
+- Tokens and cost per run, **measured** with the real API on Dec 14, 2026 (Haiku thinks before it answers, so output tokens run higher than the reply's length):
+  - one new signup (safety flag + draft, 2 calls): 597 input, 793 output tokens, \$0.0005
+  - the whole board (69 drafts): 26,981 input, 55,277 output tokens, \$0.030
+  - one Alex moment (2 reads + 1 draft): \$0.0016
+  - digest summary and gift thank-you: not measured; estimates of about 400/100 and 300/150 tokens, about \$0.0001 each
+- AI cost per month, from the measured runs: board 4 × \$0.030, moments 160 × \$0.0016, new signups 60 × \$0.0005, digests 4 × \$0.0001, gifts 60 × \$0.0001: **about \$0.42 a month** at \$0.10 per million input and \$0.50 per million output tokens. The volumes (60 signups and 160 moments a month) are assumptions; 60 signups matches the pack's 84 signups over six weeks.
+- Hosting and software per month: \$0. It runs on a laptop with Python's standard library.
+- Volunteer work per month to run and review it: reading and approving the board's drafts each week (47 offers and 13 check-ins on Dec 13; fewer once the backlog clears), reading one digest a week, and reviewing hand-offs.
+- What still works if the AI budget is zero: everything. The template path is the default.
 
 ## 5. Decisions that stay with a person
 
@@ -127,5 +139,5 @@ The data API checks consent for the requested purpose, including pauses, free-te
 
 - Repo URL: https://github.com/devSebb/claude-impact-project
 - MIT License in the repo's root: yes
-- Commit or tag to judge: TODO (the merge commit of this branch)
+- Commit or tag to judge: the latest commit on `main`; all six test suites last passed at `b24694d`.
 - Screenshots or a short video: none yet
