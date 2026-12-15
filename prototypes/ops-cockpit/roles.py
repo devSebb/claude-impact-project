@@ -544,6 +544,22 @@ class ChiefOfStaff:
                  "(outbox items are recorded_not_sent).", thread)
         return {"escalation_id": escalation_id, "status": decision}
 
+    def receive_record(self, record_key: str, view: str, context: str, thread_id: str | None = None) -> dict:
+        """
+        The data viewer's "Send to Chief of Staff": the on-screen record lands in a CoS discussion
+        thread (new, or the one passed in). Two audited agent_message rows: the ops lead's hand-over
+        (recorded by chief_of_staff, the front door) and the chief's acknowledgement with next steps.
+        """
+        import uuid
+        thread = thread_id or f"T-{uuid.uuid4().hex[:8]}"
+        meta = {"record_key": record_key[:200], "view": view[:120], "context": context[:400]}
+        post("ops_lead", "chief_of_staff", f"Record from {view[:120]}: {record_key[:200]}. {context[:400]}", thread, meta)
+        domain = "finance" if record_key.lower().startswith(("gift", "donation", "ledger")) else "operations"
+        reply = (f"Got {record_key[:200]} from {view[:120]}. It's in thread {thread}. I can send it to {domain} "
+                 f"(or the red team) for a check, or we can discuss it here. Open the cockpit and reply in this thread.")
+        post("chief_of_staff", "ops_lead", reply, thread, meta)
+        return {"thread_id": thread, "reply": reply, "suggested_role": domain}
+
     def send_to_operations(self, record_key: str, view: str, context: str) -> int:
         """The design-system UI's "Send to Operations" button: queue the displayed record for operations."""
         return self.delegate(campaign_id(), "operations", "review_record",
