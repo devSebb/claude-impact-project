@@ -2,116 +2,139 @@
 <html lang="en">
 <head>
 <meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
 <title>QWELL volunteer intake</title>
+<link rel="stylesheet" href="/design-system/tokens.css">
+<script src="/design-system/presenter.js"></script>
 <style>
-  :root { --ink:#24212B; --muted:rgba(36,33,43,.72); --pink:#E44B7E; --surface:#F5F1EC; --track:#E6E0D9; }
-  body { margin:0; font:500 15px/22px "Plus Jakarta Sans", system-ui, sans-serif; color:var(--ink);
-         background:linear-gradient(#FAC1AC, #FFDC94 30%, #FAC1AC 60%, #D5AFE2) fixed; }
-  main { max-width:1100px; margin:0 auto; padding:24px; }
-  h1 { font-size:28px; line-height:36px; font-weight:800; margin:0 0 4px; }
-  h2 { font-size:20px; line-height:28px; font-weight:800; margin:0 0 8px; }
-  .card { background:#fff; border-radius:16px; padding:16px; margin-top:12px; }
-  .muted { color:var(--muted); }
-  label { display:block; font-weight:700; font-size:14px; margin-top:10px; }
-  input[type=text], textarea, select { width:100%; box-sizing:border-box; font:inherit; background:var(--surface); border:1px solid var(--track); border-radius:8px; padding:6px 8px; }
-  textarea { height:64px; }
-  #body { height:260px; font-size:14px; }
-  .grid { display:grid; grid-template-columns:1fr 1fr; gap:0 16px; }
-  button { font:700 16px/20px inherit; font-family:inherit; background:var(--pink); color:#fff; border:0; border-radius:999px; padding:12px 24px; cursor:pointer; }
-  button.secondary { background:var(--ink); }
-  .bar { display:flex; gap:12px; align-items:center; flex-wrap:wrap; margin-top:14px; }
-  ol#steps { padding-left:20px; }
-  ol#steps li { margin:10px 0; }
-  .res { display:inline-block; padding:2px 10px; border-radius:999px; background:var(--surface); font-size:13px; font-weight:700; }
-  .res.hand { border:2px solid var(--ink); }
-  pre { background:var(--surface); border-radius:8px; padding:8px; white-space:pre-wrap; font-size:13px; margin:6px 0 0; }
-  .handoff { border:3px solid var(--ink); }
-  .error { color:#9b1c3f; font-weight:700; }
+  [hidden] { display:none !important; }
+  .q-main { max-width:72rem; padding-top:var(--q-s6); }
+  h2 { font:var(--q-title); margin:0 0 var(--q-s3); }
+  .cols { display:grid; grid-template-columns:minmax(0,1fr) minmax(0,1.1fr); gap:var(--q-s6); align-items:start; }
+  @media (max-width:900px) { .cols { grid-template-columns:1fr; } }
+  .q-card + .q-card, #handoff .q-card { margin-bottom:var(--q-s4); }
+  #fit { margin-bottom:var(--q-s4); }
+  label { display:block; font:var(--q-small); color:var(--q-ink-muted); margin-top:var(--q-s3); }
+  label.check { color:var(--q-ink); }
+  textarea.q-input { min-height:4rem; }
+  #body { min-height:16rem; font-size:15px; }
+  .grid { display:grid; grid-template-columns:1fr 1fr; gap:0 var(--q-s4); }
+  .bar { display:flex; gap:var(--q-s3); align-items:center; flex-wrap:wrap; margin-top:var(--q-s4); }
+  .presets { display:flex; gap:var(--q-s2); flex-wrap:wrap; }
+  .task { font:var(--q-title); margin:0; }
+  .why { color:var(--q-ink-muted); margin:var(--q-s1) 0 0; }
+  ol#steps { padding-left:20px; font:var(--q-small); }
+  ol#steps li { margin:var(--q-s2) 0; }
+  pre { background:var(--q-quiet); border-radius:var(--q-r1); padding:var(--q-s2); white-space:pre-wrap; font:500 13px/1.5 var(--q-mono); margin:var(--q-s2) 0 0; }
+  .handoff { box-shadow: inset 4px 0 0 var(--q-stop), var(--q-shadow); }
+  .handoff h2 { color:var(--q-stop); }
+  .handoff ul { margin:0; padding-left:20px; }
+  .done { font:var(--q-label); color:var(--q-ok); background:var(--q-ok-bg); border-radius:var(--q-r2); padding:var(--q-s3) var(--q-s4); margin:var(--q-s4) 0 0; }
+  .error { color:var(--q-stop); font-weight:700; }
 </style>
 </head>
-<body>
-<main>
-  <h1>New volunteer signup</h1>
-  <div class="muted" id="status">Checking the mock API...</div>
+<body class="q-app">
+<header class="q-header"><div class="q-header__inner">
+  <span class="q-wordmark"><span class="q-wordmark__dot"></span>QWELL</span>
+  <span class="q-header__role">A new person signs up</span>
+</div></header>
+<main class="q-main">
+  <p class="q-muted detail" id="status">Checking the mock API...</p>
+  <div class="cols">
+    <div class="q-card">
+      <div class="presets">
+        <button class="q-btn q-btn--quiet" data-preset="spanish">Load: Spanish, remote, 20 minutes</button>
+        <button class="q-btn q-btn--quiet" data-preset="worrying">Load: a worrying message</button>
+      </div>
+      <div class="grid">
+        <div><label for="name">Name</label><input class="q-input" type="text" id="name"></div>
+        <div><label for="email">Email <span class="detail">(fake addresses only: example.org, example.com, example.net)</span></label><input class="q-input" type="text" id="email"></div>
+      </div>
+      <label for="skills">Skills</label><textarea class="q-input" id="skills"></textarea>
+      <label for="availability">Availability</label><textarea class="q-input" id="availability"></textarea>
+      <label for="interests">What interests you</label><textarea class="q-input" id="interests"></textarea>
+      <div class="grid">
+        <div><label for="language">Language</label>
+          <select class="q-input" id="language"><option value="">Detect from what they wrote</option><option value="en">English</option><option value="es">Español</option></select></div>
+        <div><label class="check"><input type="checkbox" id="consent" checked> OK to email me about volunteer tasks</label></div>
+      </div>
+      <div class="bar"><button class="q-btn q-btn--dark" id="submit">Submit signup</button><span class="q-muted detail">The agent shows each step. Nothing is sent to anyone.</span></div>
+    </div>
 
-  <div class="card">
-    <div class="bar" style="margin-top:0">
-      <button class="secondary" data-preset="spanish">Preset: Spanish, remote only, about 20 minutes</button>
-      <button class="secondary" data-preset="worrying">Preset: a worrying message</button>
-    </div>
-    <div class="grid">
-      <div><label for="name">Name</label><input type="text" id="name"></div>
-      <div><label for="email">Email (fake addresses only: example.org, example.com, example.net)</label><input type="text" id="email"></div>
-    </div>
-    <label for="skills">Skills</label><textarea id="skills"></textarea>
-    <label for="availability">Availability</label><textarea id="availability"></textarea>
-    <label for="interests">What interests you</label><textarea id="interests"></textarea>
-    <div class="grid">
-      <div><label for="language">Preferred language</label>
-        <select id="language"><option value="">Detect from what they wrote</option><option value="en">English</option><option value="es">Español</option></select></div>
-      <div><label><input type="checkbox" id="consent" checked> OK to email me about volunteer tasks</label></div>
-    </div>
-    <div class="bar"><button id="submit">Submit signup</button><span class="muted">The agent shows each step. Nothing is sent to anyone.</span></div>
-  </div>
-
-  <div class="card" id="outcard" hidden>
-    <h2>What the agent did</h2>
-    <div id="error" class="error"></div>
-    <ol id="steps"></ol>
-    <div id="handoff"></div>
-    <div id="draftbox" hidden>
-      <label for="subject">Subject</label><input type="text" id="subject">
-      <label for="body">Draft (a person edits and approves it)</label><textarea id="body"></textarea>
-      <div class="bar"><button id="approve">Approve</button>
-        <span class="muted">Records the person and offer in prototypes/intake/data/store.json and the message in the mock outbox (POST /outbox, purpose volunteer_asks). Nothing is delivered.</span></div>
-      <div id="approved"></div>
+    <div id="outcard" hidden>
+      <div id="error" class="error"></div>
+      <div id="handoff"></div>
+      <div id="fit" class="q-card" hidden>
+        <h2>The task that fits</h2>
+        <p class="task" id="task"></p>
+        <p class="why" id="why"></p>
+      </div>
+      <div id="draftbox" class="q-card" hidden>
+        <h2>Reply draft</h2>
+        <label for="subject" class="detail">Subject</label><input class="q-input detail" type="text" id="subject">
+        <label for="body" class="detail">Draft (a person edits and approves it)</label><textarea class="q-input" id="body" aria-label="Reply draft"></textarea>
+        <div class="bar"><button class="q-btn q-btn--primary" id="approve">Approve</button>
+          <span class="q-muted detail">Records the person and offer in prototypes/intake/data/store.json and the message in the mock outbox (POST /outbox, purpose volunteer_asks). Nothing is delivered.</span></div>
+        <div id="approved"></div>
+      </div>
+      <div class="q-card detail">
+        <h2>What the agent did</h2>
+        <ol id="steps"></ol>
+      </div>
     </div>
   </div>
 </main>
 <script>
 const esc = s => String(s ?? "").replace(/[&<>"]/g, c => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]));
+const $ = id => document.getElementById(id);
 const F = ["name","email","skills","availability","interests","language"];
 let presets = {}, current = null;
 
 async function init() {
   presets = await (await fetch("/api/presets")).json();
   const r = await fetch("/api/status"); const s = await r.json();
-  document.getElementById("status").textContent = r.ok
+  $("status").textContent = r.ok
     ? `Mock clock: ${s.clock}. ${s.claude ? "Claude " + s.model + " on: safety flag and draft polish." : "No API key: template draft, keyword-only safety gate."}`
     : s.error;
 }
 document.querySelectorAll("[data-preset]").forEach(b => b.onclick = () => {
   const p = presets[b.dataset.preset];
-  F.forEach(k => document.getElementById(k).value = p[k] || "");
-  document.getElementById("consent").checked = !!p.consent;
+  F.forEach(k => $(k).value = p[k] || "");
+  $("consent").checked = !!p.consent;
 });
 
-document.getElementById("submit").onclick = async () => {
-  const form = {}; F.forEach(k => form[k] = document.getElementById(k).value);
-  form.consent = document.getElementById("consent").checked;
+$("submit").onclick = async () => {
+  const form = {}; F.forEach(k => form[k] = $(k).value);
+  form.consent = $("consent").checked;
   const r = await fetch("/api/intake", {method:"POST", headers:{"Content-Type":"application/json"}, body:JSON.stringify(form)});
   const x = await r.json(); current = x;
-  document.getElementById("outcard").hidden = false;
-  document.getElementById("error").textContent = x.error || "";
-  document.getElementById("approved").innerHTML = "";
-  document.getElementById("steps").innerHTML = (x.steps || []).map(s => `<li><b>${esc(s.step)}</b>
-    <span class="res ${/hand-off|stay quiet/.test(s.result) ? "hand" : ""}">${esc(s.result)}</span><div>${esc(s.detail)}</div>
+  $("outcard").hidden = false;
+  $("error").textContent = x.error || (x.outcome === "quiet" ? "No consent to email about volunteer tasks, so no draft." : "");
+  $("approved").innerHTML = "";
+  $("steps").innerHTML = (x.steps || []).map(s => `<li><b>${esc(s.step)}</b>: ${esc(s.result)}<div>${esc(s.detail)}</div>
     ${s.model_text ? `<pre>${esc(s.model_text)}</pre>` : ""}</li>`).join("");
-  const h = document.getElementById("handoff");
-  h.innerHTML = x.outcome === "handoff" ? `<div class="card handoff"><h2>Hand to a person now</h2><p>${esc(x.handoff)}</p>
-    ${x.resources && x.resources.length ? "<p>Resources to share:</p><ul>" + x.resources.map(r => `<li>${esc(r)}</li>`).join("") + "</ul>" : ""}</div>` : "";
-  const d = document.getElementById("draftbox");
-  d.hidden = x.outcome !== "draft";
-  if (x.outcome === "draft") { document.getElementById("subject").value = x.subject; document.getElementById("body").value = x.body; }
+  $("handoff").innerHTML = x.outcome === "handoff" ? `<div class="q-card handoff" role="alert"><h2>Handed to a person</h2>
+    <p class="detail">${esc(x.handoff)}</p>
+    ${x.resources && x.resources.length ? "<ul>" + x.resources.map(r => `<li>${esc(r)}</li>`).join("") + "</ul>" : ""}</div>` : "";
+  const draft = x.outcome === "draft";
+  $("draftbox").hidden = $("fit").hidden = !draft;
+  if (draft) {
+    $("subject").value = x.subject; $("body").value = x.body;
+    $("task").textContent = `${x.opp.title}, ${x.opp.minutes_needed} minutes`;
+    $("why").textContent = "Why: " + x.reason;
+    $("approve").disabled = false;
+  }
 };
 
-document.getElementById("approve").onclick = async () => {
+$("approve").onclick = async () => {
   if (!current) return;
   const r = await fetch("/api/approve", {method:"POST", headers:{"Content-Type":"application/json"},
-    body:JSON.stringify({id: current.id, subject: document.getElementById("subject").value, body: document.getElementById("body").value})});
+    body:JSON.stringify({id: current.id, subject: $("subject").value, body: $("body").value})});
   const x = await r.json();
-  document.getElementById("approved").innerHTML = `<p><b>${esc(x.result || x.error)}</b>${x.stored ? " Stored in " + esc(x.store) + "." : ""}</p>
-    ${x.outbox_response ? "<p>Outbox response:</p><pre>" + esc(JSON.stringify(x.outbox_response, null, 2)) + "</pre>" : ""}`;
+  if (x.stored) $("approve").disabled = true;
+  $("approved").innerHTML = (x.stored ? `<p class="done" role="status">Recorded in the outbox (not sent)</p>` : `<p class="error">${esc(x.result || x.error)}</p>`)
+    + `<div class="detail"><p><b>${esc(x.result || x.error)}</b>${x.stored ? " Stored in " + esc(x.store) + "." : ""}</p>
+    ${x.outbox_response ? "<p>Outbox response:</p><pre>" + esc(JSON.stringify(x.outbox_response, null, 2)) + "</pre>" : ""}</div>`;
 };
 init();
 </script>

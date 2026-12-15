@@ -45,6 +45,8 @@ def _load(name, path):
 board = _load("next_step_board", PROTOS / "next-step-board" / "app.py")
 companion = _load("alex_companion", PROTOS / "alex-companion" / "companion.py")
 Mock, redact, match_opps = board.Mock, board.redact, board.match_opps
+sys.path.insert(0, str(PROTOS.parent))
+from core import presenter  # noqa: E402  presenter mode and the design-system assets
 
 # ------------------------------------------------------------------ step 1: safety gate
 
@@ -230,7 +232,7 @@ def run_intake(mock, form, intake_id):
         steps.append({"step": "Safety gate", "result": "hand-off", "detail": f"Keyword hit: \"{hit}\". " + HANDOFF})
         return dict(res, outcome="handoff", handoff=HANDOFF, resources=RESOURCES, draft=None)
     if use_claude:
-        ans = model(CLASSIFY + model_text, 5)
+        ans = model(CLASSIFY + model_text, 2000)
         if not ans.upper().startswith("NO"):
             steps.append({"step": "Safety gate", "result": "hand-off",
                           "detail": f"No keyword hit; Claude {MODEL} flagged possible crisis or unsure (\"{ans}\"). " + HANDOFF})
@@ -268,8 +270,15 @@ def run_intake(mock, form, intake_id):
     note = f"Template in {'Spanish' if es else 'English'}."
     if use_claude:
         template = body
-        prompt_body = redact(body.replace(first, "{first_name}"), extra_names=names).replace("[name]", "{first_name}")
-        text = model(POLISH + prompt_body, 500)
+        # The template is QWELL's own text; the only personal data in it is the person's name. Swap the first name for
+        # the placeholder and blank their other name parts. Don't run the known-names list over it: a task title word
+        # that matches someone's name ("Grant") would otherwise become the person's first name.
+        prompt_body = body
+        for n in names:
+            prompt_body = re.sub(r"\b" + re.escape(n) + r"\b", "{first_name}" if n == first else "[name]", prompt_body,
+                                 flags=re.I)
+        prompt_body = board.EMAIL_RE.sub("[email]", board.PHONE_RE.sub("[phone]", board.ZIP_RE.sub("[zip]", prompt_body)))
+        text = model(POLISH + prompt_body, 3000)
         cand = text.replace("{first_name}", first)
         good, why_not = draft_ok(cand, template)
         if good and "{first_name}" in text:
@@ -352,8 +361,12 @@ class Handler(BaseHTTPRequestHandler):
         self.wfile.write(data)
 
     def do_GET(self):
+        self.path = self.path.split("?", 1)[0]  # ?details=0 picks presenter mode in the browser
         if self.path in ("/", "/index.html"):
             return self._send(200, (HERE / "page.html").read_bytes(), "text/html; charset=utf-8")
+        got = presenter.asset(self.path)
+        if got:
+            return self._send(200, *got)
         if self.path == "/api/presets":
             return self._send(200, PRESETS)
         if self.path == "/api/status":

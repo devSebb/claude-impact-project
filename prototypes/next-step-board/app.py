@@ -20,6 +20,7 @@ import json
 import os
 import re
 import sys
+import threading
 import urllib.error
 import urllib.request
 from http.server import BaseHTTPRequestHandler, ThreadingHTTPServer
@@ -30,6 +31,7 @@ REPO = HERE.parent.parent
 DATA = REPO / "data"
 sys.path.insert(0, str(REPO))
 from core import counts as core  # noqa: E402  shared facts and definitions
+from core import presenter  # noqa: E402  presenter mode and the design-system assets
 DEFAULT_MOCK = "http://127.0.0.1:8902"
 MODEL = "claude-haiku-5-5"
 PRICE_IN, PRICE_OUT = 0.10, 0.50  # USD per million tokens
@@ -613,26 +615,55 @@ def claude_prompt(row):
 _POLISHED = {}  # template draft -> Claude's version, so reloading the page doesn't pay twice
 
 
-def claude_polish(rows, log=print):
+def _polish_one(client, r):
+    """Claude's version of one row's draft, or the template when the reply breaks a rule. Returns (draft, in, out)."""
+    msg = client.messages.create(model=MODEL, max_tokens=3000, messages=[{"role": "user", "content": claude_prompt(r)}])
+    text = "".join(b.text for b in msg.content if getattr(b, "type", "") == "text").strip()
+    ok = "{first_name}" in text and "QWELL" in text and re.search(r"unsubscribe|opt out|\bstop\b", text, re.I)
+    return (text.replace("{first_name}", r["first_name"]) if ok else r["draft"]), msg.usage.input_tokens, msg.usage.output_tokens
+
+
+def claude_polish(rows, log=print, wait=True):
+    """Polish every draft with Claude, 8 calls at a time; each template is polished once per server run (_POLISHED).
+    wait=False (the page): apply what is already polished and finish the rest in the background, so the page never
+    waits on the model; a reload shows the polished drafts."""
     import anthropic
-    client = anthropic.Anthropic()
-    tin = tout = 0
+    from concurrent.futures import ThreadPoolExecutor
+    todo = {}
     for r in rows:
         if not r["draft"]:
             continue
         if r["draft"] in _POLISHED:
             r["draft"] = _POLISHED[r["draft"]]
-            continue
-        template = r["draft"]
-        msg = client.messages.create(model=MODEL, max_tokens=400, messages=[{"role": "user", "content": claude_prompt(r)}])
-        text = "".join(b.text for b in msg.content if getattr(b, "type", "") == "text").strip()
-        tin, tout = tin + msg.usage.input_tokens, tout + msg.usage.output_tokens
-        if "{first_name}" in text and "QWELL" in text and re.search(r"unsubscribe|opt out|\bstop\b", text, re.I):
-            r["draft"] = text.replace("{first_name}", r["first_name"])  # otherwise keep the template
-        _POLISHED[template] = r["draft"]
-    cost = tin / 1e6 * PRICE_IN + tout / 1e6 * PRICE_OUT
-    log(f"Claude {MODEL}: {tin} input tokens, {tout} output tokens, ${cost:.4f} this run", flush=True)
-    return tin, tout, cost
+        elif r["draft"] not in _PENDING:
+            todo.setdefault(r["draft"], r)
+
+    def run():
+        client = anthropic.Anthropic()
+        with ThreadPoolExecutor(8) as pool:
+            results = list(pool.map(lambda tr: (tr[0], _polish_one(client, tr[1])), todo.items()))
+        tin = sum(x[1][1] for x in results)
+        tout = sum(x[1][2] for x in results)
+        for template, (draft, _, _) in results:
+            _POLISHED[template] = draft
+            _PENDING.discard(template)
+        cost = tin / 1e6 * PRICE_IN + tout / 1e6 * PRICE_OUT
+        log(f"Claude {MODEL}: {len(results)} drafts, {tin} input tokens, {tout} output tokens, ${cost:.4f} this run", flush=True)
+        return tin, tout, cost
+
+    if not todo:
+        return 0, 0, 0.0
+    _PENDING.update(todo)
+    if not wait:
+        threading.Thread(target=run, daemon=True).start()
+        return None
+    out = run()
+    for r in rows:
+        r["draft"] = _POLISHED.get(r["draft"], r["draft"])
+    return out
+
+
+_PENDING = set()  # templates being polished in the background right now
 
 # ------------------------------------------------------------------ approve
 
@@ -708,13 +739,17 @@ class Handler(BaseHTTPRequestHandler):
         self.wfile.write(data)
 
     def do_GET(self):
+        self.path = self.path.split("?", 1)[0]  # ?details=0 picks presenter mode in the browser
         if self.path in ("/", "/index.html"):
             return self._send(200, PAGE.read_bytes(), "text/html; charset=utf-8")
+        got = presenter.asset(self.path)
+        if got:
+            return self._send(200, *got)
         if self.path == "/api/board":
             try:
                 board = build(self.mock)
                 if claude_available():
-                    claude_polish(board["rows"])
+                    claude_polish(board["rows"], wait=False)
                 return self._send(200, board)
             except Exception as e:  # mock not running, for example
                 return self._send(502, {"error": str(e)})
