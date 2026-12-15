@@ -27,8 +27,12 @@ import urllib.error
 import urllib.parse
 import urllib.request
 from collections import Counter
-from http.server import BaseHTTPRequestHandler, ThreadingHTTPServer
+from http.server import ThreadingHTTPServer
 from pathlib import Path
+
+sys.path.insert(0, str(Path(__file__).resolve().parent.parent / "_shared"))
+import qwell_data as data_api
+from http_json import JsonHandler
 
 HERE = Path(__file__).resolve().parent
 
@@ -51,7 +55,7 @@ from core import counts as core  # noqa: E402  shared facts and definitions
 from core import presenter  # noqa: E402  presenter mode and the design-system assets
 ORG = REPO / "data" / "org-ops"
 VJ = ORG / "volunteer-journey"
-DEFAULT_API = "http://127.0.0.1:8904"
+DEFAULT_API = os.environ.get("MOCK_API", "http://127.0.0.1:8902")
 SNAPSHOT, STATUSES = core.SNAPSHOT, core.STATUSES  # one definition, in core/counts.py
 MODEL = "claude-haiku-5-5"
 PRICE = {"in": 0.10, "out": 0.50}  # USD per million tokens
@@ -398,18 +402,25 @@ def run(day: dt.date, api: str, tamper: str | None = None, data: Data | None = N
     return rep, checks
 
 
-def serve(port: int, api: str):
-    data = Data()
-    names = {ref: r["first_name"] for ref, r in data.su.items()}  # first names for the presenter list only
+def digest_json(rep, checks, people):
+    visible = {o["ref"] for o in rep["onb"]}
+    return dict(rep, vol_refs={sid: p["vol_ref"] for sid, p in people.items() if sid in visible},
+                checks=[{"name": c["name"], "expected": c["theirs"], "got": c["ours"], "pass": c["ok"]}
+                        for c in checks])
 
-    class H(BaseHTTPRequestHandler):
+
+def handler(api: str):
+    class H(JsonHandler):
         def do_GET(self):
             u = urllib.parse.urlparse(self.path)
-            q = urllib.parse.parse_qs(u.query)
+            q = urllib.parse.parse_qs(u.query, keep_blank_values=True)
             try:
-                day = dt.date.fromisoformat(q.get("as_of", [SNAPSHOT.isoformat()])[0])
+                raw = q.get("as_of", [SNAPSHOT.isoformat()])[0]
+                day = dt.date.fromisoformat(raw)
+                if day.isoformat() != raw or day < dt.date(1, 1, 8):
+                    raise ValueError
             except ValueError:
-                day = SNAPSHOT
+                return self.send_json(400, {"error": "as_of must be YYYY-MM-DD"})
             got = presenter.asset(u.path)
             if got:
                 self.send_response(200)
@@ -417,10 +428,16 @@ def serve(port: int, api: str):
                 self.end_headers()
                 self.wfile.write(got[0])
                 return
-            if u.path not in ("/", "/digest.md"):
-                self.send_error(404)
-                return
-            rep, checks = run(day, api, data=data)
+            if u.path not in ("/", "/digest.md", "/api/digest"):
+                return self.send_json(404, {"error": "not_found"})
+            try:
+                people = data_api.people()
+            except data_api.DataApiUnavailable:
+                return self.send_json(503, {"error": "held, data API down"})
+            rep, checks = run(day, api, data=Data())
+            if u.path == "/api/digest":
+                return self.send_json(200, digest_json(rep, checks, people))
+            names = {sid: person["chosen_name"] for sid, person in people.items()}
             summary, note = template_summary(rep), "Template summary."
             body = (render_md(rep, checks, summary, note) if u.path == "/digest.md"
                     else style_page(render_html(rep, checks, summary, note, picker=True, names=names))).encode()
@@ -432,8 +449,12 @@ def serve(port: int, api: str):
         def log_message(self, *a):
             pass
 
+    return H
+
+
+def serve(port: int, api: str):
     print(f"Monday digest on http://127.0.0.1:{port}/ (mock API {api}). Ctrl-C to stop.")
-    ThreadingHTTPServer(("127.0.0.1", port), H).serve_forever()
+    ThreadingHTTPServer(("127.0.0.1", port), handler(api)).serve_forever()
 
 
 def main(argv=None) -> int:

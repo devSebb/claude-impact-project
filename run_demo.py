@@ -82,12 +82,19 @@ class Demo:
     def __init__(self, mock_port: int):
         self.mock_port = mock_port
         self.mock_url = f"http://127.0.0.1:{mock_port}"
+        self.data_port = 8788
+        if not port_free(self.data_port) or self.data_port == mock_port:
+            with socket.socket() as sock:
+                sock.bind(("127.0.0.1", 0))
+                self.data_port = sock.getsockname()[1]
+        self.data_url = f"http://127.0.0.1:{self.data_port}"
         self.mock = None
         self.children = {}  # name -> Popen, apps only
 
     def spawn(self, args, env=None):
         # A new session keeps Ctrl-C away from the children; this process stops them in order.
-        return subprocess.Popen([sys.executable, *args], cwd=ROOT, env={**os.environ, **(env or {})},
+        return subprocess.Popen([sys.executable, *args], cwd=ROOT, env={**os.environ, "MOCK_API": self.mock_url,
+                                "QWELL_DATA_API": self.data_url, **(env or {})},
                                 start_new_session=True)
 
     def start_mock(self):
@@ -112,6 +119,11 @@ class Demo:
 
     def start_apps(self, with_intake: bool):
         m, p = self.mock_url, PORTS
+        self.children["data"] = self.spawn(["-m", "app.api", "--port", str(self.data_port), "--mock", m],
+                                           env={"QWELL_LOCAL_DIR": str(ROOT / ".local" / "console")})
+        if not wait_port(self.data_port) or self.children["data"].poll() is not None:
+            raise SystemExit(f"Data API did not start on port {self.data_port}.")
+        print(f"Data API      {self.data_url}")
         self.children["gift"] = self.spawn(["prototypes/gift-notice/app.py", "--port", str(p["gift"]),
                                             "--data", str(GIFT_DATA)])
         self.children["board"] = self.spawn(["prototypes/next-step-board/app.py", "--port", str(p["board"]), "--mock", m])

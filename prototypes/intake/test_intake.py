@@ -39,6 +39,8 @@ class Intake(unittest.TestCase):
     @classmethod
     def setUpClass(cls):
         cls.proc, cls.mock = start_mock()
+        from demo_test import start_data_api
+        start_data_api(cls, cls.mock, app.data_api)
         cls.calls = []
         cls._orig = (app.claude_available, app._claude)
 

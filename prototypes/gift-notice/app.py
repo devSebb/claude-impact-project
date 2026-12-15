@@ -18,8 +18,12 @@ import urllib.parse
 import urllib.request
 from datetime import datetime, timezone
 from decimal import Decimal, InvalidOperation
-from http.server import BaseHTTPRequestHandler, HTTPServer
+from http.server import HTTPServer
 from pathlib import Path
+
+sys.path.insert(0, str(Path(__file__).resolve().parent.parent / "_shared"))
+import qwell_data as data_api
+from http_json import JsonHandler, public_data
 
 HERE = Path(__file__).resolve().parent
 
@@ -317,15 +321,33 @@ def fetch_inbox_notices(base_url):
 
 # ---------------------------------------------------------------- HTTP
 
-class Handler(BaseHTTPRequestHandler):
+def public_notice(parsed):
+    # Only the story's gift reference links to D-ALEX. Names alone are ambiguous.
+    row = parsed["row"]
+    if re.fullmatch(r"DEMO-AX-\d{4}", row["reference"] or ""):
+        ref = data_api.vol_ref_for("donor", "D-ALEX")
+        if not ref:
+            raise data_api.DataApiUnavailable("held, donor is not linked")
+        parsed["vol_ref"] = ref
+        row["donor"] = "Alex"
+    elif row["donor"] and not re.search(r"\b(Circle|Foundation|Trust|Inc|LLC)$", row["donor"], re.I):
+        row["donor"] = row["donor"].split()[0]
+    # Preserve the source fields the reviewer needs, never the raw contact lines.
+    parsed["source"] = "\n".join(f"{k.title()}: {'$' if k == 'amount' else ''}{row[k]}"
+                                  for k in FIELDS if row[k])
+    return public_data(parsed)
+
+
+class Handler(JsonHandler):
     store = Store()
 
     def log_message(self, fmt, *args):
         pass
 
     def _send(self, code, body, ctype="application/json; charset=utf-8", headers=None):
-        data = body if isinstance(body, bytes) else (
-            body.encode() if isinstance(body, str) else json.dumps(body).encode())
+        if ctype.startswith("application/json"):
+            return self.send_json(code, body)
+        data = body if isinstance(body, bytes) else body.encode()
         self.send_response(code)
         self.send_header("Content-Type", ctype)
         self.send_header("Content-Length", str(len(data)))
@@ -334,61 +356,91 @@ class Handler(BaseHTTPRequestHandler):
         self.end_headers()
         self.wfile.write(data)
 
-    def _body(self):
-        n = int(self.headers.get("Content-Length") or 0)
-        raw = self.rfile.read(n) if n else b""
-        return json.loads(raw or b"{}")
-
     def _state(self):
-        s = self.store.load()
+        s = public_data(self.store.load())
+        # References change after --reload. Resolve them at read time.
+        alex = None
+        for entry in s["gifts"] + s["flags"]:
+            row = entry.get("row", entry)
+            if re.fullmatch(r"DEMO-AX-\d{4}", row["reference"] or ""):
+                alex = alex or data_api.vol_ref_for("donor", "D-ALEX")
+                entry["vol_ref"] = alex
         return {"gifts": s["gifts"], "flags": s["flags"], "total": total(s["gifts"]),
                 "claude": claude_available()}
 
     def do_GET(self):
         path = urllib.parse.urlparse(self.path).path
         if path in ("/", "/index.html"):
-            return self._send(200, style_page((STATIC / "index.html").read_bytes()), "text/html; charset=utf-8")
+            return self._send(200, style_page((STATIC / "index.html").read_bytes().replace(b"http://127.0.0.1:8902", os.getenv("MOCK_API", "http://127.0.0.1:8902").encode())), "text/html; charset=utf-8")
         if path == "/app.js":
             return self._send(200, (STATIC / "app.js").read_bytes(), "text/javascript; charset=utf-8")
-        if path == "/api/state":
-            return self._send(200, self._state())
-        if path == "/api/export.csv":
-            return self._send(200, export_csv(self.store.load()["gifts"]), "text/csv; charset=utf-8",
+        if path in ("/api/state", "/api/export.csv"):
+            try:
+                state = self._state()
+            except data_api.DataApiUnavailable as exc:
+                return self.send_json(503, {"error": str(exc)})
+            if path == "/api/state":
+                return self.send_json(200, state)
+            return self._send(200, export_csv(state["gifts"]), "text/csv; charset=utf-8",
                               {"Content-Disposition": "attachment; filename=gifts.csv"})
         self._send(404, {"error": "not_found"})
 
     def do_POST(self):
         path = urllib.parse.urlparse(self.path).path
         try:
-            body = self._body()
-        except ValueError:
-            return self._send(400, {"error": "body must be JSON"})
+            body = self.read_json()
+            if any(not isinstance(body[k], str) for k in ("text", "source", "thank_you", "csv", "mock_url") if k in body):
+                raise ValueError
+            if not isinstance(body.get("row", {}), dict):
+                raise ValueError
+            return self._post(path, body)
+        except (ValueError, csv.Error, InvalidOperation):
+            return self._send(400, {"error": "invalid request"})
+        except data_api.DataApiUnavailable as exc:
+            return self._send(503, {"error": str(exc)})
+
+    def _post(self, path, body):
         if path == "/api/parse":
-            p = parse_notice(body.get("text", ""))
+            p = public_notice(parse_notice(body.get("text", "")))
             dup, reason = find_duplicate(self.store.load()["gifts"], p["row"])
             p["duplicate"] = {"matches": dup["id"], "reason": reason} if dup else None
             p["thank_you"] = thank_you_template(p["row"])
             return self._send(200, p)
+        if path in ("/api/approve", "/api/polish"):
+            row = {k: str(body.get("row", {}).get(k, "")).strip() for k in FIELDS}
+            row["amount"] = money(row["amount"])
+            clean = public_notice({"row": row})
+            body["row"], body["source"] = clean["row"], clean["source"]
         if path == "/api/approve":
-            status, payload = approve(self.store, body.get("row", {}), body.get("source", ""), body.get("thank_you"))
+            status, payload = approve(self.store, body["row"], body["source"], public_data(body.get("thank_you")))
             code = {"added": 201, "duplicate": 409, "invalid": 400}[status]
-            return self._send(code, {"status": status, "result": payload, "state": self._state()})
+            result = {"status": status, "result": payload, "state": self._state()}
+            if code >= 400:
+                result["error"] = status
+            return self._send(code, result)
         m = re.fullmatch(r"/api/gifts/(G-\d+)/thank-you", path)
         if m:
-            g = set_thank_you(self.store, m.group(1), body.get("thank_you", ""))
+            g = set_thank_you(self.store, m.group(1), public_data(body.get("thank_you", "")))
             return self._send(200 if g else 404, g or {"error": "not_found"})
         if path == "/api/polish":
-            text, info = polish_thank_you(body.get("row", {}), body.get("thank_you", ""))
+            text, info = polish_thank_you(body["row"], public_data(body.get("thank_you", "")))
             return self._send(200, {"thank_you": text, "info": info})
         if path == "/api/reset":
             self.store.reset()
             return self._send(200, self._state())
         if path == "/api/check-csv":
             text = body.get("csv") or PACK_EXPORT.read_text()
-            return self._send(200, check_platform_csv(text, self.store.load()["gifts"]))
+            report = check_platform_csv(text, self.store.load()["gifts"])
+            for row in report["duplicates"]:
+                notice = public_notice({"row": row})
+                if "vol_ref" in notice:
+                    row["vol_ref"] = notice["vol_ref"]
+            return self._send(200, report)
         if path == "/api/inbox":
             try:
-                return self._send(200, fetch_inbox_notices(body.get("mock_url") or "http://127.0.0.1:8787"))
+                inbox = fetch_inbox_notices(body.get("mock_url") or os.getenv("MOCK_API", "http://127.0.0.1:8902"))
+                inbox["notices"] = [public_notice(p) for p in inbox["notices"]]
+                return self._send(200, inbox)
             except ValueError as e:
                 return self._send(400, {"error": str(e)})
             except OSError as e:

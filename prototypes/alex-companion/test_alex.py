@@ -51,6 +51,8 @@ class AlexCompanionTest(unittest.TestCase):
                 time.sleep(0.1)
         else:
             raise RuntimeError("mock API did not start")
+        from demo_test import start_data_api
+        start_data_api(cls, cls.mock, C.data_api)
         cls.walk = cls.play()
 
     @classmethod

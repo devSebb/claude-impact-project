@@ -5,7 +5,7 @@
 2. Redaction: exactly the text a model would see.
 3. Match: an open task from GET /org/opportunities as of the mock clock, with a one-line reason.
 4. Draft in QWELL's voice (template; optional Claude polish that the rules can overrule).
-5. Approve: record the person and offer in data/store.json and POST /outbox (purpose volunteer_asks).
+5. Approve: record the person and offer in data/store.json and POST /outbox/approved (purpose volunteer_asks).
 
 Python 3.9+, standard library only (the anthropic package is optional). Nothing is sent to anyone.
 
@@ -23,6 +23,7 @@ import re
 import sys
 import threading
 import urllib.parse
+import uuid
 from http.server import BaseHTTPRequestHandler, ThreadingHTTPServer
 from pathlib import Path
 
@@ -59,6 +60,7 @@ def _load(name, path):
 board = _load("next_step_board", PROTOS / "next-step-board" / "app.py")
 companion = _load("alex_companion", PROTOS / "alex-companion" / "companion.py")
 Mock, redact, match_opps = board.Mock, board.redact, board.match_opps
+data_api = board.data_api
 sys.path.insert(0, str(PROTOS.parent))
 from core import presenter  # noqa: E402  presenter mode and the design-system assets
 
@@ -308,7 +310,7 @@ def run_intake(mock, form, intake_id):
                       "detail": f"{m['calls']} calls, {m['input_tokens']} input and {m['output_tokens']} output tokens "
                                 f"at ${PRICE_IN}/M in, ${PRICE_OUT}/M out."})
     return dict(res, outcome="draft", lang=person["lang"], opp={k: opp[k] for k in ("opp_id", "title", "minutes_needed", "remote_ok", "due")},
-                reason=reason, subject=subject, body=body, to=form["email"], form=form, model_text=model_text)
+                reason=reason, subject=subject, body=body, form=form, model_text=model_text)
 
 # ------------------------------------------------------------------ step 5: approve
 
@@ -320,8 +322,8 @@ def read_store(path=None):
     return json.loads(p.read_text()) if p.exists() else {"people": []}
 
 
-def approve(mock, result, subject, body, store_path=None):
-    """A person pressed Approve. Re-checks the rules, records the person and offer locally, then POST /outbox."""
+def approve(mock, result, subject, body, store_path=None, approved_by="Operations lead"):
+    """A person pressed Approve. Re-checks the rules, records the person and offer locally, through the data API."""
     if not result or result.get("outcome") != "draft":
         return {"result": "refused: nothing to approve (hand-off, quiet or unknown intake)"}
     body, subject = (body or result["body"]).strip(), (subject or result["subject"]).strip()
@@ -329,11 +331,32 @@ def approve(mock, result, subject, body, store_path=None):
         return {"result": "refused: the message must say it is from QWELL and how to opt out"}
     if crisis_hit(body):
         return {"result": "refused: the edited draft contains crisis words; hand it to a person"}
-    msg = {"to": result["to"], "channel": "email", "purpose": "volunteer_asks", "subject": subject, "body": body}
-    code, out = mock.call("POST", "/outbox", msg)
+    error = board.approval_error(approved_by, body, subject)
+    if error:
+        return {"result": "refused: " + error[1], "stored": False}
     f = result["form"]
-    rec = {"intake_id": result["id"], "name": f["name"], "email": f["email"], "skills": f["skills"],
-           "availability": f["availability"], "interests": f["interests"], "language": result["lang"],
+    names = f["name"].split(maxsplit=1)
+    try:
+        # The console's IN- IDs can repeat after reset. Use a distinct signup ID
+        # and let vault dedupe handle repeated synthetic contact routes.
+        code, intake = data_api.intake({
+            "signup_id": "SU-" + uuid.uuid4().hex.upper(), "submitted_at": mock.get("/clock")["now"],
+            "first_name": names[0], "last_name": names[1] if len(names) > 1 else "", "email": f["email"],
+            "skills_free_text": f["skills"], "availability_free_text": f["availability"],
+            "interests_free_text": f["interests"], "preferred_contact": "email",
+            "ok_to_contact_for": "volunteer_asks", "status": "new"})
+        if code != 201 or not intake.get("vol_ref"):
+            return {"result": "held: intake refused", "stored": False}
+        ref = intake["vol_ref"]
+        code, response = data_api.send_approved(ref, "volunteer_asks", subject, body, approved_by,
+                                                related_id=intake["source_ref"], channel="email")
+    except data_api.DataApiUnavailable:
+        return {"result": "held, data API down", "stored": False}
+    if code != 201:
+        reason = data_api.reasons(response["decision"]) if "decision" in response else response["error"]
+        return {"result": f"held ({code}): {reason}", "stored": False}
+    out = response["outbox"]
+    rec = {"intake_id": result["id"], "chosen_name": names[0], "vol_ref": ref, "language": result["lang"],
            "consent_volunteer_asks": True, "recorded_at": mock.get("/clock")["now"],
            "offer": dict(result["opp"], reason=result["reason"]),
            "outbox": {"status_code": code, "id": out.get("id"), "status": out.get("status"), "warnings": out.get("warnings", [])}}
@@ -406,7 +429,8 @@ class Handler(BaseHTTPRequestHandler):
                     self.pending[iid] = res
                 return self._send(200, {k: v for k, v in res.items() if k != "form"})
             if self.path == "/api/approve":
-                out = approve(self.mock, self.pending.get(body.get("id")), body.get("subject"), body.get("body"), self.store)
+                out = approve(self.mock, self.pending.get(body.get("id")), body.get("subject"), body.get("body"), self.store,
+                              body.get("approved_by", "Operations lead"))
                 if out.get("stored"):
                     self.pending.pop(body.get("id"), None)
                 return self._send(200, out)

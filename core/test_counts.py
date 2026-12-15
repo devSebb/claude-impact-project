@@ -16,7 +16,7 @@ from collections import Counter
 from pathlib import Path
 
 REPO = Path(__file__).resolve().parents[1]
-sys.path[:0] = [str(REPO), str(REPO / "prototypes" / "next-step-board"), str(REPO / "prototypes" / "monday-digest")]
+sys.path[:0] = [str(REPO / "prototypes" / "next-step-board"), str(REPO), str(REPO / "prototypes" / "monday-digest")]
 
 import app  # noqa: E402  the next-step board
 import digest  # noqa: E402  the Monday digest
@@ -43,6 +43,8 @@ class SharedCounts(unittest.TestCase):
         else:
             cls.proc.kill()
             raise RuntimeError("mock API did not start")
+        from demo_test import start_data_api
+        start_data_api(cls, cls.mock, app.data_api)
         cls.src = counts.Source(REPO / "data")
         data = digest.Data()
         cls.board, cls.digest, cls.api = {}, {}, {}

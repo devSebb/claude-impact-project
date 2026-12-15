@@ -29,6 +29,7 @@
   .count { font:var(--q-label); color:var(--q-ok); background:var(--q-ok-bg); border-radius:var(--q-pill); padding:6px 14px; }
   #results li { margin:2px 0; font:var(--q-small); }
   details summary { cursor:pointer; font-weight:600; }
+  #actor { width:10rem; padding:9px 12px; font-size:15px; }
 </style>
 </head>
 <body class="q-app">
@@ -41,12 +42,13 @@
   <p class="q-muted detail" id="asof">Loading from the mock API...</p>
   <div class="q-card">
     <div class="bar">
+      <label>Approved by <input type="text" id="actor" value="Operations lead" required></label>
       <button class="q-btn q-btn--primary" id="approve">Approve selected</button>
       <button class="q-btn q-btn--quiet" id="selectall">Select all</button>
       <span class="count" id="count" hidden></span>
-      <span class="q-muted detail">Nothing is sent. Approving records the offer (POST /org/assignments) and the message (POST /outbox, purpose volunteer_asks) on the mock.</span>
+      <span class="q-muted detail">Nothing is sent. Approving records the offer (POST /org/assignments) and the message through the data API after a consent check.</span>
     </div>
-    <ul id="results" class="detail"></ul>
+    <ul id="results" aria-live="polite"></ul>
     <table id="board"><thead><tr>
       <th></th><th>Person</th><th class="detail">Status</th><th class="detail">Stuck reason</th><th class="detail">Next step</th><th>Task, and why it fits</th><th class="detail">Draft (edit before approving)</th>
     </tr></thead><tbody></tbody></table>
@@ -69,7 +71,7 @@ let approved = 0;
 
 async function load() {
   const r = await fetch("/api/board"); const b = await r.json();
-  if (b.error) { document.getElementById("asof").textContent = "Could not read the mock API: " + b.error; return; }
+  if (b.error) { document.getElementById("asof").textContent = "Board unavailable. " + b.error; return; }
   const counts = {}; b.rows.forEach(x => counts[x.next_step] = (counts[x.next_step] || 0) + 1);
   document.getElementById("lead").textContent = `${counts[OFFER] || 0} people are waiting for a first task. Each one has a task that fits.`;
   document.getElementById("asof").textContent = `As of ${b.as_of} (scenario clock). ${b.rows.length} rows. ` +
@@ -89,8 +91,8 @@ async function load() {
         ${x.channel === "email" ? `<input type="text" data-subject="${esc(x.ref)}" value="${esc(x.subject)}">` : ""}
         <textarea data-body="${esc(x.ref)}">${esc(x.draft)}</textarea></details>` : `<span class="q-muted">no draft</span>`;
     tb.insertAdjacentHTML("beforeend", `<tr class="${x.next_step === OFFER ? "" : "detail"}">
-      <td>${x.draft ? `<input type="checkbox" data-ref="${esc(x.ref)}" aria-label="Approve ${esc(x.first_name)}">` : ""}</td>
-      <td class="name"><span class="pres">${esc(x.first_name)}</span><span class="detail">${esc(x.refs.join(" + "))}</span></td>
+      <td>${x.draft ? `<input type="checkbox" data-ref="${esc(x.ref)}" aria-label="Approve ${esc(x.chosen_name)}">` : ""}</td>
+      <td class="name">${esc(x.chosen_name)}<br>${esc(x.vol_ref)}<span class="detail"><br>${esc(x.refs.join(" + "))}</span></td>
       <td class="detail">${esc(x.status)}</td>
       <td class="detail">${stuck.map(s => `<span class="chip">${esc(s)}</span>`).join(" ") || "-"}</td>
       <td class="detail"><span class="chip step ${cls}">${esc(x.next_step)}</span></td><td class="task">${task}</td><td class="detail">${draft}</td></tr>`);
@@ -105,11 +107,15 @@ document.getElementById("selectall").onclick = () => document.querySelectorAll("
 document.getElementById("approve").onclick = async () => {
   const items = [...document.querySelectorAll("input[data-ref]:checked")].filter(visible).map(c => {
     const ref = c.dataset.ref, subj = document.querySelector(`input[data-subject="${ref}"]`);
-    return {ref, subject: subj ? subj.value : "", body: document.querySelector(`textarea[data-body="${ref}"]`).value};
+    return {ref, approved_by: document.getElementById("actor").value, subject: subj ? subj.value : "", body: document.querySelector(`textarea[data-body="${ref}"]`).value};
   });
   if (!items.length) return;
   const r = await fetch("/api/approve", {method: "POST", body: JSON.stringify(items)});
   const out = await r.json();
+  if (!out.results) { document.getElementById("results").textContent = out.error; return; }
+  for (const item of out.results) {
+    if (item.status === 403) item.result = "A person must approve this draft (403). Enter the reviewer’s name.";
+  }
   approved += out.results.filter(x => x.result === "recorded, not sent").length;
   const c = document.getElementById("count");
   c.hidden = false; c.textContent = `${approved} approved`;

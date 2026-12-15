@@ -63,7 +63,11 @@ The duplicate signup is merged into one row. For the counts per next step on Dec
 
 ## Run it
 
-Python 3.9 or newer, standard library only. No API key needed.
+With Python 3.9 or newer, run `./run_demo.sh` from this branch. No packages or API key required. Open [gift notice](http://127.0.0.1:8801), [next-step board](http://127.0.0.1:8802), [Alex companion](http://127.0.0.1:8803) or [Monday digest](http://127.0.0.1:8804). Ctrl-C stops all six services. Restarting rebuilds the synthetic stores and resets the mock.
+
+The board and Alex share a clock. The [submission](SUBMISSION.md) includes a December 13 walkthrough. Use the [JSON API guide](docs/API.md) to build another UI with pseudonymous references. The launcher prints the data API URL (normally port 8788). Set `QWELL_DATA_API` to that URL for any separate CLI process.
+
+For the full demo console and the typed intake prototype, stop the shell launcher first, then use the console launcher below.
 
 ```bash
 python run_demo.py          # one mock API, every prototype, and the demo console on http://127.0.0.1:8800
@@ -75,6 +79,7 @@ The console owns the scenario clock and runs the story in clock order; the click
 ## What's in this repo
 
 - `prototypes/`: the prototypes; `core/`: the shared counts; `shell/` and `run_demo.py`: the demo console and launcher.
+- `app/` and `tests/` contain intake, the vault, the data API and its checks.
 - `data/` and `mock-api/`: copied from the [starter pack](https://github.com/greaterqwell/claudeimpactlabATX) so a fresh clone runs. The pack's answer-key folders are left out.
 - `LICENSE`: MIT.
 
@@ -83,7 +88,6 @@ The console owns the scenario clock and runs the story in clock order; the click
 - The Claude path (`claude-haiku-5-5`, redacted input) is optional. It ran with the real API on Dec 14, 2026; measured costs are in `SUBMISSION.md` section 4.
 - The board offers the same task to many people. The data doesn't say whether one opening takes one volunteer or many.
 - The gift notice's thank-you doesn't check contact preferences.
-- `SU-0023`'s pause ending in January isn't handled.
 - Open question for QWELL: can a short remote task come before the volunteer agreement is signed? If yes, the unsigned agreements stop blocking first tasks.
 
 ## Contributing

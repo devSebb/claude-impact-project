@@ -8,8 +8,8 @@ data/org-ops/volunteers.csv for the 14 volunteers who joined without a web signu
     python app.py --cli                 # print the board as a table
     python app.py --clock 2026-12-13T18:00:00-06:00 --cli   # move the mock clock forward first
 
-Nothing is sent. Approving a row records POST /org/assignments and POST /outbox (purpose volunteer_asks)
-on the mock, which never delivers anything.
+Nothing is sent. Approving a row records POST /org/assignments and POST /outbox/approved (volunteer_asks)
+through the local data API, which records drafts only.
 """
 from __future__ import annotations
 
@@ -23,8 +23,12 @@ import sys
 import threading
 import urllib.error
 import urllib.request
-from http.server import BaseHTTPRequestHandler, ThreadingHTTPServer
+from http.server import ThreadingHTTPServer
 from pathlib import Path
+
+sys.path.insert(0, str(Path(__file__).resolve().parent.parent / "_shared"))
+import qwell_data as data_api
+from http_json import JsonHandler, approval_error, public_data
 
 HERE = Path(__file__).resolve().parent
 
@@ -213,9 +217,6 @@ def _nice(day, es=False):
     return f"{day.strftime('%B')} {day.day}"
 
 
-def _norm_phone(p):
-    return re.sub(r"\D", "", p or "")[-10:]
-
 # ------------------------------------------------------------------ the board
 
 STUCK_LABEL = {
@@ -267,27 +268,15 @@ def load(mock):
 
 
 def consent(mock, email, signup):
-    """(ok, source) for volunteer_asks. /contact-preferences wins where it knows the person;
-    otherwise the signup form's ticked purposes and status. The outbox only warns for signup-only
-    people, so no record here means no draft."""
-    code, out = mock.call("GET", f"/contact-preferences?email={urllib.request.quote(email)}&purpose=volunteer_asks") if email else (404, None)
-    if code == 200:
-        ents = out["entities"]
-        if any(e["do_not_contact"] for e in ents):
-            return False, "on the do-not-contact list"
-        st = [p["status"] for e in ents for p in e["preferences"]]
-        bad = [s for s in st if s in ("paused", "opted_out")]
-        if bad:
-            return False, f"volunteer_asks {bad[0]} (/contact-preferences)"
-        if "opted_in" in st:
-            return True, "volunteer_asks opted_in (/contact-preferences)"
-    if signup:
-        if signup["status"] in ("paused", "withdrawn"):
-            return False, f"signup status {signup['status']}"
-        if "volunteer_asks" in (signup["ok_to_contact_for"] or "").split(";"):
-            return True, f"ticked volunteer_asks on signup {signup['signup_id']}"
-        return False, f"no volunteer_asks consent on signup {signup['signup_id']}"
-    return False, "no consent on record for volunteer_asks"
+    """Check a supplied form against the current decision. A local edit can only veto."""
+    if not signup or "volunteer_asks" not in (signup["ok_to_contact_for"] or "").split(";"):
+        return False, "no volunteer_asks consent on this form"
+    try:
+        ref = data_api.vol_ref_for("signup", signup["signup_id"])
+    except data_api.DataApiUnavailable:
+        return False, "held, data API down"
+    decision = data_api.contact_check(ref, "volunteer_asks")
+    return decision["decision"] == "allowed", data_api.reasons(decision)
 
 
 def match_opps(person, opps, today, exclude=(), need_first=False):
@@ -342,14 +331,11 @@ def build(mock, data=None):
             comp_by_ref.setdefault(c["person_ref"], []).append(c)
     act = {a["person_ref"]: a for a in d["activation"]["items"]}
 
-    # Same person twice: group signups by lower-cased email or phone; the latest form is the row.
-    groups, key_of = {}, {}
+    # Use only the signup IDs visible at the scenario clock. Intake owns dedupe.
+    people = data_api.people()
+    groups = {}
     for sid, s in sorted(d["signups"].items(), key=lambda kv: kv[1]["submitted_at"]):
-        keys = [("e", s["email"].lower())] + ([("p", _norm_phone(s["phone"]))] if s["phone"] else [])
-        g = next((key_of[k] for k in keys if k in key_of), sid)
-        groups.setdefault(g, []).append(sid)
-        for k in keys:
-            key_of[k] = g
+        groups.setdefault(people.get(sid, {}).get("vol_ref", sid), []).append(sid)
     primary = {}
     for g, ids in groups.items():
         for sid in ids:
@@ -365,14 +351,20 @@ def build(mock, data=None):
         v = d["volunteers"].get(ref)
         onb = d["onboarding"].get(ref)
         if s:
-            first, email, phone, pref = s["first_name"], s["email"], s["phone"], s["preferred_contact"]
+            first, has_phone, pref = s["first_name"], bool(s["phone"]), s["preferred_contact"]
             skills_text, avail, interests, notes = s["skills_free_text"] or "", s["availability_free_text"] or "", s["interests_free_text"] or "", s["notes"] or ""
             langs = ""
         else:
-            first, email, phone, pref = v["first_name"], v["email"], None, v["preferred_contact"]
+            first, has_phone, pref = v["first_name"], False, v["preferred_contact"]
             skills_text, avail, interests, notes, langs = v["skills"].replace(";", ", "), v["availability"], "", "", v["languages"]
+        identity = people.get(ref, {})
+        vol_ref = identity.get("vol_ref") if s else data_api.vol_ref_for("volunteer", ref)
+        first = identity.get("chosen_name", first)
         all_text = " ".join([skills_text, avail, interests])
-        msgs = [m for m in d["inbox"] if email and m["from_email"].lower() == email.lower()]
+        # AX is the synthetic story's message namespace. Platform receipts
+        # and the kept-out research note are never volunteer plan inputs.
+        msgs = [m for m in d["inbox"] if ref == "SU-ALEX" and m["message_id"].startswith("AX-")
+                and m["channel"] != "platform" and m["message_id"] != "AX-15"]
         lang = language(all_text)
         minutes, minutes_said = stated_minutes(avail)
         minutes_said = f"\"{minutes_said}\"" if minutes_said else None
@@ -435,7 +427,7 @@ def build(mock, data=None):
             mism.append("duplicate_signup")
         mism = list(dict.fromkeys(mism))
 
-        row = {"ref": ref, "refs": refs, "first_name": first, "status": a["status"], "stuck_at": stuck, "stuck_days": days,
+        row = {"ref": ref, "refs": refs, "chosen_name": first, "first_name": first, "vol_ref": vol_ref, "status": a["status"], "stuck_at": stuck, "stuck_days": days,
                "mismatches": mism, "next_step": None, "why": "", "opp": None, "reason": "", "handoff_to": None,
                "fitting_remote": [], "consent": "", "channel": None, "to": None, "subject": None, "draft": None,
                "lang": lang, "open_offers": [{"opp_id": x["opp_id"], "on": x["on"].isoformat(), "src": x["src"]} for x in open_offers],
@@ -448,56 +440,54 @@ def build(mock, data=None):
 
         recent = sorted(comps, key=lambda c: c["completed_on"])
         last_contrib = a["last_contribution_on"]
-        if a["status"] in ("withdrawn", "paused"):
-            row.update(next_step=QUIET, why=f"{a['status']} at their request; no asks")
-        elif CRISIS_RE.search(all_text + " " + " ".join(m["body"] for m in msgs)):
+        decision = (data_api.contact_check(vol_ref, "volunteer_asks") if vol_ref else
+                    {"decision": "hold_for_person", "hold": ["unlinked record"]})
+        row["consent"] = data_api.reasons(decision)
+        if CRISIS_RE.search(all_text + " " + " ".join(m["body"] for m in msgs)):
             hand("a person on the team, now", "Words that suggest the person may be in crisis. Share 988 (call or text), "
                  "The Trevor Project 1-866-488-7386 or text START to 678-678, Trans Lifeline 877-565-8860, 911 in danger.")
         elif is_business:
             hand("CRO", "A business owner asking to partner; belongs with the CRO and revenue, not volunteer placement")
         elif access:
             hand("General Operations Lead", "Access request: needs a step-free site with a seated task, or remote work. A person replies and confirms.", True)
+        elif decision["decision"] != "allowed":
+            row.update(next_step=QUIET, why="Held: " + row["consent"])
         else:
-            ok, src = consent(mock, email, d["signups"].get(refs[-1]) if s else None)
-            row["consent"] = src
-            if not ok:
-                row.update(next_step=QUIET, why=f"No consent for volunteer asks: {src}")
+            bad_offer = any(m in mism for m in ("time_over_stated", "in_person_to_remote_only"))
+            oldest = open_offers[0] if open_offers else None
+            if oldest and not bad_offer and (today - oldest["on"]).days < WAIT_DAYS:
+                check_on = oldest["on"] + dt.timedelta(days=WAIT_DAYS)
+                row.update(next_step=QUIET, why=f"Task offered {_nice(oldest['on'])}; check in on {_nice(check_on)}")
+            elif oldest and not bad_offer:
+                o = opp_by_id.get(oldest["opp_id"])
+                row.update(next_step=CHECK_IN, why=f"Task offered {_nice(oldest['on'])}, not done", opp=o and _opp_brief(o),
+                           reason="the task already offered")
+                row["_offered_on"] = oldest["on"]
+            elif recent and stuck is None and last_contrib and (today - _d(last_contrib)).days < RECENT_DAYS:
+                row.update(next_step=QUIET, why=f"Contributed {_nice(_d(last_contrib))} and fully onboarded; no ask this week")
             else:
-                bad_offer = any(m in mism for m in ("time_over_stated", "in_person_to_remote_only"))
-                oldest = open_offers[0] if open_offers else None
-                if oldest and not bad_offer and (today - oldest["on"]).days < WAIT_DAYS:
-                    check_on = oldest["on"] + dt.timedelta(days=WAIT_DAYS)
-                    row.update(next_step=QUIET, why=f"Task offered {_nice(oldest['on'])}; check in on {_nice(check_on)}")
-                elif oldest and not bad_offer:
-                    o = opp_by_id.get(oldest["opp_id"])
-                    row.update(next_step=CHECK_IN, why=f"Task offered {_nice(oldest['on'])}, not done", opp=o and _opp_brief(o),
-                               reason="the task already offered")
-                    row["_offered_on"] = oldest["on"]
-                elif recent and stuck is None and last_contrib and (today - _d(last_contrib)).days < RECENT_DAYS:
-                    row.update(next_step=QUIET, why=f"Contributed {_nice(_d(last_contrib))} and fully onboarded; no ask this week")
+                step = THANK_NEXT if (recent or last_contrib) else OFFER
+                taken = done_opps | {x["opp_id"] for x in open_offers}
+                fits = match_opps(person, opps, today, exclude=taken, need_first=step == OFFER)
+                if not fits:
+                    hand("General Operations Lead", "No open task fits what this person told us; a person picks one")
                 else:
-                    step = THANK_NEXT if (recent or last_contrib) else OFFER
-                    taken = done_opps | {x["opp_id"] for x in open_offers}
-                    fits = match_opps(person, opps, today, exclude=taken, need_first=step == OFFER)
-                    if not fits:
-                        hand("General Operations Lead", "No open task fits what this person told us; a person picks one")
-                    else:
-                        o, reason = fits[0]
-                        row.update(next_step=step, opp=_opp_brief(o), reason=reason,
-                                   why="replace an offer that doesn't fit" if bad_offer else ("thank, then offer a next task" if step == THANK_NEXT else "first task offer"))
-                if recent:
-                    row["recognition"] = {"on": recent[-1]["completed_on"], "note": recent[-1]["note"], "completion_id": recent[-1]["completion_id"]}
+                    o, reason = fits[0]
+                    row.update(next_step=step, opp=_opp_brief(o), reason=reason,
+                               why="replace an offer that doesn't fit" if bad_offer else ("thank, then offer a next task" if step == THANK_NEXT else "first task offer"))
+            if recent:
+                row["recognition"] = {"on": recent[-1]["completed_on"], "note": recent[-1]["note"], "completion_id": recent[-1]["completion_id"]}
         if row["next_step"] in DRAFT_STEPS:
-            row["channel"] = "sms" if pref == "text" and phone else "email"
-            row["to"] = phone if row["channel"] == "sms" else email
+            row["channel"] = "sms" if pref == "text" and has_phone else "email"
+            row["to"] = vol_ref
             row["subject"], row["draft"] = draft(row, s, d, today, opp_by_id)
         row.pop("_offered_on", None)
         rows.append(row)
     rows.sort(key=lambda r: (r["ref"].startswith("V"), r["ref"]))
     shared = core.report(_source(), today)
-    return {"as_of": d["now"].isoformat(), "rows": rows, "recurring": recurring(rows, shared["stuck"]),
+    return public_data({"as_of": d["now"].isoformat(), "rows": rows, "recurring": recurring(rows, shared["stuck"]),
             "activation_counts": shared["activation"]["counts"],
-            "definitions": {k: shared[k]["definition"] for k in ("activation", "stuck")}}
+            "definitions": {k: shared[k]["definition"] for k in ("activation", "stuck")}})
 
 
 _SOURCE = None
@@ -650,7 +640,7 @@ def claude_polish(rows, log=print, wait=True):
         if r["draft"] in _POLISHED:
             r["draft"] = _POLISHED[r["draft"]]
         elif r["draft"] not in _PENDING:
-            todo.setdefault(r["draft"], r)
+            todo.setdefault(r["draft"], r.copy())
 
     def run():
         client = anthropic.Anthropic()
@@ -689,26 +679,42 @@ def approve(mock, items):
         r = board.get(it.get("ref"))
         res = {"ref": it.get("ref")}
         body, subject = (it.get("body") or "").strip(), (it.get("subject") or "").strip()
+        actor = it.get("approved_by", "Operations lead")
+        error = approval_error(actor, body, subject)
         if not r or r["next_step"] not in DRAFT_STEPS:
-            res["result"] = f"refused: next step is {r['next_step'] if r else 'unknown'}"
-        elif "QWELL" not in body or not re.search(r"unsubscribe|opt out|\bstop\b", body, re.I):
-            res["result"] = "refused: the message must say it is from QWELL and how to opt out"
+            res.update(status=409, result="refused: " + (r["why"] if r else "unknown row"))
+        elif error:
+            res.update(status=error[0], result="refused: " + error[1])
         else:
+            system = "signup" if r["ref"].startswith("SU-") else "volunteer"
+            vol_ref = data_api.vol_ref_for(system, r["ref"])
+            check = data_api.contact_check(vol_ref, "volunteer_asks")
+            if not vol_ref or vol_ref != r["vol_ref"] or check["decision"] != "allowed":
+                res.update(status=409, result="held: " + data_api.reasons(check))
+                results.append(res)
+                continue
             if r["next_step"] in (OFFER, THANK_NEXT):
                 code, out = mock.call("POST", "/org/assignments", {"person_ref": r["ref"], "opp_id": r["opp"]["opp_id"],
                                                                      "note": f"Board: {r['reason']}"[:500]})
                 res["assignment"] = out.get("assignment", {}).get("assignment_id") if code == 201 else f"{code} {out.get('error')}"
                 if code != 201:
-                    res["result"] = "refused by /org/assignments; nothing recorded in the outbox"
+                    res.update(status=code, result="refused by /org/assignments; nothing recorded in the outbox")
                     results.append(res)
                     continue
-            msg = {"to": r["to"], "channel": r["channel"], "purpose": "volunteer_asks", "body": body}
-            if r["channel"] == "email":
-                msg["subject"] = subject or r["subject"]
-            code, out = mock.call("POST", "/outbox", msg)
-            res["outbox"] = out.get("id") if code == 201 else f"{code} {out.get('reason') or out.get('error')}"
-            res["warnings"] = out.get("warnings", []) if code == 201 else []
-            res["result"] = "recorded, not sent" if code == 201 else "refused by /outbox"
+            try:
+                code, reply = data_api.send_approved(vol_ref, "volunteer_asks",
+                    (subject or r["subject"]) if r["channel"] == "email" else None,
+                    body, actor, related_id=r["ref"], channel=r["channel"])
+            except data_api.DataApiUnavailable:
+                res.update(status=503, result="held, data API down")
+            else:
+                if code == 201:
+                    ob = reply["outbox"]
+                    res.update(status=201, result="recorded, not sent", outbox=ob["id"],
+                               warnings=ob["warnings"], to=ob["to"])
+                else:
+                    reason = data_api.reasons(reply["decision"]) if "decision" in reply else reply["error"]
+                    res.update(status=code, result=f"held ({code}): {reason}")
         results.append(res)
     return results
 
@@ -741,43 +747,56 @@ def print_table(board, out=sys.stdout):
 PAGE = (HERE / "page.html")
 
 
-class Handler(BaseHTTPRequestHandler):
+class Handler(JsonHandler):
     mock = None
-
-    def _send(self, code, body, ctype="application/json"):
-        data = body if isinstance(body, bytes) else json.dumps(body, default=str).encode()
-        self.send_response(code)
-        self.send_header("Content-Type", ctype)
-        self.send_header("Content-Length", str(len(data)))
-        self.end_headers()
-        self.wfile.write(data)
 
     def do_GET(self):
         self.path = self.path.split("?", 1)[0]  # ?details=0 picks presenter mode in the browser
         if self.path in ("/", "/index.html"):
-            return self._send(200, style_page(PAGE.read_bytes()), "text/html; charset=utf-8")
+            self.send_response(200)
+            self.send_header("Content-Type", "text/html; charset=utf-8")
+            self.end_headers()
+            return self.wfile.write(style_page(PAGE.read_bytes()))
         got = presenter.asset(self.path)
         if got:
-            return self._send(200, *got)
+            self.send_response(200)
+            self.send_header("Content-Type", got[1])
+            self.end_headers()
+            return self.wfile.write(got[0])
         if self.path == "/api/board":
             try:
                 board = build(self.mock)
                 if claude_available():
                     claude_polish(board["rows"], wait=False)
-                return self._send(200, board)
-            except Exception as e:  # mock not running, for example
-                return self._send(502, {"error": str(e)})
-        self._send(404, {"error": "not_found"})
+                for row in board["rows"]:
+                    row.pop("first_name")  # template alias for the chosen name
+                return self.send_json(200, board)
+            except data_api.DataApiUnavailable:
+                return self.send_json(503, {"error": "held, data API down"})
+            except (OSError, RuntimeError, ValueError):
+                return self.send_json(502, {"error": "held, mock API down"})
+        self.send_json(404, {"error": "not_found"})
 
     def do_POST(self):
         if self.path != "/api/approve":
-            return self._send(404, {"error": "not_found"})
-        n = int(self.headers.get("Content-Length") or 0)
+            return self.send_json(404, {"error": "not_found"})
         try:
-            items = json.loads(self.rfile.read(n) or b"[]")
+            items = self.read_json(list)
+            if not items or any(not isinstance(it, dict) or
+                                not all(isinstance(it.get(k, ""), str) for k in ("ref", "body", "subject"))
+                                for it in items):
+                raise ValueError
         except ValueError:
-            return self._send(400, {"error": "body must be JSON"})
-        self._send(200, {"results": approve(self.mock, items if isinstance(items, list) else [])})
+            return self.send_json(400, {"error": "expected a nonempty JSON array of drafts"})
+        try:
+            results = approve(self.mock, items)
+        except data_api.DataApiUnavailable:
+            return self.send_json(503, {"error": "held, data API down"})
+        except (OSError, RuntimeError, ValueError):
+            return self.send_json(502, {"error": "held, mock API down"})
+        if all(r["status"] >= 400 for r in results):
+            return self.send_json(results[0]["status"], {"error": results[0]["result"], "results": results})
+        self.send_json(200, {"results": results})
 
     def log_message(self, *a):
         pass

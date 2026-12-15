@@ -2,7 +2,7 @@
 
 Reads Alex's record from the mock GREATER API as of the scenario clock, extracts what Alex said
 with deterministic rules, keeps Alex's plan, and composes at most one draft per moment.
-Nothing is sent: an approved draft is recorded with POST /org/assignments (offers) and POST /outbox.
+Nothing is sent: an approved draft is recorded with POST /org/assignments (offers) and POST /outbox/approved.
 Python 3.9+ standard library only. Claude is optional (see claude_* functions).
 """
 from __future__ import annotations
@@ -12,14 +12,18 @@ import datetime as dt
 import json
 import os
 import re
+import sys
 import urllib.error
 import urllib.request
 from pathlib import Path
 
+sys.path.insert(0, str(Path(__file__).resolve().parent.parent / "_shared"))
+import qwell_data as data_api
+from http_json import approval_error, public_data
+
 REPO = Path(__file__).resolve().parents[2]
 TASK_COMPLETIONS = REPO / "data" / "org-ops" / "volunteer-journey" / "task_completions.csv"
 
-ALEX_EMAIL = "alex.reyes@example.net"
 ALEX_PERSON = "P-ALEX"
 ALEX_SIGNUP = "SU-ALEX"
 PURPOSES = ("fundraising_appeals", "program_updates", "volunteer_asks", "event_invites")
@@ -115,7 +119,7 @@ def extract(msg: dict) -> dict:
         out.update(kind="crisis", handoff="Possible crisis: a person on the team responds now. Share 988, "
                    "The Trevor Project 1-866-488-7386, Trans Lifeline 877-565-8860, 911 in danger.")
         return out
-    if KEPT_OUT_RE.search(body + " " + subj) and not MINUTES_RE.search(body):
+    if KEPT_OUT_RE.search(body + " " + subj):
         out.update(kind="kept_out", kept_out=True)
         return out  # nothing from this message is read into the record or shown
     if RECORDS_RE.search(body):
@@ -195,30 +199,67 @@ def parse_tokens(related: str) -> list:
 
 
 def snapshot(mock: Mock) -> dict:
+    alex_ref = data_api.vol_ref_for("signup", ALEX_SIGNUP)
+    if not alex_ref:
+        raise data_api.DataApiUnavailable("held, Alex is not linked")
     clock = mock.get("/clock")
     now = parse_t(clock["now"])
     today = now.date()
     inbox = mock.get("/test-inbox")["messages"]
-    alex_msgs = [m for m in inbox if m["from_email"].lower() == ALEX_EMAIL and m["channel"] != "platform"]
+    alex_msgs = [m for m in inbox if m["message_id"].startswith("AX-") and m["channel"] != "platform"]
     gift_msgs = [m for m in inbox if m["channel"] == "platform"]
     profile = mock.get("/story/alex/profile")
     prefs_raw = mock.get(f"/contact-preferences?entity_id={ALEX_PERSON}")["entities"][0]
     prefs = {p["purpose"]: p for p in prefs_raw["preferences"]}
     opps = mock.get("/org/opportunities?remote=1")
     outbox = mock.get("/outbox")
-    mine = [i for i in outbox["items"] if i["to"].lower() == ALEX_EMAIL]
-    suppressed = [i for i in outbox["suppressed"] if i["to"].lower() == ALEX_EMAIL]
+
+    def related(items):
+        # Never copy the mock recipient or its identity matches into the relationship record.
+        keys = ("id", "at", "status", "purpose", "subject", "body", "related_id", "warnings", "channel", "reason")
+        return [dict({k: i[k] for k in keys if k in i}, to=alex_ref)
+                for i in items if any(m["entity_id"] == ALEX_PERSON for m in i.get("matched", []))
+                or ("matched" not in i and ALEX_SIGNUP in parse_tokens(i.get("related_id")))]
+
+    mine, suppressed = related(outbox["items"]), related(outbox["suppressed"])
     assignments = mock.get(f"/org/assignments?person_ref={ALEX_SIGNUP}")
     completions = load_completions(today)
     extracted = [extract(m) for m in alex_msgs]
-    s = {"clock": clock, "now": now, "today": today, "messages": alex_msgs, "extracted": extracted,
-         "profile": profile, "prefs": prefs, "do_not_contact": prefs_raw["do_not_contact"], "opps": opps,
+    for item in extracted:
+        for fact in item["facts"]:
+            if fact.get("quote"):
+                fact["quote"] = fact["quote"].replace("grant writing", "[proposal writing]")
+    extracted = public_data(extracted)
+    messages = [{} if x["kept_out"] else public_data({
+                    "subject": "Volunteer signup" if x["kind"] == "signup" else m["subject"], "body": m["body"]})
+                for x, m in zip(extracted, alex_msgs)]
+    s = {"clock": clock, "now": now, "today": today, "messages": messages, "extracted": extracted,
+         "vol_ref": alex_ref, "chosen_name": "Alex",
+         "profile": {"state": profile["state"]}, "prefs": prefs, "do_not_contact": prefs_raw["do_not_contact"], "opps": opps,
          "outbox": mine, "suppressed": suppressed, "assignments": assignments, "completions": completions,
          "gifts": gifts_from(gift_msgs)}
     s["plan"] = build_plan(s)
+    for purpose, contact in s["plan"]["contact"].items():
+        decision = data_api.contact_check(alex_ref, purpose)
+        contact["allowed"] = contact["allowed"] and decision["decision"] == "allowed"
+        contact["reason"] = data_api.reasons(decision)
+    s["plan"]["fundraising_allowed"] = s["plan"]["contact"]["fundraising_appeals"]["allowed"]
     s["followups"] = followups(s)
-    s["draft"] = compose(s)
+    s["draft"] = public_data(compose(s))
     return s
+
+
+def public_state(s):
+    """Project the same snapshot used by the form. Omit raw messages, profile and preference notes."""
+    result = {k: s[k] for k in ("vol_ref", "chosen_name", "plan", "outbox", "suppressed", "gifts",
+                                "followups", "draft", "do_not_contact")}
+    result["clock"] = {k: s["clock"][k] for k in ("now", "start", "end")}
+    result["jumps"] = [{"label": label, "to": to} for label, to in JUMPS]
+    result["prefs"] = s["plan"]["contact"]
+    result["offers"] = recorded_offers(s)
+    result["kept_out"] = [x["id"] for x in s["extracted"] if x["kept_out"]]
+    result["extracted"] = [x for x in s["extracted"] if not x["kept_out"]]
+    return public_data(result)
 
 
 def gifts_from(msgs: list) -> list:
@@ -365,6 +406,8 @@ def fit_reason(s: dict, c: dict) -> str:
 
 def compose(s: dict):
     """At most one draft for this moment, merging every role (volunteer, donor). None when nothing is due."""
+    if s["do_not_contact"] or any(x["kind"] == "crisis" for x in s["extracted"]):
+        return None
     plan, handled = s["plan"], handled_tokens(s)
     vol_ok = plan["contact"]["volunteer_asks"]["allowed"]
     pending = [x for x in s["extracted"] if x["needs_reply"] and x["id"] not in handled and not x["handoff"]]
@@ -463,26 +506,32 @@ def compose(s: dict):
         purpose = "volunteer_asks"
     body = "Hi Alex,\n\n" + "\n\n".join(paras) + "\n\nThank you,\nQWELL Community Foundation\n\n" + OPT_OUT_LINE
     roles = sorted({r for r, _ in parts})
-    return {"to": ALEX_EMAIL, "channel": "email", "purpose": purpose, "subject": subject or "A note from QWELL",
-            "body": body, "related_id": ",".join(dict.fromkeys(tokens)), "reply_to": reply_to, "offer": offer,
+    return {"to": s["vol_ref"], "channel": "email", "purpose": purpose, "subject": subject or "A note from QWELL",
+            "body": body, "related_id": ",".join(dict.fromkeys([ALEX_SIGNUP] + tokens)), "reply_to": reply_to, "offer": offer,
             "parts": parts, "roles": roles, "clock": s["clock"]["now"]}
 
 
 # --------------------------------------------------------------------------- recording (after a person approves)
 
 
-def approve(mock: Mock, draft: dict, subject: str = None, body: str = None) -> dict:
-    """Record an approved draft: the offer with POST /org/assignments, the message with POST /outbox.
-
-    Refuses on the app side any purpose Alex has paused or opted out of, before calling the outbox.
-    """
+def approve(mock: Mock, draft: dict, subject: str = None, body: str = None,
+            approved_by: str = "Operations lead") -> dict:
+    """Re-check the clock, consent and local pause before recording an offer."""
     s_now = mock.get("/clock")["now"]
-    if draft.get("clock") and draft["clock"] != s_now:
-        return {"ok": False, "error": f"The clock moved since this draft was made ({draft['clock']} -> {s_now}). Reload."}
-    prefs = {p["purpose"]: p for p in mock.get(f"/contact-preferences?entity_id={ALEX_PERSON}")["entities"][0]["preferences"]}
+    if draft.get("clock") != s_now:
+        return {"ok": False, "status": 409, "error": "The clock moved. Reload this draft."}
     purpose = draft["purpose"]
-    if purpose in prefs and prefs[purpose]["status"] in BLOCKING:
-        return {"ok": False, "error": f"Alex has {purpose} {prefs[purpose]['status']} since {prefs[purpose]['updated_at']}; not recorded."}
+    subject = subject if subject is not None else draft["subject"]
+    body = body if body is not None else draft["body"]
+    error = approval_error(approved_by, body, subject)
+    if error:
+        return {"ok": False, "status": error[0], "error": error[1]}
+    prefs = mock.get(f"/contact-preferences?entity_id={ALEX_PERSON}")["entities"][0]
+    paused = any(p["purpose"] == purpose and p["status"] in BLOCKING for p in prefs["preferences"])
+    decision = data_api.contact_check(draft["to"], purpose)
+    if decision["decision"] != "allowed" or paused or prefs["do_not_contact"]:
+        reason = data_api.reasons(decision) if decision["decision"] != "allowed" else "local pause or do-not-contact"
+        return {"ok": False, "status": 409, "error": f"Held (409): {reason}", "decision": decision}
     result = {"ok": True}
     if draft.get("offer"):
         o = draft["offer"]["opp"]
@@ -490,15 +539,14 @@ def approve(mock: Mock, draft: dict, subject: str = None, body: str = None) -> d
             "person_ref": ALEX_SIGNUP, "opp_id": o["opp_id"],
             "note": f"check-in on {draft['offer']['check_in']}; {draft['offer']['reason']}"[:500]})
         if code not in (201, 409) or (code == 409 and out.get("error") != "already_assigned"):
-            return {"ok": False, "error": f"Assignment refused ({code}): {out}"}
+            return {"ok": False, "status": code, "error": f"Assignment refused ({code})"}
         result["assignment"] = out.get("assignment") or out
-    payload = {k: draft[k] for k in ("to", "channel", "purpose", "related_id")}
-    payload["subject"] = subject if subject is not None else draft["subject"]
-    payload["body"] = body if body is not None else draft["body"]
-    code, out = mock.call("POST", "/outbox", payload)
+    code, out = data_api.send_approved(draft["to"], purpose, subject, body, approved_by,
+                                       related_id=draft["related_id"], channel=draft["channel"])
     if code != 201:
-        return {"ok": False, "error": f"Outbox refused ({code}): {out}"}
-    result["outbox"] = out
+        reason = data_api.reasons(out["decision"]) if "decision" in out else out["error"]
+        return {**out, "ok": False, "status": code, "error": f"Held ({code}): {reason}"}
+    result["outbox"] = out["outbox"]
     return result
 
 
@@ -510,8 +558,9 @@ def shell_owns_clock() -> bool:
 def reset(mock: Mock):
     if shell_owns_clock():
         return {"ok": False, "error": "The demo shell owns the clock (SHELL_OWNS_CLOCK=1): no reset."}
-    mock.call("POST", "/clock/reset", {})
-    mock.call("POST", "/outbox/reset", {})
+    for path in ("/clock/reset", "/outbox/reset"):
+        if mock.call("POST", path, {})[0] != 200:
+            raise RuntimeError("mock reset failed")
 
 
 def jump(mock: Mock, target: str) -> dict:
@@ -520,6 +569,8 @@ def jump(mock: Mock, target: str) -> dict:
     names = {j["name"]: j["to"] for j in clock["suggested_jumps"]}
     to = names.get(target, target)
     t = parse_t(to)
+    if t.tzinfo is None or not parse_t(clock["start"]) <= t <= parse_t(clock["end"]):
+        raise ValueError("outside scenario clock")
     now = parse_t(clock["now"])
     if t < now:
         if shell_owns_clock():

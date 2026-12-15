@@ -2,15 +2,14 @@
 
 A presenter types a new volunteer signup and the agent shows each step it takes, in order. It answers the root cause in the team README: a new signup gets a reply and a fitting first task the same day, with a person approving it.
 
-All data is synthetic. Nothing is sent: approving records the person and offer in a local JSON file and the message in the mock outbox (`POST /outbox`, purpose `volunteer_asks`), which delivers nothing.
+All data is synthetic. Nothing is sent: approving records the person and offer in a local JSON file and the message through the data API (`POST /outbox/approved`, purpose `volunteer_asks`), which delivers nothing.
 
 ## Run
 
 Python 3.9 or newer, standard library only. From the repo root:
 
 ```bash
-python mock-api/server.py                                   # mock on 8787, leave running
-python prototypes/intake/app.py --clock event_day           # page on http://127.0.0.1:8805
+python3 run_demo.py   # open the console at :8800 and advance to the intake step on :8805
 python prototypes/intake/test_intake.py                     # starts its own mock on a free port
 ```
 
@@ -23,7 +22,7 @@ Options and defaults: `python prototypes/intake/app.py --help`; `MOCK_API` also 
 3. **Consent.** `GET /contact-preferences` wins when it knows the email (do-not-contact, paused or opted out means no draft); otherwise the form's "OK to email me about volunteer tasks" tick. The mock outbox only warns (`no_consent_on_record`) for a new person, so the page shows that warning; the tick is kept in the store.
 4. **Match.** Open tasks from `GET /org/opportunities` as of the mock clock, filtered and ranked by the board's `match_opps()`: minutes parsed from the availability text (English or Spanish; the top of a range wins), remote need, language (a Spanish signup gets only Spanish tasks) and skill words. One-line reason. No fit means a hand-off with no draft.
 5. **Draft** in QWELL's voice, in Spanish if they chose or wrote Spanish, from QWELL with an opt-out line. Without a key the page says "No API key: template draft".
-6. **Approve.** Re-checks that the edited draft names QWELL and the opt-out, then `POST /outbox` and, if recorded, writes the person and offer to `prototypes/intake/data/store.json` (git-ignored). The mock has no signup endpoint and `/org/assignments` refuses unknown people, hence the local store. The page shows the outbox response.
+6. **Approve.** Re-checks that the edited draft names QWELL and the opt-out, then uses `POST /intake` and `POST /outbox/approved` on the data API. If recorded, it writes the volunteer reference and offer to `prototypes/intake/data/store.json` (git-ignored). The mock has no signup endpoint and `/org/assignments` refuses unknown people, hence the local store. The page shows the outbox response.
 
 An email that is not on example.org, example.com, example.net or a `.example` site is refused before any step runs.
 

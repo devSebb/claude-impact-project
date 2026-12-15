@@ -39,7 +39,9 @@ class IsolatedModule(pytest.Module):
     def _getobj(self):
         for name in LOCAL_NAMES:
             sys.modules.pop(name, None)
-        folder = str(self.path.parent)
+        # Root tests use the data-layer app package. Prototype folders also
+        # contain app.py and may still be ahead of the root on sys.path.
+        folder = str(ROOT if self.path.parent == ROOT / "tests" else self.path.parent)
         if folder in sys.path:
             sys.path.remove(folder)
         sys.path.insert(0, folder)
