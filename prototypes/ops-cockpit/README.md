@@ -20,9 +20,16 @@ All data is fictional. Nothing here sends anything: drafts are DB rows with `met
   - That script merged monthly gifts as duplicates (it read no BetterUnite date). It reported 21–44 groups; the real count is 2 duplicate rows ($45).
   - It labelled an A/A split as a treatment. Here the arms are reported as an A/A baseline.
 
-## Not built yet
+## Cockpit UI + inter-agent messages
 
-The two-pane web UI (chat + live figures), the HTTP server, the hourly scheduler, and the "Send to Operations" button in `design-system/sample.html`. The functions they would call exist (`ChiefOfStaff.handle`, `ChiefOfStaff.send_to_operations`, `curator.run`).
+- `python3 prototypes/ops-cockpit/server.py` serves http://127.0.0.1:8810.
+  - **Start discussion with Chief of Staff** opens a new thread (an `agent_message` from the ops lead to chief_of_staff), and the Chief of Staff replies with a brief.
+  - Each request is delegated: chief_of_staff → role ("Assignment #N"), then role → chief_of_staff ("done ..."). The redteam flags failed checks to the checked role in the `redteam-findings` thread.
+  - The right pane shows the four roles (the one that wrote most recently is highlighted), inter-agent messages, the work queue, findings and the audit trail.
+- `agent_message` (from_role, to_role, body, ts, thread_id) is RLS-protected: a role can post only as itself, only chief_of_staff can record the ops lead's words, nothing is ever edited, and every row is audited.
+- **Send to Operations** in `design-system/sample.html`: open http://127.0.0.1:8810/design-system/sample.html and click it. The chief_of_staff queues an `assignment` for role=operations with the record key and a short context (audited).
+- Hourly curation: the server runs `curator.run()` as operations every `OPS_CURATE_EVERY` seconds (default 3600; set it to 0 to turn it off).
+- Not yet: figures are stored as specs in `artifact.meta.spec` but are not drawn as charts in this page yet.
 
 ## Run
 

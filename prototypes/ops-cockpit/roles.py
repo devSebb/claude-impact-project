@@ -70,6 +70,18 @@ def _finding(role: str, severity: str, note: str, target_type: str, target_id, m
         return cur.fetchone()["id"]
 
 
+def post(from_role: str, to_role: str, body: str, thread_id: str, meta: dict | None = None) -> int:
+    """
+    Inter-agent message, written AS ``from_role`` (RLS: a role can only post as itself; only the
+    chief_of_staff may record the ops lead's words, from_role='ops_lead'). Audited. Never leaves the DB.
+    """
+    login = "chief_of_staff" if from_role == "ops_lead" else from_role
+    with cursor(login) as cur:
+        cur.execute("INSERT INTO agent_message(thread_id, from_role, to_role, body, meta) VALUES (%s,%s,%s,%s,%s) "
+                    "RETURNING id", (thread_id, from_role, to_role, body[:4000], J(meta or {})))
+        return cur.fetchone()["id"]
+
+
 def _done(role: str, assignment_id: int, result: dict) -> None:
     """The assignee closes its own assignment (RLS: only its own, only status/meta)."""
     with cursor(role) as cur:
@@ -240,8 +252,13 @@ def _review(subject: str, verdict: str, checked_role: str, detail: dict, severit
     if verdict == "fail":
         fid = _finding("redteam", severity, f"[{checked_role}] {subject}: {detail.get('why', '')}",
                        detail.get("target_type", "review"), detail.get("target_id"), {"review_id": rid})
+        post("redteam", checked_role, f"Finding #{fid} on your output ({subject}): {detail.get('why', '')}",
+             REVIEW_THREAD, {"finding_id": fid, "review_id": rid})
     return {"subject": subject, "verdict": verdict, "checked_role": checked_role, "review_id": rid, "finding_id": fid,
             "why": detail.get("why", "")}
+
+
+REVIEW_THREAD = "redteam-findings"   # standing thread where the redteam flags findings to any role
 
 
 def review_figure(artifact_id: int) -> dict:
@@ -418,7 +435,27 @@ def plan(message: str) -> list[tuple[str, str, dict]]:
 class ChiefOfStaff:
     """The ops lead's front door. Plans, spawns roles through assignment rows, and replies."""
 
-    def handle(self, message: str) -> dict:
+    def start_discussion(self) -> dict:
+        """One click from the cockpit: open a thread with the chief_of_staff and get its opening brief."""
+        import uuid
+        thread = f"T-{uuid.uuid4().hex[:8]}"
+        post("ops_lead", "chief_of_staff", "Start a discussion with the Chief of Staff.", thread)
+        act = metrics.activation_on(metrics.SNAPSHOT)
+        queue = one("chief_of_staff", "SELECT count(*) AS n FROM assignment WHERE status = 'open'")["n"]
+        opening = (f"Hi, I'm the Chief of Staff. As of {metrics.SNAPSHOT} (fictional pack data): "
+                   f"{act['never_activated']} of {sum(act.values())} people have never contributed, "
+                   f"{act['active']} are active, and {queue} assignment(s) are open. "
+                   "Finance, operations and the red team are standing by. " + HELP)
+        post("chief_of_staff", "ops_lead", opening, thread)
+        return {"thread_id": thread, "reply": opening}
+
+    def handle(self, message: str, thread_id: str = "T-default") -> dict:
+        post("ops_lead", "chief_of_staff", message, thread_id)
+        out = self._handle(message, thread_id)
+        post("chief_of_staff", "ops_lead", out["reply"], thread_id)
+        return out
+
+    def _handle(self, message: str, thread_id: str) -> dict:
         steps = plan(message)
         if not steps:
             return {"reply": HELP, "steps": []}
@@ -431,10 +468,14 @@ class ChiefOfStaff:
                 notes.append(res["note"])
                 continue
             aid = self.delegate(cid, role, action, args, message)
+            post("chief_of_staff", role, f"Assignment #{aid}: {action}. The ops lead asked: \"{message[:300]}\"",
+                 thread_id, {"assignment_id": aid})
             try:
                 res = WORKERS[role](action, args, aid)
             except Exception as exc:                       # surface, don't hide, a refused/failed step
                 res = {"note": f"{role} could not finish: {exc}", "error": str(exc)}
+            post(role, "chief_of_staff", f"Assignment #{aid} done. {res.get('note', '')}", thread_id,
+                 {"assignment_id": aid, "artifacts": res.get("artifacts", []), "findings": res.get("findings", [])})
             if role == "redteam":
                 self.close(aid, res)                       # redteam may not touch assignments
             elif "error" not in res:

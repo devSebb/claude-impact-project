@@ -1,0 +1,126 @@
+<!doctype html>
+<!--
+  prototypes/ops-cockpit/static/index.html — the ops cockpit page. No build step, no external requests.
+  LEFT: the conversation with the Chief of Staff (one click opens a new thread).
+  RIGHT: the four roles (which one is active), inter-agent messages, the work queue, findings and
+  the append-only audit trail, all read live from the gestalt DB via /api/state.
+  Every DB-sourced string is inserted with textContent (never innerHTML).
+  Colors: QWELL brand (starter/brand/BRAND.md); light and dark, with text contrast >= 4.5:1.
+-->
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>QWELL ops cockpit</title>
+<style>
+  :root { color-scheme: light; --ink:#24212B; --muted:#5F5B66; --surface:#FFFFFF; --page:#F5F1EC; --line:#E6E0D9;
+          --accent:#B3245A; --accent-wash:#FCE4EC; --ok:#1E6B45; --warn:#8A5300; --stop:#A8231C;
+          --r-cos:#D1C4EB; --r-fin:#FFD6B6; --r-ops:#E7C2D8; --r-red:#FABFC5; --r-lead:#F5F1EC; }
+  @media (prefers-color-scheme: dark) { :root:not([data-theme="light"]) { color-scheme: dark; --ink:#EFEAF2; --muted:#B5AFBC;
+          --surface:#211E27; --page:#17151B; --line:#3A3541; --accent:#F07AA3; --accent-wash:#3A2430; --ok:#6FD39A;
+          --warn:#F2B860; --stop:#FF8A80; --r-cos:#3B3352; --r-fin:#4A3626; --r-ops:#45303D; --r-red:#4D2C31; --r-lead:#2B2731; } }
+  :root[data-theme="dark"] { color-scheme: dark; --ink:#EFEAF2; --muted:#B5AFBC; --surface:#211E27; --page:#17151B;
+          --line:#3A3541; --accent:#F07AA3; --accent-wash:#3A2430; --ok:#6FD39A; --warn:#F2B860; --stop:#FF8A80;
+          --r-cos:#3B3352; --r-fin:#4A3626; --r-ops:#45303D; --r-red:#4D2C31; --r-lead:#2B2731; }
+  * { box-sizing: border-box; }
+  body { margin:0; font:500 15px/1.5 "Plus Jakarta Sans", system-ui, "Segoe UI", sans-serif; color:var(--ink); background:var(--page); }
+  header { display:flex; gap:12px; align-items:center; padding:10px 20px; border-bottom:1px solid var(--line); background:var(--surface);
+           border-top:6px solid; border-image:linear-gradient(90deg,#FAC1AC,#FFDC94,#FAC1AC,#D5AFE2) 1; }
+  header b { font-weight:800; letter-spacing:.04em; }
+  .fict { margin-left:auto; font:700 12px/1 system-ui; text-transform:uppercase; border:1.5px dashed var(--ink); border-radius:999px; padding:6px 10px; }
+  button { font:700 14px/1 inherit; border:0; border-radius:999px; padding:10px 16px; cursor:pointer; background:var(--ink); color:var(--surface); }
+  button.primary { background:var(--accent); color:#fff; } :root[data-theme="dark"] button.primary, .dk button.primary { color:#17151B; }
+  button:focus-visible, textarea:focus-visible { outline:3px solid var(--accent); outline-offset:2px; }
+  main { display:grid; grid-template-columns:minmax(0,1fr) minmax(0,1.1fr); gap:16px; padding:16px 20px; height:calc(100vh - 62px); }
+  @media (max-width:900px){ main { grid-template-columns:1fr; height:auto; } }
+  .pane { background:var(--surface); border:1px solid var(--line); border-radius:16px; padding:16px; overflow:auto; min-height:0; }
+  .chat { display:flex; flex-direction:column; }
+  .thread { flex:1; overflow:auto; display:flex; flex-direction:column; gap:10px; padding:4px 2px 12px; }
+  .msg { border-radius:12px; padding:10px 12px; max-width:92%; white-space:pre-wrap; }
+  .msg small, .row small { display:block; color:var(--muted); font:600 12px/1.4 system-ui; margin-bottom:2px; }
+  .from-ops_lead { align-self:flex-end; background:var(--r-lead); border:1px solid var(--line); }
+  .from-chief_of_staff { background:var(--r-cos); } .from-finance { background:var(--r-fin); }
+  .from-operations { background:var(--r-ops); } .from-redteam { background:var(--r-red); }
+  form { display:flex; gap:8px; } textarea { flex:1; font:inherit; color:inherit; background:var(--page); border:1px solid var(--line); border-radius:12px; padding:8px 10px; min-height:44px; }
+  h2 { font:800 16px/1.3 inherit; margin:16px 0 8px; } h2:first-child { margin-top:0; }
+  .roles { display:grid; grid-template-columns:repeat(4,minmax(0,1fr)); gap:8px; }
+  .role { border:1px solid var(--line); border-radius:12px; padding:10px; font-size:13px; }
+  .role b { display:block; font-size:14px; } .role.active { outline:3px solid var(--accent); }
+  .role .state { font:700 12px/1 system-ui; color:var(--muted); } .role.active .state { color:var(--accent); }
+  .row { border-bottom:1px solid var(--line); padding:6px 0; font-size:13px; white-space:pre-wrap; }
+  .empty { color:var(--muted); font-size:13px; }
+  .sev-high { color:var(--stop); font-weight:700; } .sev-warn { color:var(--warn); font-weight:700; }
+  .hint { color:var(--muted); font-size:13px; margin:6px 0 10px; }
+</style>
+</head>
+<body>
+<header>
+  <b>QWELL</b><span>Ops cockpit · Chief of Staff</span>
+  <button class="primary" id="start">Start discussion with Chief of Staff</button>
+  <button id="theme" aria-label="Switch light or dark theme">Light / dark</button>
+  <span class="fict">Fictional data · nothing is sent</span>
+</header>
+<main>
+  <section class="pane chat" aria-label="Conversation with the Chief of Staff">
+    <h2 id="thread-title">Conversation</h2>
+    <p class="hint">Click "Start discussion with Chief of Staff" to open a thread, then ask for the funnel, gift duplicates,
+      the A/B cohort, a welcome for SU-ALEX, the digest, or "red team all". You can also paste a gift notice.</p>
+    <div class="thread" id="thread" aria-live="polite"></div>
+    <form id="ask"><textarea id="q" aria-label="Message to the Chief of Staff" placeholder="Ask the Chief of Staff…" disabled></textarea>
+      <button class="primary" id="send" disabled>Send</button></form>
+  </section>
+  <section class="pane" aria-label="Roles and inter-agent activity">
+    <h2>Roles <span class="hint">(highlighted = wrote to the DB most recently)</span></h2>
+    <div class="roles" id="roles"></div>
+    <h2>Inter-agent messages</h2><div id="messages"></div>
+    <h2>Work queue (assignments)</h2><div id="assignments"></div>
+    <h2>Findings</h2><div id="findings"></div>
+    <h2>Audit trail (append-only)</h2><div id="audit"></div>
+  </section>
+</main>
+<script>
+const NAMES = {ops_lead:"Ops lead", chief_of_staff:"Chief of Staff", finance:"Finance", operations:"Operations", redteam:"Red team"};
+let thread = sessionStorage.getItem("thread") || "";
+const $ = id => document.getElementById(id);
+function el(tag, cls, text){ const e=document.createElement(tag); if(cls) e.className=cls; if(text!=null) e.textContent=text; return e; }
+function when(ts){ return ts ? new Date(ts).toLocaleTimeString() : "never"; }
+function fill(id, items, render){ const box=$(id); box.replaceChildren(); if(!items.length){ box.append(el("p","empty","None yet.")); return; } items.forEach(i=>box.append(render(i))); }
+function rowWith(head, body, cls){ const r=el("div","row "+(cls||"")); r.append(el("small",null,head)); r.append(document.createTextNode(body)); return r; }
+
+async function refresh(){
+  const s = await (await fetch("/api/state?thread="+encodeURIComponent(thread))).json();
+  const roles=$("roles"); roles.replaceChildren();
+  s.roles.forEach(r=>{ const c=el("div","role"+(r.active?" active":"")); c.append(el("b",null,NAMES[r.role]));
+    c.append(el("span","state",(r.active?"Active now · ":"")+"last write "+when(r.last_write))); c.append(el("p",null,r.about)); roles.append(c); });
+  const t=$("thread"); const atBottom = t.scrollHeight - t.scrollTop - t.clientHeight < 40; t.replaceChildren();
+  s.thread.forEach(m=>{ const b=el("div","msg from-"+m.from_role); b.append(el("small",null,NAMES[m.from_role]+" → "+NAMES[m.to_role]+" · "+when(m.ts))); b.append(document.createTextNode(m.body)); t.append(b); });
+  if(atBottom) t.scrollTop=t.scrollHeight;
+  fill("messages", s.messages, m=>{ const b=el("div","msg from-"+m.from_role); b.style.maxWidth="100%";
+    b.append(el("small",null,NAMES[m.from_role]+" → "+NAMES[m.to_role]+" · "+when(m.ts)+" · "+m.thread_id)); b.append(document.createTextNode(m.body)); return b; });
+  fill("assignments", s.assignments, a=>rowWith("#"+a.id+" · to "+NAMES[a.assigned_role]+" · "+a.status+" · created by "+a.created_by_role, a.task));
+  fill("findings", s.findings, f=>rowWith("#"+f.id+" · "+f.created_by_role+" · "+f.severity, f.note||"", "sev-"+f.severity));
+  fill("audit", s.audit, a=>rowWith("#"+a.id+" · "+when(a.ts), a.actor_role+" "+a.action+" "+a.target_table+" #"+a.target_id));
+  $("q").disabled = $("send").disabled = !thread;
+  $("thread-title").textContent = thread ? "Conversation · "+thread : "Conversation";
+}
+
+$("start").onclick = async ()=>{
+  $("start").disabled = true;
+  const r = await (await fetch("/api/discussion/start",{method:"POST"})).json();
+  thread = r.thread_id; sessionStorage.setItem("thread", thread);
+  $("start").disabled = false; await refresh(); $("q").focus();
+};
+$("ask").onsubmit = async e=>{
+  e.preventDefault(); const q=$("q").value.trim(); if(!q || !thread) return;
+  $("send").disabled = true; $("q").value="";
+  const r = await fetch("/api/chat",{method:"POST",headers:{"Content-Type":"application/json"},body:JSON.stringify({thread, message:q})});
+  if(!r.ok){ const j=await r.json(); alert("The Chief of Staff could not finish: "+(j.error||r.status)); }
+  $("send").disabled = false; await refresh();
+};
+$("q").addEventListener("keydown", e=>{ if(e.key==="Enter" && !e.shiftKey){ e.preventDefault(); $("ask").requestSubmit(); } });
+$("theme").onclick = ()=>{ const d=document.documentElement; const dark = d.dataset.theme ? d.dataset.theme==="dark" : matchMedia("(prefers-color-scheme: dark)").matches;
+  d.dataset.theme = dark ? "light" : "dark"; };
+refresh(); setInterval(refresh, 2500);
+</script>
+</body>
+</html>
