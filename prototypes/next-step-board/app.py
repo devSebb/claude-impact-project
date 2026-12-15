@@ -26,6 +26,20 @@ from http.server import BaseHTTPRequestHandler, ThreadingHTTPServer
 from pathlib import Path
 
 HERE = Path(__file__).resolve().parent
+
+def _load_style_page():  # QWELL design system (core/design.py); pages render unstyled if it is missing
+    try:
+        import importlib.util as _ilu
+        _p = Path(__file__).resolve().parents[2] / "core" / "design.py"
+        _s = _ilu.spec_from_file_location("qwell_design", _p)
+        _m = _ilu.module_from_spec(_s)
+        _s.loader.exec_module(_m)
+        return _m.style_page
+    except Exception:
+        return lambda page: page
+
+
+style_page = _load_style_page()
 REPO = HERE.parent.parent
 DATA = REPO / "data"
 sys.path.insert(0, str(REPO))
@@ -709,7 +723,7 @@ class Handler(BaseHTTPRequestHandler):
 
     def do_GET(self):
         if self.path in ("/", "/index.html"):
-            return self._send(200, PAGE.read_bytes(), "text/html; charset=utf-8")
+            return self._send(200, style_page(PAGE.read_bytes()), "text/html; charset=utf-8")
         if self.path == "/api/board":
             try:
                 board = build(self.mock)

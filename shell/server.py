@@ -20,6 +20,20 @@ from pathlib import Path
 
 HERE = Path(__file__).resolve().parent
 
+def _load_style_page():  # QWELL design system (core/design.py); pages render unstyled if it is missing
+    try:
+        import importlib.util as _ilu
+        _p = Path(__file__).resolve().parents[1] / "core" / "design.py"
+        _s = _ilu.spec_from_file_location("qwell_design", _p)
+        _m = _ilu.module_from_spec(_s)
+        _s.loader.exec_module(_m)
+        return _m.style_page
+    except Exception:
+        return lambda page: page
+
+
+style_page = _load_style_page()
+
 START = "2026-11-02T09:00:00-06:00"
 EVENT_DAY = "2026-12-14T09:00:00-06:00"
 
@@ -144,7 +158,7 @@ class Handler(BaseHTTPRequestHandler):
 
     def do_GET(self):
         if self.path in ("/", "/index.html"):
-            return self._send(200, (HERE / "index.html").read_bytes(), "text/html; charset=utf-8")
+            return self._send(200, style_page((HERE / "index.html").read_bytes()), "text/html; charset=utf-8")
         if self.path == "/api/state":
             return self._json(200, self.console.state())
         self._json(404, {"error": "not found"})
