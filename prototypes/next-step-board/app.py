@@ -28,6 +28,8 @@ from pathlib import Path
 HERE = Path(__file__).resolve().parent
 REPO = HERE.parent.parent
 DATA = REPO / "data"
+sys.path.insert(0, str(REPO))
+from core import counts as core  # noqa: E402  shared facts and definitions
 DEFAULT_MOCK = "http://127.0.0.1:8902"
 MODEL = "claude-haiku-5-5"
 PRICE_IN, PRICE_OUT = 0.10, 0.50  # USD per million tokens
@@ -476,7 +478,20 @@ def build(mock, data=None):
         row.pop("_offered_on", None)
         rows.append(row)
     rows.sort(key=lambda r: (r["ref"].startswith("V"), r["ref"]))
-    return {"as_of": d["now"].isoformat(), "rows": rows, "recurring": recurring(rows), "activation_counts": d["activation"]["counts"]}
+    shared = core.report(_source(), today)
+    return {"as_of": d["now"].isoformat(), "rows": rows, "recurring": recurring(rows, shared["stuck"]),
+            "activation_counts": shared["activation"]["counts"],
+            "definitions": {k: shared[k]["definition"] for k in ("activation", "stuck")}}
+
+
+_SOURCE = None
+
+
+def _source():
+    global _SOURCE
+    if _SOURCE is None:
+        _SOURCE = core.Source(DATA)
+    return _SOURCE
 
 
 def _opp_brief(o):
@@ -563,10 +578,11 @@ def draft(row, signup, d, today, opp_by_id):
     return subject, "\n\n".join([greeting] + paras)
 
 
-def recurring(rows):
-    counts = {}
+def recurring(rows, stuck):
+    """Stuck reasons from core (one definition, shared with the digest); the board's own mismatch checks from rows."""
+    counts = {code: [p["ref"] for p in members] for code, members in stuck["members"].items()}
     for r in rows:
-        for code in ([r["stuck_at"]] if r["stuck_at"] and r["stuck_at"] != "paused" else []) + r["mismatches"]:
+        for code in r["mismatches"]:
             counts.setdefault(code, []).append(r["ref"])
     out = [{"reason": c, "label": STUCK_LABEL.get(c) or MISMATCH_LABEL[c], "count": len(refs), "people": refs, "fix": PROCESS_FIX[c]}
            for c, refs in counts.items()]
@@ -670,7 +686,8 @@ def print_table(board, out=sys.stdout):
     for r in board["rows"]:
         counts[r["next_step"]] = counts.get(r["next_step"], 0) + 1
     w("\nRows per next step: " + ", ".join(f"{k}: {v}" for k, v in sorted(counts.items())) + "\n")
-    w(f"Activation counts (GET /org/activation): {board['activation_counts']}\n\nRecurring stuck points\n")
+    w(f"Activation counts: {board['activation_counts']}\n  Definition: {board['definitions']['activation']}\n\n"
+      f"Recurring stuck points\n  Stuck-reason definition: {board['definitions']['stuck']}\n")
     for x in board["recurring"]:
         w(f"  {x['count']:>3}  {x['label']:<38}{x['fix']}\n")
 

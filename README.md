@@ -49,34 +49,32 @@ Across people it counts **recurring stuck points**, each with the process change
 
 People stay in charge. Nothing is sent: approved drafts are recorded in the mock outbox. A crisis, a complaint, a business partnership or an access request goes to a person with no draft. Anyone who paused or did not agree to volunteer asks gets nothing. Volunteers are never ranked or labelled.
 
-## The four prototypes
+## The prototypes
 
 | Prototype | Who uses it | What it does |
 |---|---|---|
 | [`prototypes/gift-notice`](prototypes/gift-notice/README.md) | a volunteer | The track's minimum demo: paste a gift notice, get an editable row and a thank-you, export CSV; a second paste is flagged as a duplicate |
 | [`prototypes/next-step-board`](prototypes/next-step-board/README.md) | the operations lead | One row per person: why they are stuck, the next step, the task that fits and why, the draft; approve in batches; recurring stuck points |
 | [`prototypes/alex-companion`](prototypes/alex-companion/README.md) | the operations lead | Plays Alex Reyes's weeks on the scenario clock: first offer, thanks, time drops to 15 minutes, fundraising paused while program updates continue |
+| [`prototypes/intake`](prototypes/intake/README.md) | the operations lead, live on stage | A new signup typed in: safety check first, the redacted text a model would see, the task that fits, a QWELL draft, approval into the outbox |
 | [`prototypes/monday-digest`](prototypes/monday-digest/README.md) | Executive Director Clayton Gibson | Counts checked against the API, the exceptions that need a person, recurring stuck points with fixes, the January measures |
 
 The duplicate signup is merged into one row. For the counts per next step on December 13, run `python prototypes/next-step-board/app.py --clock 2026-12-13T18:00:00-06:00 --cli`.
 
 ## Run it
 
-Python 3.9 or newer, standard library only. No API key needed. Start one mock API and point each prototype at it:
+Python 3.9 or newer, standard library only. No API key needed.
 
 ```bash
-python mock-api/server.py --port 8902                # leave running
-python prototypes/gift-notice/app.py                 # http://127.0.0.1:8801
-python prototypes/next-step-board/app.py             # http://127.0.0.1:8802
-python prototypes/alex-companion/app.py --api http://127.0.0.1:8902   # http://127.0.0.1:8803
-python prototypes/monday-digest/digest.py --api http://127.0.0.1:8902 --as-of 2026-12-13 --verify
+python run_demo.py          # one mock API, every prototype, and the demo console on http://127.0.0.1:8800
+python run_demo.py --reset  # from a second terminal: start a rehearsal over
 ```
 
-The board and the Alex companion both move the mock's clock, which never goes back; restart the mock (or give each its own `--port`) between them. Each prototype's test file starts its own mock on a free port. Demo steps are in each prototype's README and in [`SUBMISSION.md`](SUBMISSION.md).
+The console owns the scenario clock and runs the story in clock order; the click-by-click script is [`DEMO.md`](DEMO.md). The board and the digest take their counts from one module, `core/counts.py`. Each prototype's test file starts its own mock on a free port. Work still open, split by owner, is in [`TASKS.md`](TASKS.md).
 
 ## What's in this repo
 
-- `prototypes/`: the four prototypes.
+- `prototypes/`: the prototypes; `core/`: the shared counts; `shell/` and `run_demo.py`: the demo console and launcher.
 - `data/` and `mock-api/`: copied from the [starter pack](https://github.com/greaterqwell/claudeimpactlabATX) so a fresh clone runs. The pack's answer-key folders are left out.
 - `LICENSE`: MIT.
 

@@ -14,7 +14,7 @@ The problem, the evidence and the solution are in [`README.md`](README.md). This
 
 ## 2. The demo judges see by 8:00
 
-- Starting point: a fresh mock API (`python mock-api/server.py --port 8902`), clock at 2026-11-02 09:00 for Alex, 2026-12-13 for the board and the digest. Files: `data/org-ops/volunteer-journey/`, `data/story/`, `data/org-ops/volunteers.csv`, `data/shared/contact_preferences.csv`. Endpoints: `/org/signups`, `/org/activation`, `/org/opportunities`, `/org/onboarding/status`, `/org/assignments`, `/clock`, `/story/alex`, `/test-inbox`, `/contact-preferences`, `/outbox`.
+- Starting point: `python run_demo.py` (one mock API, every prototype, the demo console on 127.0.0.1:8800), clock at 2026-11-02 09:00, moved forward by the console in story order (`DEMO.md`). Files: `data/org-ops/volunteer-journey/`, `data/story/`, `data/org-ops/volunteers.csv`, `data/shared/contact_preferences.csv`. Endpoints: `/org/signups`, `/org/activation`, `/org/opportunities`, `/org/onboarding/status`, `/org/assignments`, `/clock`, `/story/alex`, `/test-inbox`, `/contact-preferences`, `/outbox`.
 - Steps in the demo:
   1. **Gift notice** (`prototypes/gift-notice`): paste `Dec 10, 2026. Juniper Circle gave $250 for volunteer training. Gift reference DEMO-017.`, approve, export CSV; paste it again: flagged, total still \$250, one thank-you.
   2. **Alex's weeks** (`prototypes/alex-companion`): Nov 2 first offer (OPP-101, 30 of Alex's 40 minutes, editing) with a follow-up set; Nov 18 thanks citing the proofread that caught a wrong date; Nov 25 Alex's email cuts time to 15 minutes and the next offer is 15 minutes; Dec 8 fundraising paused, program updates continue, one message for Alex as donor and volunteer; Jan 8 Alex repeats 15 minutes and the plan holds.
@@ -26,7 +26,7 @@ The problem, the evidence and the solution are in [`README.md`](README.md). This
   - A short update for the director: the Monday digest.
   - Research kept apart: Alex's survey mention (`AX-15`) shows only as "kept out"; nothing reads it into Alex's record.
 - Planted cases handled (each has a test): Alex's time drop (`AX-08`) and its January repeat (`AX-19`); Alex's fundraising pause (`AX-14`); the duplicate signup `SU-0009`/`SU-0038`; the paused `SU-0023`; `SU-0024` asked for no donation emails; the business owner `SU-0044` (to the CRO); the access request `SU-0031` (to a person, fitting remote tasks listed); the Spanish signup `SU-0047`; the remote-only `SU-0042`; the six unanswered signups; `SU-0022` and `SU-0043` placed without follow-up; `SU-0045`'s missed invite; agreements unsigned 12 days or more; the duplicate gift notice; Alex's repeated `DEMO-AX-1201` gift in the ActBlue-style export.
-- Scorer output: Track 1 has no scorer. `python prototypes/monday-digest/digest.py --api http://127.0.0.1:8902 --as-of 2026-12-13 --verify` prints PASS for each count against `GET /org/activation`.
+- Scorer output: Track 1 has no scorer. `python prototypes/monday-digest/digest.py --api <mock URL> --as-of 2026-12-13 --verify` prints PASS for each count against `GET /org/activation`.
 - What is simulated: sending (the mock outbox records drafts as `recorded_not_sent`), time (the scenario clock), and all data.
 
 ## 3. How another volunteer runs it
@@ -35,13 +35,12 @@ The problem, the evidence and the solution are in [`README.md`](README.md). This
 - Setup from a fresh clone:
   ```bash
   git clone https://github.com/devSebb/claude-impact-project && cd claude-impact-project
-  python mock-api/server.py --port 8902      # terminal 1, leave running
-  python prototypes/next-step-board/app.py   # terminal 2, open http://127.0.0.1:8802
+  python run_demo.py                        # open http://127.0.0.1:8800
   ```
   The other prototypes' commands are in [`README.md`](README.md#run-it).
 - Where settings live: each prototype's main file (`app.py`; `companion.py` for Alex; `digest.py` for the digest) holds its model name (`MODEL`) and draft templates; command-line options set the mock URL, port and clock. A volunteer may change templates, ports and the clock; the consent and hand-off rules should change only with the owner's approval.
 - Setup scope: one clone, no install, two commands.
-- Test cases: `python prototypes/gift-notice/test_gift_notice.py`, `python prototypes/next-step-board/test_board.py`, `python prototypes/alex-companion/test_alex.py`, and `cd prototypes/monday-digest && python -m unittest test_digest`. A passing run ends with `OK` (15, 19, 14 and 13 tests).
+- Test cases: `python prototypes/gift-notice/test_gift_notice.py`, `python prototypes/next-step-board/test_board.py`, `python prototypes/alex-companion/test_alex.py`, `python prototypes/intake/test_intake.py`, `python core/test_counts.py`, and `cd prototypes/monday-digest && python -m unittest test_digest`. Each passing run ends with `OK`.
 - **How to pause it:** stop the app's process (Ctrl-C). Nothing runs on a schedule and nothing is sent without a person pressing approve, so stopping the app stops every agent action. Unapproved drafts are rebuilt from the data the next time it starts; approved ones are already in the outbox and assignments, and the board does not offer the same task to the same person twice (`/org/assignments` refuses repeats with 409).
 
 ## 4. What it costs after the free credits

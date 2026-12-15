@@ -25,7 +25,7 @@ python prototypes/alex-companion/test_alex.py  # starts its own mock on a free p
 | Jan 7, noon | `2027-01-07T12:00` | Plan still 15 minutes. Nothing due, so no draft. |
 | Jan 8 | `2027-01-08T09:00` | Reads `AX-19` (Jan 7, 8:15 pm: "15 minutes a week is about right") and keeps the plan at 15. No opening of 15 minutes or less is open, so it promises the next one instead of asking for more. |
 
-A button earlier than the current clock time resets the clock and the outbox (`POST /clock/reset`, `POST /outbox/reset`), then advances. The mock keeps assignments until it restarts; the companion reads its own offers from the outbox, so a repeat assignment (409 `already_assigned`) is treated as already recorded.
+A button earlier than the current clock time resets the clock and the outbox (`POST /clock/reset`, `POST /outbox/reset`), then advances. With `SHELL_OWNS_CLOCK=1` (set by the repo's `run_demo.py`, whose demo console owns the clock) the page hides earlier buttons and the reset button, and `jump` and `reset` refuse to move the clock back. The mock keeps assignments until it restarts; the companion reads its own offers from the outbox, so a repeat assignment (409 `already_assigned`) is treated as already recorded.
 
 ## Rules it follows
 

@@ -502,7 +502,14 @@ def approve(mock: Mock, draft: dict, subject: str = None, body: str = None) -> d
     return result
 
 
+def shell_owns_clock() -> bool:
+    """True when launched by run_demo.py: the demo shell owns the clock, so never reset it or move it back."""
+    return os.environ.get("SHELL_OWNS_CLOCK") == "1"
+
+
 def reset(mock: Mock):
+    if shell_owns_clock():
+        return {"ok": False, "error": "The demo shell owns the clock (SHELL_OWNS_CLOCK=1): no reset."}
     mock.call("POST", "/clock/reset", {})
     mock.call("POST", "/outbox/reset", {})
 
@@ -515,6 +522,8 @@ def jump(mock: Mock, target: str) -> dict:
     t = parse_t(to)
     now = parse_t(clock["now"])
     if t < now:
+        if shell_owns_clock():
+            return {"ok": False, "error": "That moment has passed. The demo shell owns the clock and it only moves forward."}
         reset(mock)
         now = parse_t(mock.get("/clock")["now"])
     if t > now:

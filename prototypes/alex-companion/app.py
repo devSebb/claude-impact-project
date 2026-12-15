@@ -68,8 +68,11 @@ def render(s: dict, flash: str = "", polished: dict = None, claude_reads: list =
     t_now = C.parse_t(now)
     names = {j["name"]: j["to"] for j in s["clock"]["suggested_jumps"]}
     btns = []
+    owned = C.shell_owns_clock()
     for label, target in C.JUMPS:
         t = C.parse_t(names.get(target, target))
+        if owned and t < t_now:
+            continue  # the demo shell owns the clock: no backward jumps
         cls = "" if t >= t_now else "ghost"
         title = "earlier than now: resets the clock and outbox, then advances" if t < t_now else ""
         btns.append(f"<button class='{cls}' name='to' value='{e(target)}' title='{title}'>{e(label)}</button>")
@@ -77,8 +80,10 @@ def render(s: dict, flash: str = "", polished: dict = None, claude_reads: list =
     nxt_btn = (f"<button class='ghost' name='to' value='{e(nxt)}'>Next follow-up ({e(C.short_date(nxt))})</button>"
                if nxt else "")
     out.append(f"<div class='card'><h2>Scenario clock: {e(now)}</h2><form method='post' action='/jump'>{''.join(btns)}{nxt_btn}</form>"
-               f"<form method='post' action='/reset'><button class='ghost'>Reset (clock and outbox to Nov 2)</button></form>"
-               f"<p class='small muted'>The clock only moves forward. A button earlier than now resets, then advances.</p></div>")
+               + ("<p class='small muted'>The demo console owns the clock: it only moves forward, and passed moments are hidden.</p></div>"
+                  if owned else
+                  "<form method='post' action='/reset'><button class='ghost'>Reset (clock and outbox to Nov 2)</button></form>"
+                  "<p class='small muted'>The clock only moves forward. A button earlier than now resets, then advances.</p></div>"))
     handoffs = [x for x in s["extracted"] if x["handoff"]]
     for x in handoffs:
         out.append(f"<div class='alert'>{e(x['id'])}: {e(x['handoff'])} No draft is made for this message.</div>")
@@ -231,7 +236,9 @@ class Handler(BaseHTTPRequestHandler):
             r = C.jump(self.mock, f.get("to", ""))
             return self._redirect(f"Clock now {r['now']}" if r["ok"] else r["error"])
         if u.path == "/reset":
-            C.reset(self.mock)
+            r = C.reset(self.mock)
+            if r and not r["ok"]:
+                return self._redirect(r["error"])
             return self._redirect("Reset: clock back to Nov 2, 9:00 am; outbox cleared.")
         if u.path == "/approve":
             s = C.snapshot(self.mock)
