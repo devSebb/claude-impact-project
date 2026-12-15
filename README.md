@@ -88,4 +88,4 @@ The console owns the scenario clock and runs the story in clock order; the click
 
 ## Contributing
 
-Everyone works on one personal branch, named after their GitHub username, and opens a pull request into `main`. Nobody pushes to `main` directly. The full rules are in [AGENTS.md](AGENTS.md), written so that AI agents follow them too.
+Everyone works on `main` and pushes to it directly: pull before you start, pull again before you push, and never force-push. There are no other branches and no pull requests. The full rules are in [AGENTS.md](AGENTS.md), written so that AI agents follow them too.
