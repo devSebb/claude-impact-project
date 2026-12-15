@@ -157,7 +157,7 @@ def polish_thank_you(row, draft):
               "person, no guilt, no new promises, no new numbers. Keep the stated purpose word for word, keep the "
               "sign-off and keep the last paragraph (the opt-out line) exactly. Return only the message.\n\n" + draft)
     try:
-        resp = anthropic.Anthropic().messages.create(model=MODEL, max_tokens=400,
+        resp = anthropic.Anthropic().messages.create(model=MODEL, max_tokens=3000,
                                                      messages=[{"role": "user", "content": prompt}])
     except Exception as e:  # any API problem: keep the template
         return draft, {"used": "template", "reason": "Claude call failed: {}".format(type(e).__name__)}

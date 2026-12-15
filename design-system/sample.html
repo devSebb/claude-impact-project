@@ -38,6 +38,7 @@
         <button class="q-btn q-btn--primary" id="approve">Approve record</button>
         <button class="q-btn q-btn--quiet">Flag for review</button>
         <button class="q-btn q-btn--dark" id="send-ops">Send to Operations</button>
+        <button class="q-btn q-btn--dark" id="send-cos">Send to Chief of Staff</button>
       </div>
     </div>
     <aside class="q-source" aria-label="Source notice">
@@ -159,6 +160,22 @@ document.getElementById('add-day').onclick = (e) => {
    (prototypes/ops-cockpit/server.py) receives it; the chief_of_staff writes an `assignment` row for
    role=operations in the gestalt DB (audited). Works when this page is opened from the cockpit:
    http://127.0.0.1:8810/design-system/sample.html . Nothing is sent outside the local DB. */
+/* "Send to Chief of Staff": the SAME on-screen record goes straight to the chief_of_staff role, opening
+   (or appending to) a CoS discussion thread in the ops cockpit (audited agent_message rows). The thread id
+   is remembered for this tab, so later records join the same discussion; it also opens in the cockpit. */
+document.getElementById('send-cos').onclick = async () => {
+  const v = (id) => document.getElementById(id).value;
+  const body = { record_key: 'gift:' + v('f-ref'), view: 'design-system sample: gift record',
+                 context: `${v('f-date')} ${v('f-donor')} ${v('f-amt')} for ${v('f-purpose')}`,
+                 thread: sessionStorage.getItem('thread') || undefined };
+  try {
+    const r = await fetch('/api/send-to-chief', { method: 'POST', headers: { 'Content-Type': 'application/json' },
+                                                  body: JSON.stringify(body) });
+    const j = await r.json();
+    if (r.ok) sessionStorage.setItem('thread', j.thread_id);
+    toast(r.ok ? `Sent to Chief of Staff (thread ${j.thread_id})` : `Not sent: ${j.error || r.status}`);
+  } catch (e) { toast('Open this page from the ops cockpit (port 8810) to send it'); }
+};
 document.getElementById('send-ops').onclick = async () => {
   const v = (id) => document.getElementById(id).value;
   const body = { record_key: 'gift:' + v('f-ref'), view: 'design-system sample: gift record',

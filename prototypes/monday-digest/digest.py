@@ -52,6 +52,7 @@ style_page = _load_style_page()
 REPO = HERE.parents[1]
 sys.path.insert(0, str(REPO))
 from core import counts as core  # noqa: E402  shared facts and definitions
+from core import presenter  # noqa: E402  presenter mode and the design-system assets
 ORG = REPO / "data" / "org-ops"
 VJ = ORG / "volunteer-journey"
 DEFAULT_API = os.environ.get("MOCK_API", "http://127.0.0.1:8902")
@@ -232,7 +233,7 @@ def claude_summary(rep: dict):
     facts = summary_facts(rep)
     try:
         resp = anthropic.Anthropic().messages.create(
-            model=MODEL, max_tokens=300,
+            model=MODEL, max_tokens=3000,
             system="You write for QWELL's Executive Director: warm, plain, direct. Use only numbers given. No names.",
             messages=[{"role": "user", "content": "Write exactly 3 short sentences summarizing this week's volunteer "
                        "pipeline from these computed numbers:\n" + json.dumps(facts)}])
@@ -319,14 +320,36 @@ table{border-collapse:collapse;width:100%;background:#fff;border-radius:12px;ove
 th,td{text-align:left;padding:8px 10px;border-bottom:1px solid #E6E0D9;vertical-align:top}th{background:#F5F1EC}
 td.n{text-align:right}.ok{border-left:6px solid #24212B}.bad{border-left:6px solid #E44B7E;font-weight:700}
 form.pick{display:flex;gap:8px;align-items:center}input[type=date]{padding:6px;border-radius:8px;border:1px solid #E6E0D9}
-button{background:#24212B;color:#fff;border:0;border-radius:999px;padding:8px 16px;font-weight:700}label{white-space:nowrap}"""
+button{background:#24212B;color:#fff;border:0;border-radius:999px;padding:8px 16px;font-weight:700}label{white-space:nowrap}
+.list h1{margin:0 0 16px}.list ol{list-style:none;margin:0;padding:0;background:#fff;border-radius:16px}
+.list li{display:grid;grid-template-columns:7rem minmax(0,1fr) minmax(0,1.3fr);gap:16px;padding:10px 20px;border-bottom:1px solid #E6E0D9}
+.list li:last-child{border-bottom:0}.list b{font-weight:700}.list .act{color:#5F5B66}"""
 
 
-def render_html(rep, checks, summary, note, picker=False) -> str:
+def _needs_person(rep, names) -> str:
+    """Presenter mode: Clayton's list, one line per item that needs a person. First names only."""
+    e = html.escape
+    rows = [x for kind in KIND_ORDER for x in rep["exceptions"] if x["kind"] == kind]
+    h = [f"<section class='list pres'><h1>Needs a person this week: {len(rows)}</h1><ol>"]
+    for x in rows:
+        name = names.get(x["refs"][-1]) or x["refs"][-1]
+        action = re.sub(r" ?[(][^)]*OPP-[^)]*[)]", "", x["action"])  # no task IDs on this list
+        h.append(f"<li><b>{e(name)}</b><span>{e(x['stuck'])}, {x['days']} days</span><span class=act>{e(action)}</span></li>")
+    h.append("</ol></section>")
+    return "".join(h)
+
+
+def render_html(rep, checks, summary, note, picker=False, names=None) -> str:
+    """names ({ref: first name}) is given only when served: then the page has a presenter view (core/presenter.py)
+    with Clayton's list, and the full digest sits behind "Show details". Written files stay IDs only."""
     e = html.escape
     c, p, m, d = rep["counts"], rep["prev_counts"], rep["measures"], rep["as_of"]
     ok = all(x["ok"] for x in checks)
-    h = [f"<!DOCTYPE html><html lang=en><head><meta charset=utf-8><title>QWELL Monday digest {d}</title><style>{CSS}</style></head><body><main>"]
+    head = presenter.HEAD if names is not None else ""
+    h = [f"<!DOCTYPE html><html lang=en><head><meta charset=utf-8><meta name=viewport content='width=device-width,initial-scale=1'>"
+         f"<title>QWELL Monday digest {d}</title>{head}<style>{CSS}</style></head><body><main>"]
+    if names is not None:
+        h += [_needs_person(rep, names), "<div class=detail>"]
     if picker:
         h.append(f"<form class=pick method=get action=/><label>As of the end of <input type=date name=as_of value={d} "
                  f"min=2026-09-08 max=2026-12-13></label><button>Show digest</button></form>")
@@ -364,7 +387,7 @@ def render_html(rep, checks, summary, note, picker=False) -> str:
           f"{m['est_leadership_minutes_per_10']} leadership minutes per 10 signups.</li></ul></div>",
           "<script>document.querySelectorAll('input[type=radio]').forEach(function(r){var k='qwell-digest-'+r.name;"
           "if(localStorage.getItem(k)===r.value)r.checked=true;r.addEventListener('change',function(){localStorage.setItem(k,r.value)})});</script>",
-          "</main></body></html>"]
+          "</div>" if names is not None else "", "</main></body></html>"]
     return "\n".join(h)
 
 
@@ -398,6 +421,13 @@ def handler(api: str):
                     raise ValueError
             except ValueError:
                 return self.send_json(400, {"error": "as_of must be YYYY-MM-DD"})
+            got = presenter.asset(u.path)
+            if got:
+                self.send_response(200)
+                self.send_header("Content-Type", got[1])
+                self.end_headers()
+                self.wfile.write(got[0])
+                return
             if u.path not in ("/", "/digest.md", "/api/digest"):
                 return self.send_json(404, {"error": "not_found"})
             try:
@@ -407,9 +437,10 @@ def handler(api: str):
             rep, checks = run(day, api, data=Data())
             if u.path == "/api/digest":
                 return self.send_json(200, digest_json(rep, checks, people))
+            names = {sid: person["chosen_name"] for sid, person in people.items()}
             summary, note = template_summary(rep), "Template summary."
             body = (render_md(rep, checks, summary, note) if u.path == "/digest.md"
-                    else style_page(render_html(rep, checks, summary, note, picker=True))).encode()
+                    else style_page(render_html(rep, checks, summary, note, picker=True, names=names))).encode()
             self.send_response(200)
             self.send_header("Content-Type", "text/markdown; charset=utf-8" if u.path.endswith(".md") else "text/html; charset=utf-8")
             self.end_headers()

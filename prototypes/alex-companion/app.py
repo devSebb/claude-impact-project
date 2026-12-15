@@ -17,7 +17,9 @@ from pathlib import Path
 from urllib.parse import parse_qs, quote, urlparse
 
 sys.path.insert(0, str(Path(__file__).resolve().parent))
+sys.path.insert(0, str(Path(__file__).resolve().parents[2]))
 import companion as C  # noqa: E402
+from core import presenter  # noqa: E402  presenter mode and the design-system assets
 
 from http_json import JsonHandler, OPT_OUT as OPT_OUT_RE, public_text
 from qwell_data import DataApiUnavailable
@@ -40,7 +42,7 @@ e = html.escape
 
 CSS = """
 body{margin:0;font:500 16px/24px 'Plus Jakarta Sans',system-ui,sans-serif;color:#24212B;
- background:linear-gradient(#FAC1AC,#FFDC94 30%,#FAC1AC 60%,#D5AFE2) fixed}
+ background:linear-gradient(90deg,#FAC1AC,#FFDC94,#FAC1AC,#D5AFE2) top/100% 6px no-repeat,#F5F1EC}
 main{max-width:1180px;margin:0 auto;padding:24px}
 h1{font-size:32px;line-height:40px;font-weight:800;margin:0 0 4px}
 h2{font-size:20px;line-height:28px;font-weight:800;margin:0 0 12px}
@@ -61,6 +63,10 @@ textarea{min-height:300px}
 .quote{border-left:3px solid #E6E0D9;padding-left:8px;margin:4px 0;font-size:14px;line-height:20px}
 .flash{background:#24212B;color:#fff;border-radius:12px;padding:12px 16px;margin-bottom:16px}
 .alert{background:#FABFC5;border-radius:12px;padding:12px 16px;margin-bottom:16px;font-weight:700}
+.plan{max-width:44rem}.plan .mins{font:800 clamp(2.5rem,2rem + 2vw,3.5rem)/1.1 var(--q-font,inherit);margin:0;font-variant-numeric:tabular-nums}
+.plan .mins span{font-size:.45em;font-weight:700;color:#5F5B66}.plan blockquote{margin:16px 0;padding-left:12px;border-left:3px solid #E44B7E}
+.plan .next{font-weight:700;font-size:18px;margin:0}.plan h2{margin-top:20px;font-size:16px;color:#5F5B66}
+.done{background:#E3F2EA;color:#1E6B45;border-radius:12px;padding:12px 16px;margin-bottom:16px;font-weight:700}
 """
 
 KIND_LABEL = {"signup": "Signup", "accepted": "Accepted a task", "task_done": "Task done", "availability": "Time changed",
@@ -69,11 +75,40 @@ KIND_LABEL = {"signup": "Signup", "accepted": "Accepted a task", "task_done": "T
               "note": "Note"}
 
 
+def plan_card(s: dict, flash: str) -> str:
+    """Presenter mode: Alex's time per week (first to now), one quote, the next task and one Approve button."""
+    plan, d = s["plan"], s["draft"]
+    hist = plan["history"]
+    mins = " &rarr; ".join(str(m) for m in dict.fromkeys([hist[0]["to"], plan["minutes_per_week"]])) if hist else "?"
+    quote = ""
+    if hist:
+        last = hist[-1]
+        x = next((x for x in s["extracted"] if x["id"] == last["id"]), None)
+        q = next((f["quote"] for f in (x["facts"] if x else []) if f["key"] == "minutes_per_week" and f.get("quote")), None)
+        if q:
+            quote = f"<blockquote>Alex, {e(C.short_date(last['at']))}: &ldquo;{e(q)}&rdquo;</blockquote>"
+    opp = d["offer"]["opp"] if d and d.get("offer") else None
+    if not opp:
+        open_offers = [o for o in C.recorded_offers(s) if o["state"] == "open"]
+        opp = open_offers[-1]["opp"] if open_offers else None
+    nxt = f"<p class='next'>{e(opp['title'])}, {opp['minutes_needed']} minutes</p>" if opp else "<p class='next'>Nothing new to offer now.</p>"
+    btn = ("<button class='pink' form='approve-form'>Approve and record</button>" if d else "")
+    note = ("<div class='done' role='status'>Recorded in the outbox (not sent)</div>" if flash.startswith("Approved.")
+            else f"<div class='flash'>{e(flash)}</div>" if flash else "")
+    # A message that needs a person stays on screen in presenter mode too.
+    note += "".join(f"<div class='alert' role='alert'>Handed to a person: {e(x['handoff'])}</div>"
+                    for x in s["extracted"] if x["handoff"])
+    return (f"<section class='pres'>{note}<div class='card plan'><h1>Alex's plan ({e(s['vol_ref'])})</h1>"
+            f"<p class='mins'>{mins} <span>minutes a week</span></p>{quote}"
+            f"<h2>Next task</h2>{nxt}{btn}</div></section>")
+
+
 def render(s: dict, flash: str = "", polished: dict = None, claude_reads: list = None) -> str:
     now = s["clock"]["now"]
     plan = s["plan"]
     out = [f"<!DOCTYPE html><html lang='en'><head><meta charset='utf-8'><title>Alex companion · QWELL</title>"
-           f"<meta name='viewport' content='width=device-width,initial-scale=1'><style>{CSS}</style></head><body><main>"]
+           f"<meta name='viewport' content='width=device-width,initial-scale=1'>{presenter.HEAD}<style>{CSS}</style></head><body><main>",
+           plan_card(s, flash), "<div class='detail'>"]
     out.append(f"<h1>Alex ({e(s['vol_ref'])})</h1><p class='muted'>QWELL volunteer and donor follow-through for one person, "
                "played on the mock GREATER API's scenario clock. Everything is synthetic. Nothing is sent: a person "
                "approves each draft, and it is recorded in the mock outbox as <b>recorded_not_sent</b>.</p>")
@@ -180,7 +215,7 @@ def render(s: dict, flash: str = "", polished: dict = None, claude_reads: list =
                       "no model is called.</p>")
         out.append(f"<div class='card'><h2>Proposed draft for this moment</h2>"
                    f"<p class='small'>One message for every role ({e(', '.join(d['roles']))}), never one per role:</p><ul class='small'>{parts}</ul>"
-                   f"{offer}<form method='post' action='/approve'><input type='hidden' name='clock' value='{e(d['clock'])}'>"
+                   f"{offer}<form method='post' action='/approve' id='approve-form'><input type='hidden' name='clock' value='{e(d['clock'])}'>"
                    f"<label>Approved by <input type='text' name='approved_by' value='Operations lead' required></label>"
                    f"<p class='small'>To Alex ({e(d['to'])}) · {e(d['channel'])} · purpose <b>{e(d['purpose'])}</b> · "
                    f"related {e(d['related_id'])}</p>"
@@ -206,7 +241,7 @@ def render(s: dict, flash: str = "", polished: dict = None, claude_reads: list =
     srows = "".join(f"<tr><td>{e(i['id'])}</td><td>{e(i['purpose'])}</td><td>{e(i['reason'])}</td></tr>" for i in s["suppressed"])
     out.append(f"<div class='card'><h2>Recorded in the mock outbox</h2><table>{orows or '<tr><td>Nothing recorded yet.</td></tr>'}</table>"
                + (f"<h2>Refused by the outbox</h2><table>{srows}</table>" if srows else "") + "</div>")
-    out.append("</div></div><p class='small muted'>QWELL · prototype for the Impact Lab, synthetic data only.</p></main></body></html>")
+    out.append("</div></div><p class='small muted'>QWELL · prototype for the Impact Lab, synthetic data only.</p></div></main></body></html>")
     return "".join(out)
 
 
@@ -238,6 +273,9 @@ class Handler(JsonHandler):
 
     def do_GET(self):
         u = urlparse(self.path)
+        got = presenter.asset(u.path)
+        if got:
+            return self._send(200, got[0].decode(), got[1])
         if u.path not in ("/", "/api/state"):
             return self.send_json(404, {"error": "not_found"})
         msg = parse_qs(u.query).get("msg", [""])[0]

@@ -2,54 +2,62 @@
 <html lang="en">
 <head>
 <meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
 <title>QWELL next-step board</title>
+<link rel="stylesheet" href="/design-system/tokens.css">
+<script src="/design-system/presenter.js"></script>
 <style>
-  :root { --ink:#24212B; --muted:rgba(36,33,43,.72); --pink:#E44B7E; --surface:#F5F1EC; --track:#E6E0D9; }
-  body { margin:0; font:500 15px/22px "Plus Jakarta Sans", system-ui, sans-serif; color:var(--ink);
-         background:linear-gradient(#FAC1AC, #FFDC94 30%, #FAC1AC 60%, #D5AFE2) fixed; }
-  main { max-width:1400px; margin:0 auto; padding:24px; }
-  h1 { font-size:28px; line-height:36px; font-weight:800; margin:0 0 4px; }
-  h2 { font-size:20px; line-height:28px; font-weight:800; margin:28px 0 8px; }
-  .card { background:#fff; border-radius:16px; padding:16px; margin-top:12px; overflow-x:auto; }
-  .muted { color:var(--muted); }
+  .q-main { max-width:88rem; padding-top:var(--q-s6); }
+  h2 { font:var(--q-title); margin:var(--q-s8) 0 var(--q-s2); }
+  .lead { font:var(--q-title); margin:0 0 var(--q-s4); }
+  .q-card { overflow-x:auto; }
   table { border-collapse:collapse; width:100%; }
-  th, td { text-align:left; vertical-align:top; padding:8px; border-bottom:1px solid var(--track); }
-  th { font-size:13px; font-weight:700; }
-  .chip { display:inline-block; padding:2px 10px; border-radius:999px; background:var(--surface); font-size:13px; font-weight:600; margin:1px 0; }
-  .step { font-weight:700; white-space:nowrap; }
-  .step.hand { border:2px solid var(--ink); }
-  .step.quiet { color:var(--muted); }
-  textarea { width:100%; min-width:360px; height:220px; font:inherit; font-size:13px; background:var(--surface); border:1px solid var(--track); border-radius:8px; padding:8px; }
-  input[type=text] { width:100%; font:inherit; font-size:13px; background:var(--surface); border:1px solid var(--track); border-radius:8px; padding:4px 8px; }
-  button { font:700 16px/20px inherit; font-family:inherit; background:var(--pink); color:#fff; border:0; border-radius:999px; padding:12px 24px; cursor:pointer; }
-  button.secondary { background:var(--ink); }
-  .bar { display:flex; gap:12px; align-items:center; flex-wrap:wrap; }
+  th, td { text-align:left; vertical-align:top; padding:var(--q-s2) var(--q-s3); border-bottom:var(--q-line); }
+  th { font:var(--q-small); color:var(--q-ink-muted); }
+  td.name { font:var(--q-label); white-space:nowrap; }
+  td.task b { font-weight:700; }
+  .why { display:block; color:var(--q-ink-muted); font:var(--q-small); }
+  .presenter:not(.details-open) .why { white-space:nowrap; overflow:hidden; text-overflow:ellipsis; max-width:60rem; }
+  input[type=checkbox] { width:20px; height:20px; accent-color:var(--q-pink-deep); }
+  .chip { display:inline-block; padding:2px 10px; border-radius:999px; background:var(--q-quiet); font:var(--q-small); margin:1px 0; }
+  .step { white-space:nowrap; }
+  .step.hand { box-shadow: inset 0 0 0 2px var(--q-ink); }
+  .step.quiet { color:var(--q-ink-muted); }
+  textarea { width:100%; min-width:360px; height:220px; font:inherit; font-size:13px; background:var(--q-quiet); border:1px solid var(--q-track); border-radius:var(--q-r1); padding:var(--q-s2); }
+  input[type=text] { width:100%; font:inherit; font-size:13px; background:var(--q-quiet); border:1px solid var(--q-track); border-radius:var(--q-r1); padding:4px 8px; }
+  .bar { display:flex; gap:var(--q-s3); align-items:center; flex-wrap:wrap; padding-bottom:var(--q-s3); }
+  .count { font:var(--q-label); color:var(--q-ok); background:var(--q-ok-bg); border-radius:var(--q-pill); padding:6px 14px; }
+  #results li { margin:2px 0; font:var(--q-small); }
+  details summary { cursor:pointer; font-weight:600; }
   #actor { width:10rem; padding:9px 12px; font-size:15px; }
-  #results li { margin:2px 0; }
-  details summary { white-space:nowrap; cursor:pointer; font-weight:600; }
 </style>
 </head>
-<body>
-<main>
-  <h1>Next-step board</h1>
-  <div class="muted" id="asof">Loading from the mock API...</div>
-  <div class="card">
+<body class="q-app">
+<header class="q-header"><div class="q-header__inner">
+  <span class="q-wordmark"><span class="q-wordmark__dot"></span>QWELL</span>
+  <span class="q-header__role">The backlog: one next step per person</span>
+</div></header>
+<main class="q-main">
+  <p class="lead pres" id="lead"></p>
+  <p class="q-muted detail" id="asof">Loading from the mock API...</p>
+  <div class="q-card">
     <div class="bar">
       <label>Approved by <input type="text" id="actor" value="Operations lead" required></label>
-      <button id="approve">Approve selected</button>
-      <button class="secondary" id="selectall">Select every draft</button>
-      <span class="muted">Nothing is sent. Approving records the offer (POST /org/assignments) and the message through the data API after a consent check.</span>
+      <button class="q-btn q-btn--primary" id="approve">Approve selected</button>
+      <button class="q-btn q-btn--quiet" id="selectall">Select all</button>
+      <span class="count" id="count" hidden></span>
+      <span class="q-muted detail">Nothing is sent. Approving records the offer (POST /org/assignments) and the message through the data API after a consent check.</span>
     </div>
-    <ul id="results"></ul>
-    <div id="summary" class="muted"></div>
+    <ul id="results" aria-live="polite"></ul>
+    <table id="board"><thead><tr>
+      <th></th><th>Person</th><th class="detail">Status</th><th class="detail">Stuck reason</th><th class="detail">Next step</th><th>Task, and why it fits</th><th class="detail">Draft (edit before approving)</th>
+    </tr></thead><tbody></tbody></table>
   </div>
-  <h2>People in the pipeline</h2>
-  <div class="card"><table id="board"><thead><tr>
-    <th></th><th>Person</th><th>Status</th><th>Stuck reason</th><th>Next step</th><th>Task or hand-off, and why</th><th>Draft (edit before approving)</th>
-  </tr></thead><tbody></tbody></table></div>
-  <h2>Recurring stuck points</h2>
-  <p id="stuckdef" class="muted"></p>
-  <div class="card"><table id="recurring"><thead><tr><th>Count</th><th>Stuck reason</th><th>Suggested process fix</th><th>People</th></tr></thead><tbody></tbody></table></div>
+  <div class="detail">
+    <h2>Recurring stuck points</h2>
+    <p id="stuckdef" class="q-muted"></p>
+    <div class="q-card"><table id="recurring"><thead><tr><th>Count</th><th>Stuck reason</th><th>Suggested process fix</th><th>People</th></tr></thead><tbody></tbody></table></div>
+  </div>
 </main>
 <script>
 const LABEL = {welcome_reply:"no reply yet", agreement_never_sent:"agreement never sent", agreement_unsigned:"agreement unsigned",
@@ -57,12 +65,15 @@ const LABEL = {welcome_reply:"no reply yet", agreement_never_sent:"agreement nev
   checkin:"task done, no check-in", paused:"paused", time_over_stated:"offered time over stated time",
   in_person_to_remote_only:"in-person offer to remote-only", reply_language_differs:"reply language differs from signup",
   access_need_no_offer:"access need with no fitting offer", business_in_volunteer_queue:"business in volunteer queue", duplicate_signup:"duplicate signup"};
+const OFFER = "offer task";  // presenter mode lists only task offers; "Show details" shows every row
 const esc = s => String(s ?? "").replace(/[&<>"]/g, c => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]));
+let approved = 0;
 
 async function load() {
   const r = await fetch("/api/board"); const b = await r.json();
   if (b.error) { document.getElementById("asof").textContent = "Board unavailable. " + b.error; return; }
   const counts = {}; b.rows.forEach(x => counts[x.next_step] = (counts[x.next_step] || 0) + 1);
+  document.getElementById("lead").textContent = `${counts[OFFER] || 0} people are waiting for a first task. Each one has a task that fits.`;
   document.getElementById("asof").textContent = `As of ${b.as_of} (scenario clock). ${b.rows.length} rows. ` +
     Object.entries(counts).map(([k, v]) => `${k}: ${v}`).join(", ") + ". Activation counts: " +
     Object.entries(b.activation_counts).map(([k, v]) => `${k} ${v}`).join(", ") + ". Definition: " + b.definitions.activation;
@@ -72,27 +83,29 @@ async function load() {
     const stuck = (x.stuck_at ? [`${LABEL[x.stuck_at]}${x.stuck_days != null ? " " + x.stuck_days + " d" : ""}`] : []).concat(x.mismatches.map(m => LABEL[m]));
     const cls = x.next_step === "hand to a person" ? "hand" : x.next_step === "stay quiet" ? "quiet" : "";
     let task = "";
-    if (x.opp) task = `<b>${esc(x.opp.opp_id)}</b> ${esc(x.opp.title)}<br><span class="muted">${esc(x.next_step === "check in" ? x.why : x.reason)}</span>`;
-    else if (x.handoff_to) task = `<b>To ${esc(x.handoff_to)}</b><br><span class="muted">${esc(x.why)}</span>`;
-    else task = `<span class="muted">${esc(x.why)}</span>`;
-    if (x.fitting_remote.length) task += "<br>Fitting remote tasks:<ul>" + x.fitting_remote.map(o => `<li>${esc(o.opp_id)} ${esc(o.title)}</li>`).join("") + "</ul>";
+    if (x.opp) task = `<span class="detail">${esc(x.opp.opp_id)} </span><b>${esc(x.opp.title)}</b><span class="why">${esc(x.next_step === "check in" ? x.why : x.reason)}</span>`;
+    else if (x.handoff_to) task = `<b>To ${esc(x.handoff_to)}</b><span class="why">${esc(x.why)}</span>`;
+    else task = `<span class="why">${esc(x.why)}</span>`;
+    if (x.fitting_remote.length) task += `<div class="detail">Fitting remote tasks:<ul>` + x.fitting_remote.map(o => `<li>${esc(o.opp_id)} ${esc(o.title)}</li>`).join("") + "</ul></div>";
     const draft = x.draft ? `<details><summary>${esc(x.channel)} to ${esc(x.to)}</summary>
         ${x.channel === "email" ? `<input type="text" data-subject="${esc(x.ref)}" value="${esc(x.subject)}">` : ""}
-        <textarea data-body="${esc(x.ref)}">${esc(x.draft)}</textarea></details>` : `<span class="muted">no draft</span>`;
-    tb.insertAdjacentHTML("beforeend", `<tr>
-      <td>${x.draft ? `<input type="checkbox" data-ref="${esc(x.ref)}">` : ""}</td>
-      <td><b>${esc(x.chosen_name)}</b><br>${esc(x.vol_ref)}<br><span class="muted">${esc(x.refs.join(" + "))}</span></td><td>${esc(x.status)}</td>
-      <td>${stuck.map(s => `<span class="chip">${esc(s)}</span>`).join(" ") || "-"}</td>
-      <td><span class="chip step ${cls}">${esc(x.next_step)}</span></td><td>${task}</td><td>${draft}</td></tr>`);
+        <textarea data-body="${esc(x.ref)}">${esc(x.draft)}</textarea></details>` : `<span class="q-muted">no draft</span>`;
+    tb.insertAdjacentHTML("beforeend", `<tr class="${x.next_step === OFFER ? "" : "detail"}">
+      <td>${x.draft ? `<input type="checkbox" data-ref="${esc(x.ref)}" aria-label="Approve ${esc(x.chosen_name)}">` : ""}</td>
+      <td class="name">${esc(x.chosen_name)}<br>${esc(x.vol_ref)}<span class="detail"><br>${esc(x.refs.join(" + "))}</span></td>
+      <td class="detail">${esc(x.status)}</td>
+      <td class="detail">${stuck.map(s => `<span class="chip">${esc(s)}</span>`).join(" ") || "-"}</td>
+      <td class="detail"><span class="chip step ${cls}">${esc(x.next_step)}</span></td><td class="task">${task}</td><td class="detail">${draft}</td></tr>`);
   }
   const rb = document.querySelector("#recurring tbody"); rb.innerHTML = "";
   for (const x of b.recurring) rb.insertAdjacentHTML("beforeend",
-    `<tr><td><b>${x.count}</b></td><td>${esc(x.label)}</td><td>${esc(x.fix)}</td><td class="muted">${esc(x.people.join(", "))}</td></tr>`);
+    `<tr><td><b>${x.count}</b></td><td>${esc(x.label)}</td><td>${esc(x.fix)}</td><td class="q-muted">${esc(x.people.join(", "))}</td></tr>`);
 }
 
-document.getElementById("selectall").onclick = () => document.querySelectorAll("input[data-ref]").forEach(c => c.checked = true);
+const visible = c => c.offsetParent !== null;  // presenter mode approves only the rows on screen
+document.getElementById("selectall").onclick = () => document.querySelectorAll("input[data-ref]").forEach(c => { if (visible(c)) c.checked = true; });
 document.getElementById("approve").onclick = async () => {
-  const items = [...document.querySelectorAll("input[data-ref]:checked")].map(c => {
+  const items = [...document.querySelectorAll("input[data-ref]:checked")].filter(visible).map(c => {
     const ref = c.dataset.ref, subj = document.querySelector(`input[data-subject="${ref}"]`);
     return {ref, approved_by: document.getElementById("actor").value, subject: subj ? subj.value : "", body: document.querySelector(`textarea[data-body="${ref}"]`).value};
   });
@@ -103,8 +116,11 @@ document.getElementById("approve").onclick = async () => {
   for (const item of out.results) {
     if (item.status === 403) item.result = "A person must approve this draft (403). Enter the reviewer’s name.";
   }
+  approved += out.results.filter(x => x.result === "recorded, not sent").length;
+  const c = document.getElementById("count");
+  c.hidden = false; c.textContent = `${approved} approved`;
   document.getElementById("results").innerHTML = out.results.map(x =>
-    `<li><b>${esc(x.ref)}</b>: ${esc(x.result)}${x.assignment ? " · assignment " + esc(x.assignment) : ""}${x.outbox ? " · outbox " + esc(x.outbox) : ""}${x.warnings && x.warnings.length ? " · mock warnings: " + esc(x.warnings.join("; ")) : ""}</li>`).join("");
+    `<li><b>${esc(x.ref)}</b>: ${esc(x.result)}${x.assignment ? ", assignment " + esc(x.assignment) : ""}${x.outbox ? ", outbox " + esc(x.outbox) : ""}${x.warnings && x.warnings.length ? ", mock warnings: " + esc(x.warnings.join("; ")) : ""}</li>`).join("");
   load();
 };
 load();

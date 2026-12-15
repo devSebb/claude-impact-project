@@ -7,6 +7,8 @@
 Ports: console 8800, gift notice 8801, next-step board 8802, Alex companion 8803, Monday digest 8804,
 intake 8805 (only if prototypes/intake/app.py exists). A busy port stops the launch with its name.
 The console owns the scenario clock: the Alex companion runs with SHELL_OWNS_CLOCK=1, so it never moves it back.
+Presenter mode is on (DEMO_PRESENTER=1): each page shows only the story and folds the rest behind "Show details".
+Start with DEMO_PRESENTER=0 to show every page in full.
 Python 3.9+ standard library only.
 """
 from __future__ import annotations
@@ -24,6 +26,23 @@ import urllib.request
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parent
+
+
+def load_env(path: Path = ROOT / ".env") -> None:
+    """Read KEY=VALUE lines from .env into the environment; a variable already set wins. .env is git-ignored."""
+    if not path.is_file():
+        return
+    for line in path.read_text().splitlines():
+        line = line.strip()
+        if not line or line.startswith("#") or "=" not in line:
+            continue
+        key, value = line.split("=", 1)
+        value = value.strip().strip('"').strip("'")
+        if key.strip() and value:
+            os.environ.setdefault(key.strip(), value)
+
+
+load_env()
 sys.path.insert(0, str(ROOT / "shell"))
 import server as shell  # noqa: E402
 
@@ -34,6 +53,7 @@ GIFT_DATA = ROOT / "prototypes" / "gift-notice" / "data" / "demo-gifts.json"  # 
 
 def port_free(port: int) -> bool:
     with socket.socket(socket.AF_INET, socket.SOCK_STREAM) as s:
+        # Same option the servers use, so a port still cooling down (TIME_WAIT) after a restart counts as free.
         s.setsockopt(socket.SOL_SOCKET, socket.SO_REUSEADDR, 1)
         try:
             s.bind(("127.0.0.1", port))
@@ -146,6 +166,7 @@ def main():
         print(out.get("note") or out)
         return
 
+    os.environ.setdefault("DEMO_PRESENTER", "1")  # read by the console here and by every app it spawns
     with_intake = INTAKE.exists()
     wanted = {"mock API": a.mock_port, **{k: v for k, v in PORTS.items() if k != "intake" or with_intake}}
     busy = [f"{name} port {port}" for name, port in wanted.items() if not port_free(port)]

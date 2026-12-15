@@ -638,7 +638,7 @@ def claude_extract(msg: dict) -> dict:
     prompt = ("Read this message a volunteer sent to a nonprofit. Return only JSON with keys "
               "minutes_per_week (integer or null), pause_purposes (list from fundraising_appeals, program_updates, "
               "volunteer_asks, event_invites), keep_purposes (same list), task_done (true/false).\n\n" + redact(msg["body"]))
-    raw = _claude(prompt, 200)
+    raw = _claude(prompt, 2000)
     m = re.search(r"\{.*\}", raw, re.S)
     try:
         return json.loads(m.group(0)) if m else {"error": raw[:200]}
@@ -652,7 +652,7 @@ def claude_polish(draft: dict) -> dict:
     prompt = ("Rewrite this email from QWELL Community Foundation in a warm, plain, direct voice: short sentences, "
               "talk to one person, say what happens next, no guilt, no fundraising ask. Keep every date and number "
               "exactly, keep [NAME] as is, keep the last paragraph word for word. Return only the email body.\n\n" + red)
-    out = _claude(prompt, 500).strip()
+    out = _claude(prompt, 3000).strip()
     nums = lambda t: set(re.findall(r"\d+", t))  # noqa: E731
     checks = {"numbers_same": nums(out) <= nums(red), "says_qwell": "QWELL" in out, "opt_out": OPT_OUT_LINE in out}
     if all(checks.values()):

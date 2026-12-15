@@ -12,6 +12,7 @@ import argparse
 import datetime as dt
 import json
 import socket
+import sys
 import threading
 import urllib.error
 import urllib.request
@@ -19,6 +20,10 @@ from http.server import BaseHTTPRequestHandler, ThreadingHTTPServer
 from pathlib import Path
 
 HERE = Path(__file__).resolve().parent
+REPO = HERE.parent
+sys.path.insert(0, str(REPO))
+from core import counts as core  # noqa: E402  the same counts the board and the digest use
+from core import presenter  # noqa: E402
 
 def _load_style_page():  # QWELL design system (core/design.py); pages render unstyled if it is missing
     try:
@@ -40,25 +45,34 @@ EVENT_DAY = "2026-12-14T09:00:00-06:00"
 # App name -> default port. run_demo.py passes the ports it actually started.
 DEFAULT_APPS = {"gift": 8801, "board": 8802, "alex": 8803, "digest": 8804, "intake": 8805}
 
-# The story in clock order. `at` is the scenario time the step needs; `show` is what judges should see.
+# The story in order. `at` is the scenario time the step needs (None: any time, the clock stays);
+# `say` is the one sentence the presenter says; `app` None means the console draws the screen itself.
 STEPS = [
-    {"id": "gift", "title": "Gift notice", "app": "gift", "at": START,
-     "show": "Paste the test notice, approve it; paste it again: flagged as a duplicate, total stays $250."},
-    {"id": "alex-signup", "title": "Alex signs up, Nov 2", "app": "alex", "at": START,
-     "show": "Alex's own words, a 40-minute plan, a first task (OPP-101, 30 min) with the reason it fits. Approve."},
-    {"id": "alex-drop", "title": "Alex has less time, Nov 25", "app": "alex", "at": "2026-11-25T09:00:00-06:00",
-     "show": "AX-08 cuts Alex's time to 15 minutes; the next offer is 15 minutes, sourced to the email. Approve."},
-    {"id": "alex-pause", "title": "Alex pauses appeals, Dec 8", "app": "alex", "at": "2026-12-08T09:00:00-06:00",
-     "show": "Fundraising appeals paused, program updates allowed; one reply covers donor and volunteer. Approve."},
-    {"id": "event-day", "title": "Jump to Monday, Dec 14", "app": "alex", "at": EVENT_DAY,
-     "show": "The clock is today. Alex's survey mention (AX-15) shows only as 'Kept out'; the pause still holds."},
-    {"id": "intake", "title": "A live signup", "app": "intake", "at": EVENT_DAY,
-     "show": "A new signup goes through the safety gate and redaction, then gets its next step."},
-    {"id": "board", "title": "The backlog board", "app": "board", "at": EVENT_DAY,
-     "show": "One row per person: hand-offs, quiet rows, the merged duplicate, the Spanish draft. Approve a batch."},
-    {"id": "digest", "title": "Clayton's Monday digest", "app": "digest", "at": EVENT_DAY,
-     "show": "Counts that match the API, the exceptions that need a person, stuck points with a fix to approve."},
+    {"id": "gift", "title": "Gift notice", "app": "gift", "at": None, "optional": True, "button": "Open the gift notice",
+     "say": "The track's minimum demo: a gift notice becomes a record and a thank-you."},
+    {"id": "problem", "title": "The problem", "app": None, "at": EVENT_DAY, "button": "Show the problem",
+     "say": "People offer to help, then hear nothing."},
+    {"id": "intake", "title": "A new person signs up", "app": "intake", "at": EVENT_DAY, "button": "Open the signup",
+     "say": "The agent drafts a reply with a task that fits. A person approves it."},
+    {"id": "board", "title": "The backlog", "app": "board", "at": EVENT_DAY, "button": "Open the backlog",
+     "say": "Everyone waiting gets one next step. Approve them in a batch."},
+    {"id": "alex", "title": "It remembers", "app": "alex", "at": EVENT_DAY, "button": "Open Alex",
+     "say": "Alex cut their time from 40 to 15 minutes. The plan followed."},
+    {"id": "digest", "title": "Clayton's list", "app": "digest", "at": EVENT_DAY, "close": True, "button": "Open Clayton's list",
+     "say": "On Monday Clayton sees only what needs a person."},
 ]
+
+_SOURCE = None
+
+
+def problem(day: dt.date) -> dict:
+    """The step-1 number, from the shared counts (core/counts.py) as of the clock date."""
+    global _SOURCE
+    if _SOURCE is None:
+        _SOURCE = core.Source(REPO / "data")
+    counts = core.report(_SOURCE, day)["activation"]["counts"]
+    return {"never": counts["never_activated"], "total": sum(counts.values()), "as_of": day.isoformat(),
+            "definition": core.DEFINITIONS["activation"]}
 
 
 def parse_t(s: str) -> dt.datetime:
@@ -103,14 +117,21 @@ class Console:
             now = None
         t_now = parse_t(now) if now else None
         steps = []
-        for i, s in enumerate(STEPS, 1):
-            port = self.apps.get(s["app"])
-            at = parse_t(s["at"])
-            status = ("unknown" if t_now is None else "passed" if at < t_now else "here" if at == t_now else "ahead")
-            steps.append({**s, "n": i, "status": status, "port": port,
+        n = 0
+        for s in STEPS:
+            port = self.apps.get(s["app"]) if s["app"] else None
+            at = parse_t(s["at"]) if s["at"] else None
+            status = ("here" if at is None else "unknown" if t_now is None else
+                      "passed" if at < t_now else "here" if at == t_now else "ahead")
+            n += 0 if s.get("optional") or s.get("close") else 1
+            steps.append({**s, "n": None if s.get("optional") or s.get("close") else n, "status": status, "port": port,
                           "url": f"http://127.0.0.1:{port}/" if port else None,
-                          "app_up": bool(port) and port_open(port)})
-        return {"now": now, "mock": self.mock, "mock_up": now is not None, "steps": steps,
+                          "app_up": (bool(port) and port_open(port)) if s["app"] else True})
+        try:
+            prob = problem(t_now.date()) if t_now else None
+        except (OSError, KeyError, ValueError) as ex:
+            prob = {"error": str(ex)}
+        return {"now": now, "mock": self.mock, "mock_up": now is not None, "steps": steps, "problem": prob,
                 "can_restart": self.restart is not None}
 
     def go(self, step_id: str):
@@ -121,6 +142,8 @@ class Console:
             code, clock = self.call("GET", "/clock")
             if code != 200:
                 return 502, {"error": f"cannot read the mock clock at {self.mock}"}
+            if step["at"] is None:
+                return 200, self.state()
             now, at = parse_t(clock["now"]), parse_t(step["at"])
             if at < now:
                 return 409, {"error": "This step has passed: the clock only moves forward. "
@@ -157,10 +180,14 @@ class Handler(BaseHTTPRequestHandler):
         self._send(code, json.dumps(obj).encode(), "application/json")
 
     def do_GET(self):
-        if self.path in ("/", "/login"):  # mock sign-in, the app's entry point: any username and password
+        path = self.path.split("?", 1)[0]
+        if path in ("/", "/login"):  # mock sign-in, the app's entry point: any username and password
             return self._send(200, style_page((HERE / "login.html").read_bytes()), "text/html; charset=utf-8")
-        if self.path in ("/console", "/index.html"):
+        if path in ("/console", "/index.html"):
             return self._send(200, style_page((HERE / "index.html").read_bytes()), "text/html; charset=utf-8")
+        got = presenter.asset(path)
+        if got:
+            return self._send(200, *got)
         if self.path == "/api/state":
             return self._json(200, self.console.state())
         self._json(404, {"error": "not found"})
